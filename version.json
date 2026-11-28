@@ -1,6 +1,6 @@
 {
-  "version": "1.20",
-  "sha256": "7a0ba9621e756d6efddb6645c1d4aa21f6b874b97c8462e3d0a090d94db63e7d",
-  "signature": "ol2Sve5bzD3CL1YwR/BoOiGZ0pejgurfzQtfJpRMQX9iK7t06dI0mXAWTsVSJHtDpIjhK54A4+pyeIFzwN3Hi4MsEQs93EeC7khFbuE41TZic99VPdFOxbGapy7X0Y7DqFvQBLTZkKOWlpXUJTzzs97y4tzRcYOS2Tq2dTP2o4Muk8LydAj/cRtfAPJdSRd6WlqDkLbNZ9Ohbbv+aTSOrJnyUDdp5kc9Lg6sOgmg02tEKoP63WBkJ5PhRIAir3hnvo8lW57l0XJhjhDjEExGMcQE/WVNv/xiw7WDZSe3VxfXyLGJgcYjxyKVhaQWR/uZmabMSMt0XzkOG3bUuvQ2t6jQjJRJ5YG366w2171EIvA/NdZONKfSmsc/I9zD4HSpHgS1yWFubq5UM31JEXMBKHm+40qcApt9umN5jhOjEKJsHFct4WDyT52pV4nxnCCzcI3b2i6OwlalnExiD/S3OSmYMtVasDRCOdmgUyYSwHDIGyqLuMHId0UnvWjM6S+b",
-  "notes": "Graphiques des cryptos sur plusieurs années"
+  "version": "1.21",
+  "sha256": "b84d2d1946d8f6d125e8334b23b63c67b0b4ed658876657efa7be17b399322a7",
+  "signature": "VhZEGd+8BSp7xflZ4kiBrshZqxZDDGxDMe9fzKwonw4NUfMT0RnHU+6gJji95HX8HHZpYVLEKMfply/Pn9HOBUTz1/aBnjjRmyXaQl+NLY0TxPG9dhZc8AufTyJMBs92IBonqFaVzeMs48xoA1le4SrQift6vvamj3lZfgY1p863M0gSaLiW/RXuy31f+vaxLX8Sl0loz4PmRjORg/2Vz4JKlkJbrHtmZU+PlPyvJ9tDJz3jYmXDQZfP9EUV02nJslOdtRuOhoidlGPKz9e3Ya4eSKra3VGpQqvoNO+i5FPpdSZJ/GKTu6c0OnmMD8GXGdgEdh7VY4i8cFgIJnvsKOZXo4WkZJJyjhzAdPqQOar9scjPOdR1YxbFYfYpmKSAvkaeE8e7A8goEB+K2MgrvdJ1jUnptcGMuwXIiMn/xv3UJfhwOIYvqHVDZynMFrpOmkXJUUeucGcwqJwePSatO2CSAEv0O8giuovrgrYcPRXP0OhT0baop/nu1dSfRgvg",
+  "notes": "Bandeau et notification quand une nouvelle version sort"
 }
