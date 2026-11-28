@@ -1,6 +1,6 @@
 {
-  "version": "1.16",
-  "sha256": "58984fead8b03b8f52040616c833240186fbd584e116cb41e8dee0ac72220bdd",
-  "signature": "FKRNk0O7byS9I0vHkqsEL0NOCLdRtj95F75NDh+CuMbIxO8Fu7d31a6B0aU7ql9tEuUpr6RAobwF/Bh1hY/W/jMXxJIpYwxODr5PnDX1aPdaG21FIKW3Vk9KCVnpp2Ybw58fqsCTv/RtnitfPzt8D/smDRm5Gkir7GLGCPoFafew+JL9Go/5A/wtZhol2k9k3Vn8IGdHU6D9IpiO+kxtb+L1IhrhJ3Y0OvxRmYrUiBC8mrFkAdkIYAKSQVOirk3FOr2+ed0IaxLo+evkgP9P++jZq44Lal8A8eGAn6p7m8EjqXQKSTLuI/9YZxjQgGuHQnXm1UJWvdQLvpVEMAYsUYzkT6Y9k4+i7GvY5LeAhmeaToyOFEFHJo0cbWaNUk4lds4aFAQIdDqaenj9lQ4exQ096ALkjoq24GKSunv2vmyGGrpH9KaTd3cfNPXfxamSVoLKm856KEji8YeIJG9gyMcLQAMVxCCx61gp6p3q+xr7pPyy0U1O+IjNXeaEpCLq",
-  "notes": "Budget d'après les dépenses réelles, dépenses exceptionnelles"
+  "version": "1.17",
+  "sha256": "7ed5f5b44c74522ddfaede07ef3ee42c2182d564d247dd0f49161df2c0e70191",
+  "signature": "g9dgt6dgCwipmFHZvCOQJxMwL/wQ8r2OGJVv2kjILbaFYsorMGGquB4WWIMcMaobkuvsAu3e0EdKVg7zv9tVgD7oCKrFQBsEXXZqPHq80lI05+bap3IeZ5AYVgK2jfSbH6WXMzJnZnfalNr/fU15LkFF7CpFbqjFf8uuATOpmXyK4WOshTD3lf8/uQlGEQMt2nireaEu9RH5rvrdjNKWK25gQ2KrLfuz+X3f8daJX+66FOQqc+jCi1M1nrgsbSg/sAc7pYAj5sN1lZGbr7gMSr65kEpQzhJCNw0p5Ua0Vm65GdjPOq5mr+Q/Qv7t/SZAg+up+gdOdbv5Gh2SfwZisSoDc2YZV+eprKMWQlY5z1RZIKN7gjn873XJl3djtlVpBkZcAZ764puF/QU6472dQxWHajQYq26hZg4QGzt1Dw3Eu13X6qIHeOx/WhenOjG4W2+mXiJT2QUw/FsNojHX+GQzsZbA81Y7fouim2hxLFBYf0jZDQXGbFNKGll0B7UK",
+  "notes": "Graphique des cours par placement, classement des achats par carte corrigé"
 }
