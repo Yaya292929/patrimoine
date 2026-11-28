@@ -1,6 +1,6 @@
 {
-  "version": "1.21",
-  "sha256": "b84d2d1946d8f6d125e8334b23b63c67b0b4ed658876657efa7be17b399322a7",
-  "signature": "VhZEGd+8BSp7xflZ4kiBrshZqxZDDGxDMe9fzKwonw4NUfMT0RnHU+6gJji95HX8HHZpYVLEKMfply/Pn9HOBUTz1/aBnjjRmyXaQl+NLY0TxPG9dhZc8AufTyJMBs92IBonqFaVzeMs48xoA1le4SrQift6vvamj3lZfgY1p863M0gSaLiW/RXuy31f+vaxLX8Sl0loz4PmRjORg/2Vz4JKlkJbrHtmZU+PlPyvJ9tDJz3jYmXDQZfP9EUV02nJslOdtRuOhoidlGPKz9e3Ya4eSKra3VGpQqvoNO+i5FPpdSZJ/GKTu6c0OnmMD8GXGdgEdh7VY4i8cFgIJnvsKOZXo4WkZJJyjhzAdPqQOar9scjPOdR1YxbFYfYpmKSAvkaeE8e7A8goEB+K2MgrvdJ1jUnptcGMuwXIiMn/xv3UJfhwOIYvqHVDZynMFrpOmkXJUUeucGcwqJwePSatO2CSAEv0O8giuovrgrYcPRXP0OhT0baop/nu1dSfRgvg",
-  "notes": "Bandeau et notification quand une nouvelle version sort"
+  "version": "1.22",
+  "sha256": "0f058dd291692feb06f1e8d95b83c4ed0f312fadeeb7f418c5321f30d15f5aca",
+  "signature": "h+upTxFEaETkbfkgFCw9hA8ZeJTXmHm0T6Kb7rMAntvEyEj37kZWUTOXQmn+qj1GN6ylSpieM07ixaR5pzfbqtq3p+Fw2kvAn+/WuLV2kSijQKf1zG40pAcREziN5ZwxMKqQHppoPQjcw3tCF1bo7ThxpJHrQnwrR8hss8m1Umsqc3QLiYFLjMRuHeaJAU8qwOWoQgYWPkc7+p/b4K62PFRnDU5vYeIO6Aqm8rySQiTPMKiVH4fmlVKynC2LSQqYVZ39Ilj7q/Ib+6s8qILOcJyPmzOlnq4vgKwGnWnq472XbMBiVOvBWlEZvrZIAFMGNUMfyJ3+d6cNTGZ5dBMyoFbrEnA5rUOppv1bqF2nnDUuby6fp8/LYP4gaJRzFVsjVHg/6FED29AdMoY1HqzOmllJiNzHh/QGHOgmxwC1gIZC8iWEh0venTks7yTry7Tx/PFObfW2tsp+K6GD6eHWhrLSbfTIsfCz3JIKnm3CwKazy95dcqkvKbaICpPqtB6i",
+  "notes": "Alertes de marché : variation sur la journée"
 }
