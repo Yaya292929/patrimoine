@@ -1,6 +1,6 @@
 {
-  "version": "1.13",
-  "sha256": "045fade36e6635bd59672995e415237c8ba44b3d32c9632d74802a553264d14d",
-  "signature": "pOzht0vUNFkr+6ompCV85c93V3KachzjzuyJYPss8/WNkS66piGT+KuUx+xNbiZPrTG46NSMFNPakTgcZEytS+n82AYlOkx7KbZM1JKDDhG3+/S6yhPq9sjINj9LDJxcp71RocBW0Ww4xmKpAxg9FLSj0GDXmN+brJ/CkqAds7MQM2HdGoUdslh1yci0G/r8NhTUmomJ4MN73ASi1eXSha3hoH5rITcdifSBQHv58YXOxXJ8LK9qzkAMPrUH5wUqyQIKVuXRbWej3fe8o5//Xkmjo0PX0vRTKagtDapKoiUmuT1AHTqBZl7xUrUFLWey+0p4FeCBlOeS90aKsGIZx7m/Rbiigrrv/eD4i1KtELd++Bd04HcWLVdAL9XUsool4iIPvof59hH6yNDgSdPftdbPS+O1tqFrkbjux1vl+RGdPdJDtTaWwIEt8gxj3sPKU8P+SPRFkvU1+telXhA52UZbJOtqppXbtYHChTbZo/PYUw9wsa5uCLla3/voJd0d",
-  "notes": "Mises à jour automatiques"
+  "version": "1.14",
+  "sha256": "4b16daac7f35cd15cee1e42848a93b6ace40584d8e8de2be3ea6bf77a7601e48",
+  "signature": "P3ELalUdQOFOgOeobM0mxWuKDdNhF9pNSye3U6grPQ849iCP7xTTI8mYj+l74TF+8CVUVjhElYsQyTNR9AIGsgoSbqX6NTDzyK35EwCrYQWCAIme+9OSXPhj0MMpf7GKPMdvmOquaU8cdkJABEzRrIiZ+wOgEWJUk7gz2tWT36EDgkRGmxRZbSXWrG+pjdgqzcg+QluOSHjwiViBUR7j8YdwXVgtkoW7eDqWuWVvjmEJdzpwKY7kQHgyGinARgl3Z92vbBs6N6GA6GVKPnfDMNuuDypM0auoN20HwD5ygqz8T3AvQ/eLAYO3Zzc8peJVegfS9C6uEZFHx9tj3BYm8dbvQTcEfMybFIs8EsW7g/r6C+VNOVNWI8ZrGf/pqAYrxtVgsOsNdy390efJkU+ifIG+EcbrNiLRZt8LzLBZn+gl5bKZ1wGmIlC06nYm8sjT/tAG/tmqxWtOZAvej7FF1vDXFtWuWrXMWKda8WUlymGzkTdFXz7bK5hqCvgrbP6r",
+  "notes": "Bilan de santé, simulateur de prêt, projets, alertes, euros constants, thèmes"
 }
