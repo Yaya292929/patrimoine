@@ -1,6 +1,6 @@
 {
-  "version": "1.17",
-  "sha256": "7ed5f5b44c74522ddfaede07ef3ee42c2182d564d247dd0f49161df2c0e70191",
-  "signature": "g9dgt6dgCwipmFHZvCOQJxMwL/wQ8r2OGJVv2kjILbaFYsorMGGquB4WWIMcMaobkuvsAu3e0EdKVg7zv9tVgD7oCKrFQBsEXXZqPHq80lI05+bap3IeZ5AYVgK2jfSbH6WXMzJnZnfalNr/fU15LkFF7CpFbqjFf8uuATOpmXyK4WOshTD3lf8/uQlGEQMt2nireaEu9RH5rvrdjNKWK25gQ2KrLfuz+X3f8daJX+66FOQqc+jCi1M1nrgsbSg/sAc7pYAj5sN1lZGbr7gMSr65kEpQzhJCNw0p5Ua0Vm65GdjPOq5mr+Q/Qv7t/SZAg+up+gdOdbv5Gh2SfwZisSoDc2YZV+eprKMWQlY5z1RZIKN7gjn873XJl3djtlVpBkZcAZ764puF/QU6472dQxWHajQYq26hZg4QGzt1Dw3Eu13X6qIHeOx/WhenOjG4W2+mXiJT2QUw/FsNojHX+GQzsZbA81Y7fouim2hxLFBYf0jZDQXGbFNKGll0B7UK",
-  "notes": "Graphique des cours par placement, classement des achats par carte corrigé"
+  "version": "1.18",
+  "sha256": "d7bebd432be63b9518d28ce3a77a4ceb74ac44071b820b93c545dafa89e5a832",
+  "signature": "ck1q0YDk54gEhHXxeURjRS5EWjzAYAbA7GCXmjC7y3nkO1AXGAo9pb5FnBPIaTUBO7Qb6pH0AQzfTFfdgevCZzvS5csKF7PyXaNtcOAnDvPFPfTnP9CBh0arzE1YS4qAu5sAzznZ0XSMbitHf9sOBoxW1OFu5EMZp7EjK2LTsieG6CjATjBQ+RgLTs9oOEIRaaQLHa12qANlTHWNcfJme42vuuf+3YY8jL6M/uTQDacnkgi3LYNx7NpxiCDilxvkal3w7Gin9rJRNWkDcV5Y67EpYpp0rf9ioG4T6BkufyYDdXlO5P1rNP/z+BlQTLqOlTo/xSA29751Q0wYWmRyK/Z3/20WL0d0wlzfpxZo9ZAONsE/Pmqln8EpGhotpIzrNgUnyHL6gaBmc6aiA0B0bT8VIfC5ybzVxDN1gEWKJbWKQOguYLoKY0NErEwqLQRAXA0CoUUTGsMJluNKAfApYiu+9MCjSG+4lSCmdz/54ipaHZrF9JndEAfqOOgvGhN3",
+  "notes": "Graphique des cours pour toutes les cryptos de la liste"
 }
