@@ -1,6 +1,6 @@
 {
-  "version": "1.34",
-  "sha256": "fbcee2139bbcd5397d82cece51bd5c42a53d690ea4eed54cbc43ed19c8839761",
-  "signature": "TrGxGRtKPxjJLedjUg246ufPlp/t6BmiwRRJQRdx3XnXKOzM+I2gFvRPINc+7ZIrlm4soilMSn/LXCgha95q3TbI20dku/nwS69gRg2J1mBKmDkT7MlS9Y/xSnCEbe79kIDhxq328B49duJG1XHgH7Ia5bJNelQfFoUvM3xfQblX6FnLn2tAOx6vxf8SduUbgvVYiyHZMAbuhYx0vsnd0DFVrnHgB6n2/BDvUntUbpPwdoTRMqXom5I3HAyMBDxRdtJmufmSqxhSOYyX5en1ZmycCRCD9oSbxZs1lS//iYwqGx4nsn2pCyjQU6BeGsSk2VcQL6JudxBjCPYEvDUDKzXknPoyTUnt+hua+nZvMKAhvKaJYa6r8fbRU+fmeNZD4PZpJEEAqocUZZW1kKGjlAOQ3xTRTvsKta6/D5waGQ6OwrFjCr7qpgkYQcfWCgzCgRAYZVtfqob394W54MXwqOJuVZec/k+9y12CzAPmjaxkM42WqfwLbRYBT/bfFeB+",
-  "notes": "Symbole € affiché dans les cases de montant (valeur, versé, cours, loyer…)."
+  "version": "1.35",
+  "sha256": "ad689b288518280cc6095afacc1bbe1a1abd4d153b8b30415225c56ee9237c0e",
+  "signature": "jOYun2Oryl/XQi0i4uTm702xpWkaCtCfSAZ3K/CLAOZ/lK/2WYI3AY6/aEDSWTlCAdeL63k2bzuM1tb18R1rd53ozuAbTNZ1gV/3uNw/2qL6Z8iN8geOM1Df9k5jPVWrRN5gRYHrrB7B9YHSUZIYBlAX+OIaDkJcXddnI4ZAWMlDYcVUshYsNSuH9gYoayyV1UQKwdO++XIr+XONmTxPZYCKRfYO59/69g/SDjjoOXSz0Pc2/IB6LwHI2cBgKp+o+SJATPeivyKdNWa0KTnykTx/01glZ1WkpAqNuTNAOzPgj7Mr1Yuwi3QSEdfw/26BZLrF6B5z31rxoXwMNCGjj7mkj5eAxwAniRUvrfENkYQcNjf0GTX3/rpefG9i75E1Ohq2H/vsSf9n+GYtxTQP4gOV9FMouRCMcpYHk6UHisybTFSObis3FcCyuR+Z+8vpmgTLtQJMPBfX/8I5Go3pWvL7wxo94tmUiDTnu2zB5BVtpWZjfS/KouUEAFxY51A+",
+  "notes": "Immobilier : colonne Travaux à côté du prix d'achat (plus-value, rendement et LMNP en tiennent compte)."
 }
