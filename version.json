@@ -1,6 +1,6 @@
 {
-  "version": "1.30",
-  "sha256": "e9ad8ec08b3d405a944f3d1fd2ddce2f24f432b037154486d2985d179042f5e8",
-  "signature": "H0E6uT7CuATmeAxIh+QhXDmlY1gytmmdeWUjKJNl+mHZwnByiHznN/teyz2kTiwC33wfCLkFNTw7mV5OepHhpjJg+bgrLO7PEXqOD2L5WuDVvVcjyXhL1GOSkKw9RpgWHBHlWo2wVmD4LtAAUuH4QRyxFCKjbRkkJSeUeLxVdHCr/1cld2Ijjx+rvGQgMpHwO2JJ1Ohoic9+OecmmckdcirVpSMQffRPzZ1nZUAzCqBVewFpt/E1dR6DgsNeH6ERG41znB/oyCtdTFJZgjbuaPzUGP5Uqoht2DvR++tLsMYIDAcEXrF3gyBxhY857yIIRlQrTJIUd0OFDrLNsXDiPX9YT4EnALY6s4zDsW1TlrTv3Pj0LLdAu7G2v7lxI+xaFov+QIWbyFw7fCaI1AmFWw+29brsPZylnQ95HTmxTjEhLzOzliyRz6i1jD2h84VzguCzTtQ7zvb2jjhxwCxZeZk2sDK4OZkrMZuQRGqgRjQiXApHZmCSzXNNBWMV2z21",
-  "notes": "Nouvelles catégories : Vacances (reconnue toute seule) et Achats-revente et remboursements (ni dépense ni revenu)"
+  "version": "1.31",
+  "sha256": "56d9b9f5a6856eb4a3e9a7f0a51418128bf0f26252d71a4093bbfdea7a7e0aa5",
+  "signature": "NTh1HXOv4XXEDDQK/VMaRPSoVgXYKzE0c2oD0TRqsWfg3qFKjzXGTSjOAgKEziApC0akvai6l12+ltyh0pVJaJjx1W4gPsg78yYw29ZmmnvpJTsvVPBM02B6lv28BWXRasmjBUxMyf17zoVB6HRDvp4TTwSafLZfD8SrdjuatwDYi2KpJ55pg3/950Jxvniu1rhOebg0BD5ja+x0BfQsVGOtHs/ng7PKiuRHUwloEAONCMm5oLgnlLahoU5AEEELfAoEd8y6t6cUAsDAWSfXYfEwr/uG1J73tpmovnwlg/b8XoyVt27FHZ/lSHw81F5CRQYmFg/fKFCW9CWRl1y+n/OZwiWCWofH4xGym1iRzWBmh1MQhORQcBnYiotY6jrZGYG8x5aGZfii6lg7ZNLBw/IYUOhzN8OsAW6C1bwYkVKLf0VZJCd/c2mUcQymif+n0tVM/xl/T8qj0OJexgNQI21KonB9T7NWh+A7yiKLdCJ0vULLknzvV93YE7ooHyo9",
+  "notes": "Les codes ISIN que Yahoo ne connaît pas (ex. iShares Core EURO STOXX 50) sont maintenant reconnus."
 }
