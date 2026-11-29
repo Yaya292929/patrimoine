@@ -1,6 +1,6 @@
 {
-  "version": "1.28",
-  "sha256": "ccff6344825cdd8bfddca8663dbd83b7c6e7a1d887c192c84197b0930a2ba401",
-  "signature": "OSb8GTm2WuJZrg//ZfvuXX6ZbXeQWeO5mGWtupe5uvtScfr+vTaJz+5FfWqOboPlKJuk3xnwj4d2W9rrcaaEMebytCZ+vC96VED90KsOw0VNp9stXb0JovMGM4BGaVPYLnz8LUEMojiM1Ossn2lImnIdti5WtKwYapfQRBafARo6ejq5baXXS/4lEXW2NFPfkjRoYNmDQCmirxfrJn/k1Hpdv6NxOdfZuqspDbeCtmK85vDBJY5EQ3IFJBTr2xj1totsmIaL0FRURKOXWaiKVQHcH1V8pVGesDfpyIoeNgHEc6PRrf4571KAkqTNkWq8LYyPoSB0JKa/3bqecmDydGJXXFWLIQpFuW9O8m9xeLl+SydK0xDAawtXLC0dfZ0X2KPR0s4ylK5G94mHrd3ya+x9Wg9KUu6KkIna6Mlh94PYlNi+TgYT5OCOml2jrAyIC8/89pvnW0/YM+I0cXHOXQVbbfTFzW3z2Rpj6Rtt00ncsnCVbcQL7tVVmdpvSLBI",
-  "notes": "Catégories apprises : une opération classée une fois classe toutes les semblables, même quand le nom est court ou contient des chiffres"
+  "version": "1.30",
+  "sha256": "e9ad8ec08b3d405a944f3d1fd2ddce2f24f432b037154486d2985d179042f5e8",
+  "signature": "H0E6uT7CuATmeAxIh+QhXDmlY1gytmmdeWUjKJNl+mHZwnByiHznN/teyz2kTiwC33wfCLkFNTw7mV5OepHhpjJg+bgrLO7PEXqOD2L5WuDVvVcjyXhL1GOSkKw9RpgWHBHlWo2wVmD4LtAAUuH4QRyxFCKjbRkkJSeUeLxVdHCr/1cld2Ijjx+rvGQgMpHwO2JJ1Ohoic9+OecmmckdcirVpSMQffRPzZ1nZUAzCqBVewFpt/E1dR6DgsNeH6ERG41znB/oyCtdTFJZgjbuaPzUGP5Uqoht2DvR++tLsMYIDAcEXrF3gyBxhY857yIIRlQrTJIUd0OFDrLNsXDiPX9YT4EnALY6s4zDsW1TlrTv3Pj0LLdAu7G2v7lxI+xaFov+QIWbyFw7fCaI1AmFWw+29brsPZylnQ95HTmxTjEhLzOzliyRz6i1jD2h84VzguCzTtQ7zvb2jjhxwCxZeZk2sDK4OZkrMZuQRGqgRjQiXApHZmCSzXNNBWMV2z21",
+  "notes": "Nouvelles catégories : Vacances (reconnue toute seule) et Achats-revente et remboursements (ni dépense ni revenu)"
 }
