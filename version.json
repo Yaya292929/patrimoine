@@ -1,6 +1,6 @@
 {
-  "version": "1.26",
-  "sha256": "1d7287bc111daaa561dc3f5f19e8432d20e5b9d5ce7cfa4f6bb5ea26b4757da1",
-  "signature": "kz5f/ozohVf+FYh47hMgIQCALpqr/Fhy/UpjpjA4Id/gsnazS13DITdGtW/lAeLdwn58aqdRJXmeH0+ma0M/fPQft9g/teqibcwP4W90Di2UoHNq+lWlH5mnvof/S7hJkR3cN63TfVWO0tYH8TTz/VtOpUJMRDwR0uxRUiegZznCZXf+ORBAx3STFuErP4f4nl/jCBBHm7aDPn/VGOantdcukj6aSyXNcTPKnMHeSvqOuz8IpPKgZrNAN7FMzO2HDetCl2CAXQvTh/+4GYnSw42a5dTh1Aa2Bjl3NKxq5/FTEB44VGqN6ihn3LMO1DkDwgahTI5Ymg+rujsKep4GDKfCC1AyyRQ2g1/aIJzF5Mp0C6HHgiyILfAmWoWPdVhytNTyiuSeQjXesMu4J7uWcKqxk0ZgxHIEoeH47VXiRHZw3mTSKTwaIqzt1uGUpMv9B4YjG/FkViQSNBKpcGvWciLdJLJXIYA1y4n4QrbkPwONaEyBAOY3sKvmUELQmeL4",
-  "notes": "Petites corrections d'affichage (variation sur petit écran, libellé de la vue à partager)"
+  "version": "1.27",
+  "sha256": "a4eb3115987dee4212de5db5818961d74c4d1a6b4b211584f61e24c4d429de5a",
+  "signature": "cj28Yg0NQ5e2nn31epWltemKPqwnLily6igSC25MRt5Dqf0hZpb/c2MB2iPRiAieCMsHIW/68kmmD73t1VadSugH1XEx5sccqdtqzvyKCizr2E737DF4/1mQ30jlBBsek6GLXA8Q8GKoaBhM4Kz9EmnGDZlu+ax4PxdriR4dk7AnVc/gvfv45n/WXA42CeVa66R1CLLWDHCZSnAImSFsDeRNQ2TvnWTUYB0CSVDFFQEfB/A8EzT1/Qq+bNg/38/PEgGl5OkMjhUrMEI8M+TmOyv6IAGKyjDnUP9VzHsbDEDI0p2B7TIrBBK9oHVxFFU8lEWd575ftmNuC1a/uNvILfV1h37KfV1sLt689LNrCRxJrrQJpYrpkGfq1pLm45D5Etfs4UK6/K7I60hDvrLeIGoBFoMuzZdf2FNOVmBXRquskoZ8H6vgMyfpF4fL+Glz2++Tf6DBILy7QvgPymTadUM9pfKUTkD9gI5HSoPM9ddYH+5t/gB0lPjdNvQcAJwa",
+  "notes": "Inflation : une valeur impossible (ex. 5 000 %) est ignorée, le taux de l'Insee est repris"
 }
