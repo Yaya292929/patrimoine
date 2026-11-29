@@ -1,6 +1,6 @@
 {
-  "version": "1.36",
-  "sha256": "c85313f00fa4fc63fd51952730793df778b26ffac111706df39da0869f68eae6",
-  "signature": "Qcqw5Q3R1pHfjUI4Tz1xVWOqRaemfmmPJ+qCF0ykfqtu2xp0xUJ6agI5iRAjD2Z8WRUyBvYnzfgDOC3NmdYSQUC03L8KOudYc0MCWPwXTDL4dR4KTA/xDkVdueGamStiApmIqm5uCvPfJzgzIUuEw6Yt64lbjyrGv+yXDQ9HRQsQHm4qn5nTutDpIMHk0HS2+gJdh+lSUFUY33pa/TfrbX86AsbMFsPkwVJ+fHxR+bI5I1yP8S0P45nX/IZK4muelvh6casJXcRTDAOd+9715gm5wJopU+Qsn5wf/76eMZS/b4FXrlYccQ3hqKupnuYEpAcHJheg4qaKHP+nNUFkMm4KF8AB9iFG/TSwSisb6XgqPGXynlMOA4ekYfX0/bykAFLCU86+d18Uu0NMn6cH6AiCHs7qzNJuH2XoJai5iBYz1EirQaZAu3NNWIhfNtdlZhfl4vWO2auHEAQcolltx5bBopaBL3h9T0EC5raO+F4MDiBFFmPVq+QzCYDEha65",
-  "notes": "Location : plusieurs prêts peuvent financer un même bien (mensualités, intérêts et assurance additionnés)."
+  "version": "1.37",
+  "sha256": "0488b7224fc24ff891784bc12b62d77eb4e38537d62a55d55d194add3f1edb04",
+  "signature": "kxv8i1iECm8qDw9IPe8qMODz5YGjGrBnE4SgU9ps7lMBL9iG+2XEzYF0gqCFsNma2pjblQgWx9+LEuoKtCp3i1DgHznnX0ZlvH6dz8F1/ySkIU0EyPYsI6vhvUh8CFfvzBIDDAMh2NsTZQhJ0CdBUKUtXPAaxc2GPNSnGKjnlUSxakCI5c6TZJ78PV0fi6qxNSbutNPPoV8l7k/ulBWw+CurzAp1dqUnB/9UZD88syFk6rOYGoIKL70++rR/pTEI3MYP87Yfi/Arj2ebVH1yMc3i9ukGGSenuqMYzw5yhBZz8JWDkecwsm33lIK6sRTzHsaAJgGWNYDfiK5K7t2lxSDGAkjwUxBsyK3vdP+SecXEEAB7fipc5uSPBPbv+OqBz4gDugddSyGLbJVllhuzhoN5HkJKq5EifMYXdbjr80ARiz+3VoHgsSCev9QEn31QVGtc+cCjpVmk0/5URZPF7JG9vyugXNuqQoodDor6+BOmTjDX97rzoIVcVuVuVJYN",
+  "notes": "LMNP : meilleur régime signalé, impôt dû à la location seulement. Nouvelle carte micro-foncier ou réel pour les locations nues."
 }
