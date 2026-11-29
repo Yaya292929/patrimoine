@@ -1,6 +1,6 @@
 {
-  "version": "1.27",
-  "sha256": "a4eb3115987dee4212de5db5818961d74c4d1a6b4b211584f61e24c4d429de5a",
-  "signature": "cj28Yg0NQ5e2nn31epWltemKPqwnLily6igSC25MRt5Dqf0hZpb/c2MB2iPRiAieCMsHIW/68kmmD73t1VadSugH1XEx5sccqdtqzvyKCizr2E737DF4/1mQ30jlBBsek6GLXA8Q8GKoaBhM4Kz9EmnGDZlu+ax4PxdriR4dk7AnVc/gvfv45n/WXA42CeVa66R1CLLWDHCZSnAImSFsDeRNQ2TvnWTUYB0CSVDFFQEfB/A8EzT1/Qq+bNg/38/PEgGl5OkMjhUrMEI8M+TmOyv6IAGKyjDnUP9VzHsbDEDI0p2B7TIrBBK9oHVxFFU8lEWd575ftmNuC1a/uNvILfV1h37KfV1sLt689LNrCRxJrrQJpYrpkGfq1pLm45D5Etfs4UK6/K7I60hDvrLeIGoBFoMuzZdf2FNOVmBXRquskoZ8H6vgMyfpF4fL+Glz2++Tf6DBILy7QvgPymTadUM9pfKUTkD9gI5HSoPM9ddYH+5t/gB0lPjdNvQcAJwa",
-  "notes": "Inflation : une valeur impossible (ex. 5 000 %) est ignorée, le taux de l'Insee est repris"
+  "version": "1.28",
+  "sha256": "ccff6344825cdd8bfddca8663dbd83b7c6e7a1d887c192c84197b0930a2ba401",
+  "signature": "OSb8GTm2WuJZrg//ZfvuXX6ZbXeQWeO5mGWtupe5uvtScfr+vTaJz+5FfWqOboPlKJuk3xnwj4d2W9rrcaaEMebytCZ+vC96VED90KsOw0VNp9stXb0JovMGM4BGaVPYLnz8LUEMojiM1Ossn2lImnIdti5WtKwYapfQRBafARo6ejq5baXXS/4lEXW2NFPfkjRoYNmDQCmirxfrJn/k1Hpdv6NxOdfZuqspDbeCtmK85vDBJY5EQ3IFJBTr2xj1totsmIaL0FRURKOXWaiKVQHcH1V8pVGesDfpyIoeNgHEc6PRrf4571KAkqTNkWq8LYyPoSB0JKa/3bqecmDydGJXXFWLIQpFuW9O8m9xeLl+SydK0xDAawtXLC0dfZ0X2KPR0s4ylK5G94mHrd3ya+x9Wg9KUu6KkIna6Mlh94PYlNi+TgYT5OCOml2jrAyIC8/89pvnW0/YM+I0cXHOXQVbbfTFzW3z2Rpj6Rtt00ncsnCVbcQL7tVVmdpvSLBI",
+  "notes": "Catégories apprises : une opération classée une fois classe toutes les semblables, même quand le nom est court ou contient des chiffres"
 }
