@@ -1,6 +1,6 @@
 {
-  "version": "1.35",
-  "sha256": "ad689b288518280cc6095afacc1bbe1a1abd4d153b8b30415225c56ee9237c0e",
-  "signature": "jOYun2Oryl/XQi0i4uTm702xpWkaCtCfSAZ3K/CLAOZ/lK/2WYI3AY6/aEDSWTlCAdeL63k2bzuM1tb18R1rd53ozuAbTNZ1gV/3uNw/2qL6Z8iN8geOM1Df9k5jPVWrRN5gRYHrrB7B9YHSUZIYBlAX+OIaDkJcXddnI4ZAWMlDYcVUshYsNSuH9gYoayyV1UQKwdO++XIr+XONmTxPZYCKRfYO59/69g/SDjjoOXSz0Pc2/IB6LwHI2cBgKp+o+SJATPeivyKdNWa0KTnykTx/01glZ1WkpAqNuTNAOzPgj7Mr1Yuwi3QSEdfw/26BZLrF6B5z31rxoXwMNCGjj7mkj5eAxwAniRUvrfENkYQcNjf0GTX3/rpefG9i75E1Ohq2H/vsSf9n+GYtxTQP4gOV9FMouRCMcpYHk6UHisybTFSObis3FcCyuR+Z+8vpmgTLtQJMPBfX/8I5Go3pWvL7wxo94tmUiDTnu2zB5BVtpWZjfS/KouUEAFxY51A+",
-  "notes": "Immobilier : colonne Travaux à côté du prix d'achat (plus-value, rendement et LMNP en tiennent compte)."
+  "version": "1.36",
+  "sha256": "c85313f00fa4fc63fd51952730793df778b26ffac111706df39da0869f68eae6",
+  "signature": "Qcqw5Q3R1pHfjUI4Tz1xVWOqRaemfmmPJ+qCF0ykfqtu2xp0xUJ6agI5iRAjD2Z8WRUyBvYnzfgDOC3NmdYSQUC03L8KOudYc0MCWPwXTDL4dR4KTA/xDkVdueGamStiApmIqm5uCvPfJzgzIUuEw6Yt64lbjyrGv+yXDQ9HRQsQHm4qn5nTutDpIMHk0HS2+gJdh+lSUFUY33pa/TfrbX86AsbMFsPkwVJ+fHxR+bI5I1yP8S0P45nX/IZK4muelvh6casJXcRTDAOd+9715gm5wJopU+Qsn5wf/76eMZS/b4FXrlYccQ3hqKupnuYEpAcHJheg4qaKHP+nNUFkMm4KF8AB9iFG/TSwSisb6XgqPGXynlMOA4ekYfX0/bykAFLCU86+d18Uu0NMn6cH6AiCHs7qzNJuH2XoJai5iBYz1EirQaZAu3NNWIhfNtdlZhfl4vWO2auHEAQcolltx5bBopaBL3h9T0EC5raO+F4MDiBFFmPVq+QzCYDEha65",
+  "notes": "Location : plusieurs prêts peuvent financer un même bien (mensualités, intérêts et assurance additionnés)."
 }
