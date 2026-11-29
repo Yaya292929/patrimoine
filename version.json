@@ -1,6 +1,6 @@
 {
-  "version": "1.31",
-  "sha256": "56d9b9f5a6856eb4a3e9a7f0a51418128bf0f26252d71a4093bbfdea7a7e0aa5",
-  "signature": "NTh1HXOv4XXEDDQK/VMaRPSoVgXYKzE0c2oD0TRqsWfg3qFKjzXGTSjOAgKEziApC0akvai6l12+ltyh0pVJaJjx1W4gPsg78yYw29ZmmnvpJTsvVPBM02B6lv28BWXRasmjBUxMyf17zoVB6HRDvp4TTwSafLZfD8SrdjuatwDYi2KpJ55pg3/950Jxvniu1rhOebg0BD5ja+x0BfQsVGOtHs/ng7PKiuRHUwloEAONCMm5oLgnlLahoU5AEEELfAoEd8y6t6cUAsDAWSfXYfEwr/uG1J73tpmovnwlg/b8XoyVt27FHZ/lSHw81F5CRQYmFg/fKFCW9CWRl1y+n/OZwiWCWofH4xGym1iRzWBmh1MQhORQcBnYiotY6jrZGYG8x5aGZfii6lg7ZNLBw/IYUOhzN8OsAW6C1bwYkVKLf0VZJCd/c2mUcQymif+n0tVM/xl/T8qj0OJexgNQI21KonB9T7NWh+A7yiKLdCJ0vULLknzvV93YE7ooHyo9",
-  "notes": "Les codes ISIN que Yahoo ne connaît pas (ex. iShares Core EURO STOXX 50) sont maintenant reconnus."
+  "version": "1.32",
+  "sha256": "27113bcbe81af10c2322e2d42e2676adbd11fd69d7c275b9b4afcbb92d4bd54d",
+  "signature": "bRx9iRvtn4DwlaCCRk8qdTT9AmrLqQaC32DczwXxu/j0ifiDv7S2Wzb5TbqHUTPKsGyYXdpJCdcunriK1vYl6vuEMtslf2swhNuvfBQmUp3QWY+MpYpyMd//YKCi5tTzhwGpLsoz1uqss1G8spwbokVdmxlwlh9pWyB+qRiBODu39+VA64OQSiZGBnqdE23RpUaYQJvwXKwJuALiUZOEXYhspgcf2LDjK2I/ZJ1uszkRKN/JzXwzFtp3XngfNf0pNpLUO2SgkV6+sBTU9DZDyAwmEf6icBgij/f+SnNSmf0nrG9ZUy2wR1OrOp1rnaQKF1ThEiSJum019ULaej665mNtas93INY7rwFUbS4/BgSo6mHbjKhoQNQ4utRJvvGT1+dYrc6Xo9G+vst2+n42eQtr7CIx3VyybIv2fQ30OMpOfkBiGZuWz+vlWaEB0tRqS3al3TYBcM1tkjYow1HzT3kWkDX0fMUhpu8GScw1eTyz779ty3+EiBzJfq+yCAmv",
+  "notes": "Diversification : tous les pays et secteurs disponibles, avec une liste dépliante après les 10 premiers."
 }
