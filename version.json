@@ -1,6 +1,6 @@
 {
-  "version": "1.25",
-  "sha256": "e790ff98eea8a44fae3191b101859055099613619864e05d17fc98488d5ecfe2",
-  "signature": "KthTFzu66pNpAdKHEczpO0r0hVH5NQAyU7ufQLaJMkygVqbscyA9mG/v+HQWaC/HR9hp0P88IpAZcMbiTVNUhdICJ6jEJbBhusixfUxKyR3mL9vU5e7eXgrkGXuldrvT8e68YtV6jk02y5/R0hALmxdDLubRwAA8Z2A3cVDimVbsycu+D7uuDNV8IaLrhyRo85t2Tn9gfE5KA0CodAwk0F4bYs+vW8K8tO/JbdSV8usDufQY88LB8cIWfJ1R0yO7xuPjSl1qnIr9vYcUjp831r1Q0jc25NnkW52V6GpoSqZ735eOdR9RjUTa4NAZfFYP4KgahfIAvYFVjrXWaPMQ7B6GTIsFqNaunV+n9WvVS0pKwEcaDpWa1vPOLJ3yGlJ6yIJpQqnFM+WP9tfk+53xE/sf7uXr/aMxqcdvDfe3mGPC4k3jdGP2e192nuTzTz9pvTKarKj8E+z1LxgBC8wLPvt/XHYMjYQOwaFnEV0H6NaAbpYTTjzmWuwlhbNvAC63",
-  "notes": "Abonnements : les prélèvements ponctuels (hors forfait) sont mis à part"
+  "version": "1.26",
+  "sha256": "1d7287bc111daaa561dc3f5f19e8432d20e5b9d5ce7cfa4f6bb5ea26b4757da1",
+  "signature": "kz5f/ozohVf+FYh47hMgIQCALpqr/Fhy/UpjpjA4Id/gsnazS13DITdGtW/lAeLdwn58aqdRJXmeH0+ma0M/fPQft9g/teqibcwP4W90Di2UoHNq+lWlH5mnvof/S7hJkR3cN63TfVWO0tYH8TTz/VtOpUJMRDwR0uxRUiegZznCZXf+ORBAx3STFuErP4f4nl/jCBBHm7aDPn/VGOantdcukj6aSyXNcTPKnMHeSvqOuz8IpPKgZrNAN7FMzO2HDetCl2CAXQvTh/+4GYnSw42a5dTh1Aa2Bjl3NKxq5/FTEB44VGqN6ihn3LMO1DkDwgahTI5Ymg+rujsKep4GDKfCC1AyyRQ2g1/aIJzF5Mp0C6HHgiyILfAmWoWPdVhytNTyiuSeQjXesMu4J7uWcKqxk0ZgxHIEoeH47VXiRHZw3mTSKTwaIqzt1uGUpMv9B4YjG/FkViQSNBKpcGvWciLdJLJXIYA1y4n4QrbkPwONaEyBAOY3sKvmUELQmeL4",
+  "notes": "Petites corrections d'affichage (variation sur petit écran, libellé de la vue à partager)"
 }
