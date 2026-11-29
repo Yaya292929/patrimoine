@@ -1,6 +1,6 @@
 {
-  "version": "1.33",
-  "sha256": "0e5f626738be2dd83802f0fc324bddb445e61225c03cbc9237024e4194cb7d0d",
-  "signature": "X9FXythSWMJAGR1lwqHHYapQg6wBYtP3jHs6Uw1Zf5u3aYBI+fhb3gs6sx6h9hB8zCC6h4iHUdHh1YgMhrpwhDnIFtd0X6HHvzQlczh2LlNpzxdyVH3sdBnvgTSifdAEHBRp1p5ZtDXQpX4xYdV15p8AOAgtZBBmGXnv8vt01rAGi4ssmNRwYMeSq7LnqMexwZ2hPWwayG9+ct2rFoPFhgMk4vqPkr8NoZlIMN5VLWd5zRYUG0iOzN7SINLI3pJ7zsmKTKcs7C+4B1dURVSdshOWqY9MArnN0dCptWN2CAVq0aoGgKSKphiA/CXcB1BRkJDSClhBU5h7qP9bVpYBe30hUH6QBno6sDmbswsV58mISQr/9iVVcGjm4t3qBXNeS6xqWpJMiFIT+jSz5m6HTgc+XycFGYHIUWuw2xxW77DI0IeGwSDogZ0GFBbk4s+asjksaL1P5+++Vxhvw6HTZqkrUqwuQJSyfoT/bXdgy/9fOsfQyYZg4pYfoYn4vYS+",
-  "notes": "PER et assurance-vie : plus-value en % sous chaque contrat et ligne Total."
+  "version": "1.34",
+  "sha256": "fbcee2139bbcd5397d82cece51bd5c42a53d690ea4eed54cbc43ed19c8839761",
+  "signature": "TrGxGRtKPxjJLedjUg246ufPlp/t6BmiwRRJQRdx3XnXKOzM+I2gFvRPINc+7ZIrlm4soilMSn/LXCgha95q3TbI20dku/nwS69gRg2J1mBKmDkT7MlS9Y/xSnCEbe79kIDhxq328B49duJG1XHgH7Ia5bJNelQfFoUvM3xfQblX6FnLn2tAOx6vxf8SduUbgvVYiyHZMAbuhYx0vsnd0DFVrnHgB6n2/BDvUntUbpPwdoTRMqXom5I3HAyMBDxRdtJmufmSqxhSOYyX5en1ZmycCRCD9oSbxZs1lS//iYwqGx4nsn2pCyjQU6BeGsSk2VcQL6JudxBjCPYEvDUDKzXknPoyTUnt+hua+nZvMKAhvKaJYa6r8fbRU+fmeNZD4PZpJEEAqocUZZW1kKGjlAOQ3xTRTvsKta6/D5waGQ6OwrFjCr7qpgkYQcfWCgzCgRAYZVtfqob394W54MXwqOJuVZec/k+9y12CzAPmjaxkM42WqfwLbRYBT/bfFeB+",
+  "notes": "Symbole € affiché dans les cases de montant (valeur, versé, cours, loyer…)."
 }
