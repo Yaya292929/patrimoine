@@ -1,6 +1,6 @@
 {
-  "version": "1.54",
-  "sha256": "3b9682710a6f8599a53c03e19510d8bcdc6da8daf37f0b8f5bf813e242ef21e5",
-  "signature": "V1bRExujiuyxpMhTi2vfI5XIsDXC1aAwxiaCZWn8nJW1cW078MhADgw0LFhkDbtoiYh8RSaO1HKNEFosQdI3ap3oMKFLhR4tCYTRAfpKwxkqQ9qY3qYrC5EsWMEToHyVRoDqF5l4E1+zfCCVBlf0IpqZaO2AMzd/peDTZdvLNkYWfeyejUIdzNsM5qsybYWhJI+pd4EuK/vOmr4n7dwkAt4ZEmDQznlJ59qHM7gfqXPFw9VFpRbFIET7mYyfbhD8k9JU1+5o/jQRuXPIPtFoH8L3R4eqw5UwZEKJFsHApeAl/yzXVTbd6xDDQXLJ9x4/fLbow9aMXrN6J5CdXv3/+PA2UqGYnIbF47BTs0UMRyzF6oRGxHdjdiLtUU8QcnbtOWma0qG/8Vb7UCAANNqnNUSiJYiftQcv05cjBzb4YjZZ74IbZavuGoSVy3J5EH6Ahpa+bFMwPYP0vVcbbYqbaMk1VtxFGG2zUk2pwT64RXSwdmPfO8q7DY04DYGM9Yln",
-  "notes": "Graphique des cours : 1 jour (toutes les 5 minutes) et 5 jours (toutes les 30 minutes)."
+  "version": "1.55",
+  "sha256": "dd1c0588a836e718eae665670213284c3a6a07eedac6e27110c83cb554d690a3",
+  "signature": "K/sz1hDtR5KOaHQWd0ONPG8j98NZK2SD98McZ/IisTABBORPIb+ckFwB/1M4FxB92SbmiyhqB75jl1fp1+F2mnbM+M5MuzCwv+kjuPxm560eqvXVl0fbE7GRxJH/ETQ/pF0pGzz/CvS5ZqLaboQuesee60FV0EEwswl8aSadRSbMJp6CJ1t8nJ8MadaqKUuNFroLZVbnwSaktDQArtiKQ33wROJy1vxno6Hd5EXzhCEUrT28RjeBvqykxz+7gFt9qj2vc9eZ2RRLeT2EbeQi3b9UZ7y1qW9P3SDDEfrclSM9rJY2U8WyozK9LcRfOt901JVaDFRrsdLV6XTP66W9ygu4CfJwnmWNUWbmPYfPpe3nP6Zsy3CByY9rJzBOdHiI6SRxAluAmFKZZjcVtBnaNZPCM2lf6hiCw8iQZjRd3S9rX28EZXPSt03c+cOvDJxTpRzTwecS2OMmqU94vJJuQ7ioCbWw/bjwAlgfv+lwHDyQgtLTRukAIusc03ueTNgn",
+  "notes": "LMNP : plan d'amortissement élément par élément (bien, chaque travaux, chaque meuble) avec dates de début et de fin, déjà amorti, reste et avancement."
 }
