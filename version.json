@@ -1,6 +1,6 @@
 {
-  "version": "1.46",
-  "sha256": "6c563f0d3cff005bbc1980af5ff63c329b8ed6e7c6013392b805b20e24bcddf2",
-  "signature": "N4tQMbjFvwNsDPzlckAz7gise21DXE5w8zmU8o6hwO3S36UTfSyUFRqPcJT02BoOlw2HOJMDTd8pWd85wM4lZcK+vicLiJ4NXZunjjY0/ccDLfR8bwlmb1biKuMWkBve7NDyYSS01BE9fd5w3OS15q7MCuH6OSOwYF8cu49SIv/YGBkyqIYO5kgfkhgzrJeJvu4lTIAGmIwhP35NGDdaMGLDcsjZzFJtkmT74oFw+Zqp0jDWYsipb3DjqmaO4KJLjtdnf0oF4kThOBzXGHh5AWvSr+tGqvi6J0UkI4opIASjRJXrwlwcdEqudooD/KOplkHN7Kk4yZGWnz+2RwKp1OTzQjmD4sOgSoNil+AKXSz1tKukeGpp6pCtVTunmTfi+Z0yhYQbCMseJKj9Z2wk1Qf/1HLRLCSUPBKZLAE45BFhhgqTfaw9T8LmjXelgPpY8CRnRZZCqP4wKLu1giC2oyo6Pn9gtqZRdfzF5TZqauXg7Z2K3BJMcssaDTcKQMHC",
-  "notes": "Prêts : tableau d'amortissement année par année. Bilan des biens : type de dépense (charge, petit matériel, travaux, mobilier) ; travaux et mobilier repris dans la LMNP."
+  "version": "1.47",
+  "sha256": "c1fed9babce214f111882ab2e60b2dd83b018a9535d31dab5f2b6d099c20dbcb",
+  "signature": "YtsIPkvlH0w0NlFVIzfBq/2aTMuJVKgZJRnnedtgml1bT4uNHKda97THvRibFRBmH4xWCzar4Ui4EzJniQzR2hq1bdu8cB7V3Q9N7OFvVt5x5ku3yoUqyNdvaHMTfAPvJtsGaiXFqgwM5tAC8ojxL4/AYLZcWY+dShq+Q8vCCtPJvbGM/s2c6bnSpUt1rGcgpaJApJXt0KbjO8i0YGD7FKxKWR4TWAMUFbfDKJn0cgzzxiI8gV5MdZvd4PLOrEg1SPHDhMfQ8FLQVqcat5PvVYalurfSs6BCsdfqxAFYxBaSoiXWBibBJVmhM3k/jkfxouofSRZTIQ4zE/007Ja+tRUlG5UHAa29ZvpQ6NNz8rWJKraKockXA1vvTI+k7wKWroHMNaBDvHJtMsEuumCz9tm0gtHj3Ucbp+btWzaR23SUwJIttJhQudyqCCkCgf/8V4JI21+tCpBH58lWRjvnEcymtrNoFb/YHKxYq4tvsx1ZEPyO9cN48NYgjMJfUQHi",
+  "notes": "Bilan des biens : « Charges payées », avec « déductibles au réel » seulement pour les années au réel."
 }
