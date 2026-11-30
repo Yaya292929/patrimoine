@@ -1,6 +1,6 @@
 {
-  "version": "1.40",
-  "sha256": "81e5fe7f0970c5852e1504075997cacdbd9aa45711062d4225c4cb8f32bb9f8c",
-  "signature": "RNjEPENRvfrqYLAIjL6xt7LZuKKcDVxDnGyKrrZOLJcUXcDyPQ1H5B2Gi0fS5g/tWORDESW1cuoATeMGBP4aheJxzbrwWfGS87pcVlZf6FQ+elOCGFGixXTMHvZGxfrTFbW++8LVe9U/vJujJ/b1fPQHtdoE7H9/O96CmdF5smTxSST8qHJ1/bQP0LpNxHtggVLIALZhX2lmwNBk0sCTKUjzc/aYl7H4aliXO4ajnItvQnWC0M1NCkSa2Ju4BDPsGoxSRG5HiRpmHTHWqUOXT2SCfWtXJYqSxm2T3hUXy8IezZXESF4nmCBfBm6YmmVuyjdRcqw5jm6FiZ6WjbnCV5qiZGpwr36OUHuqzDmErWm+PbxkZddSE0oVtD2X9W+k++Tn9vKhkPGDbgVpTiclD3GDScGe8cOKCJ8Gg0hixlxVRcQDdsNRiFsz4XKQJHTKCw6SYHcIBwhKco4JFT4ogYabIAaLtVFkQOjmm9hpKeuq627oA5ZOSztLqm2q7CKw",
-  "notes": "Dépenses réelles : recherche dans toutes les opérations (libellé, catégorie ou montant) avec total des résultats."
+  "version": "1.41",
+  "sha256": "ea33c5cdb186dfef49568df0c7849d48d224a15f2e96f42282ceb82847a82111",
+  "signature": "UY+Tq0g5gTL2D2Ss+pTDaESA6gk5djz2P7VLXrbqVK2qx7vXkzEJbj8HsPpmxBmYelfjoG/s4xJxxg+/UUwft3PwiliDZYozHd05goMz/MMv9ZccR/1lT9ZX/b6dj5+qHUl+wPS8VEI5MQ+szQtHJsRKKlk6gShYQq08Pg1sLmF2By2K1Sc8FzoVBP0uyAn0uJ38YUI/bhnqJ42faOmH8aF9+DPdMsWAcI9/ZwoHIYT9oyalDf6tKUQSuTZEP4RyV9IQKrAFplwVZtTXN+ih/mQafPsqgQanYAHsbZ4Alflc6k4ZBAeFq3I8PK9gWtiL3kdrHYFUceEAMoZ/fDGzoGfYcst8ps6Z5hPCaR3oFqybI866/V8WRmj8i5tQY4KzwsZG0fCJlBYCXekbEwE08E9Kd3gqRnWRMLrNKHzckPeohBMiwQ3pbR/rdHAJMf96l78NKTLIDtCFsmvgI+I+0R+4e7auw9W8Mdhv5HnWH7O4bFABvw4UsWV6qWauVhF3",
+  "notes": "Loyers reçus rattachés au bien dont le loyer est le plus proche (ancien loyer différent compris)."
 }
