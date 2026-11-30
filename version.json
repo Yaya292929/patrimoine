@@ -1,6 +1,6 @@
 {
-  "version": "1.41",
-  "sha256": "ea33c5cdb186dfef49568df0c7849d48d224a15f2e96f42282ceb82847a82111",
-  "signature": "UY+Tq0g5gTL2D2Ss+pTDaESA6gk5djz2P7VLXrbqVK2qx7vXkzEJbj8HsPpmxBmYelfjoG/s4xJxxg+/UUwft3PwiliDZYozHd05goMz/MMv9ZccR/1lT9ZX/b6dj5+qHUl+wPS8VEI5MQ+szQtHJsRKKlk6gShYQq08Pg1sLmF2By2K1Sc8FzoVBP0uyAn0uJ38YUI/bhnqJ42faOmH8aF9+DPdMsWAcI9/ZwoHIYT9oyalDf6tKUQSuTZEP4RyV9IQKrAFplwVZtTXN+ih/mQafPsqgQanYAHsbZ4Alflc6k4ZBAeFq3I8PK9gWtiL3kdrHYFUceEAMoZ/fDGzoGfYcst8ps6Z5hPCaR3oFqybI866/V8WRmj8i5tQY4KzwsZG0fCJlBYCXekbEwE08E9Kd3gqRnWRMLrNKHzckPeohBMiwQ3pbR/rdHAJMf96l78NKTLIDtCFsmvgI+I+0R+4e7auw9W8Mdhv5HnWH7O4bFABvw4UsWV6qWauVhF3",
-  "notes": "Loyers reçus rattachés au bien dont le loyer est le plus proche (ancien loyer différent compris)."
+  "version": "1.42",
+  "sha256": "40434dff520f155cce7958e6c182bd5a21ed224cf66a50710c1fb35faf354f28",
+  "signature": "FWzFlCjwpMdgv9f3Sqngci5ys+uuhBNnkL5LzEvb0yPFBrFlHhfmm+a5lMsda1g9hGE4khzit1I9heC6ivxZO/YV766c8HRHFJ3IbWsnj4ksvQwRDzHhaIGRapelUam0TXIA+MZp9dsb8Y4bJho1/VI9kjfbk4j0USAOFZAxpM8r5NwrNDjwG4COCpKrfHv0R2i55J5jrXNJsqdSDntExgy3bM7/+bQAUd8/n8djB1jFdYaLtSSX2lQjEtTJPE6t0cpdVNjiPVbVoJq0bjVllusg1qM+yQkq7GZd0FyVK3geoQeCJLEJt1EwI14+XHpV76U5chW+nB5RC2wGzb4CK4tTosmBUQOBsSK4lC1xmI4cUUwMo9PZ+WVInRsroytnIuQ4hNZfaHS7GIolv8delZcfdiNpT576N/pFujJwl3MhfhVtD1V1t0NQ6zKZbv3QTNepUiD6wdVp/Y2dnuf/NC7N3KXWAywsiJqe/mNxmQXEmhZzazYPq9+MlAkHwAqB",
+  "notes": "Loyers reçus : menu « Bien » pour choisir le bien loué, appliqué à tous les virements du même locataire."
 }
