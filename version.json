@@ -1,6 +1,6 @@
 {
-  "version": "1.45",
-  "sha256": "f87b42c6bb0e43adb10e91541ed9297d9e892d0c0b18f6d89785d04d659331fe",
-  "signature": "DNNbwAQbAs3phP3Z/axrGCEgR+kfFJxfP8ZmnyZapSbjaMKI2eP7I1L/nhmvS/5o7GPQcy8a7s2XsPZcvMqyU3heNl+6HTCgo34wk8dm7fziWfrq/+XXkQarPK25WSom5OswtbqZ26ccuQ8hKCRQkyuo751Exut4QQgikIpc1i5Vc8zgbqpVZ4HnI5K9fcDwmp6ALfyubh7XsrKfSwITi5+7uR7qtGuzAofO47dSYQlSkITAmjaqOILPw24TdiLZMbsZnJ/6WCpnYmvuW1f7r44DhmVvYHGUyEUxyT9odRKWFWwhOkZGVjFWJ61lYqWWKvKrA6Y+VJUEM+Ee6GwBQWD0p3meWf+C5dgCPaAq5iBjv9tvh9mf/8HfYR+bEBl7knGw09SSmCyQAr9A5CB3iY9ylkG2tkFyrw5G+rTxjFH1ralTYRxM9hzOkzWsSGrQ8fCht63vKIXmm6vLy78ZNaxYlITWzH/KmT3pqxXCVn5s/OgDp4SqcCZM7Y9rx3vP",
-  "notes": "Immobilier : justificatif (PDF ou photo) joint à chaque dépense, rangé par bien et par année ; capital remboursé et patrimoine gagné grâce au prêt."
+  "version": "1.46",
+  "sha256": "6c563f0d3cff005bbc1980af5ff63c329b8ed6e7c6013392b805b20e24bcddf2",
+  "signature": "N4tQMbjFvwNsDPzlckAz7gise21DXE5w8zmU8o6hwO3S36UTfSyUFRqPcJT02BoOlw2HOJMDTd8pWd85wM4lZcK+vicLiJ4NXZunjjY0/ccDLfR8bwlmb1biKuMWkBve7NDyYSS01BE9fd5w3OS15q7MCuH6OSOwYF8cu49SIv/YGBkyqIYO5kgfkhgzrJeJvu4lTIAGmIwhP35NGDdaMGLDcsjZzFJtkmT74oFw+Zqp0jDWYsipb3DjqmaO4KJLjtdnf0oF4kThOBzXGHh5AWvSr+tGqvi6J0UkI4opIASjRJXrwlwcdEqudooD/KOplkHN7Kk4yZGWnz+2RwKp1OTzQjmD4sOgSoNil+AKXSz1tKukeGpp6pCtVTunmTfi+Z0yhYQbCMseJKj9Z2wk1Qf/1HLRLCSUPBKZLAE45BFhhgqTfaw9T8LmjXelgPpY8CRnRZZCqP4wKLu1giC2oyo6Pn9gtqZRdfzF5TZqauXg7Z2K3BJMcssaDTcKQMHC",
+  "notes": "Prêts : tableau d'amortissement année par année. Bilan des biens : type de dépense (charge, petit matériel, travaux, mobilier) ; travaux et mobilier repris dans la LMNP."
 }
