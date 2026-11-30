@@ -1,6 +1,6 @@
 {
-  "version": "1.49",
-  "sha256": "cee0b1973e7262d4ef9443c6b63f6acea542d925b5d31964466b92deb393446b",
-  "signature": "ZXgXdEID9Y5h3SqvlYajzFQw6t29y8zxWxmLhA0SEfpPQELaP68IJNO3DKHPsRyIIaXd1JLCLwJJMrQhrk6Lps8zP3YZzNhzmi+k7kcHNvEtH0xN2+n5OeShwM0bLj6D7GZBQj62BdDHaVdiJDpM6C4PPmSTgjMmGA30mjiQBeTnTCy9ANsQ7wII7gvfR8XjfSe/7rOmHzFOc15FPrXKGLLWBI++ZP8rL7SCB1ILOMyvh/XMOc3rj1bvYxGGYSHjXDXOLorQu72A3+l09ZtyrhOiVFxhn91Nu6ZlS2J3Rou7emiTE5gmcS7epgS4PotB3RFI0lRo6ov+Dgltvxl/pwjqe/DseUrnOlSBXrsE7RvGOmxyl7pMfMwSCGTCRzxR5acl8cwG6zx67lRwxrVMcsjRX457M4zYjwFAMeNDFJuP36UCEIDehpkmWbYePM6PdMVfUZd28rw2Di0I3h7zgXIQFba7WHLV89m3NNGq0Li8G+tfLpfBfwG6+Qqxm5Vy",
-  "notes": "Revenus : choix du bien pour un loyer saisi à la main ; un loyer sans bien reconnu va au bien dont le loyer est le plus proche."
+  "version": "1.50",
+  "sha256": "6fd7307654ef9f144aa75122d7ba1954e4b50662bd57031b9193e150e10c7882",
+  "signature": "gm/T2P0+pl9kJrOpSC7poW10WOKBz2qrN/YsYMA2RyhAkAy4hBTe7AvuJ5UBXyWmtHKdptjfE5MU+mBNvD2Fi5ITUmE8Nb1AVmjG+VWragKAa7b72jiYA6lKL5mglPC+k5EVHep6MTN+vAAnLkUzGvUc23zzYOZBEW1lFISnCjyGY8eYjooPT6tOFgcaqbIPdpzUZruHVJk52guYGHwS3OPNWyFBePRL9G+LQzkn0EiUr3E4ILdEGHnse+KbZ34Klj+1V9d1z6w/uaHn/7T99Gov01r/NUwMLzbo69mzDNZIStONg5qzoajYNbwxNM1ftNAdVol4sG/vJB4XXFacONRxoz/ovCgksP/ttosWWbf3m0IdIOEec8yLTWJCJHoVrdVCbUNk2Rwdn6cwms0WciMOd6BLozKtQII+qM6XtQmUyPonjRhoPyo5tWjtCuo2D0RfEQYoSvnAD7B5/eA6tYnSqA/dfAf66Jpx6fSTrElXfzdArrISpxg1lf3Ebpbt",
+  "notes": "Revenus : menu « Bien » sur chaque loyer saisi à la main, pour le rattacher à l'appartement ou au parking."
 }
