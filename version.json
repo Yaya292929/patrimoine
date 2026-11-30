@@ -1,6 +1,6 @@
 {
-  "version": "1.48",
-  "sha256": "d5975c1534e7f11a008c9393cfd1b5bced18c01825543e0a43cc7ce4104592fe",
-  "signature": "CjD/DmR1DcoEmJ6wutO3bAXntJCiRvQ+7CAR12d2yQIVUqp8ddSbkg+fsC74W3bHUNay9OyHy0mxWCFBWzOKL1pRhmP8/nLHo9Fr8+y8ikL51eljac6EUe1bX9S2AT5C8uGD/Gh5I95mVFFgagpJU8oK/HcGyfE76XFWP3i6CuHvnYYt9owpYLQ3AIcQP+8whaXEFYluVBHmbrLQ7iWoTEDrK2ilvOd/5X4cGyGVy9pyWLnxp8xjoJKfLVg27dWyRqc6LRV+bb5xotWkvmAwU2D5sHv84+fwnRpIkYe91d+ptf3X6WwiOmtMjXwzbeXI5cWX33kkTh8GgIT6O3uu85BU3pRUxqrf16hS/P5Qdkmv9hDwFZwtlWa3zQ5NXSbe9KCHn7zYu0PzgX7YISPj2NkymwwmJzcjWDh/9rp4fMLspmMyOo/Q4L1T0ok/F7xM0x+byfaEBs/cm60bmk2CQS+CDE/oanAdt5bWiwoP6LZH60UlUNfOygQvecLXlJfP",
-  "notes": "Bilan des biens : capital remboursé, cashflow de l'année (capital compris) et patrimoine gagné."
+  "version": "1.49",
+  "sha256": "cee0b1973e7262d4ef9443c6b63f6acea542d925b5d31964466b92deb393446b",
+  "signature": "ZXgXdEID9Y5h3SqvlYajzFQw6t29y8zxWxmLhA0SEfpPQELaP68IJNO3DKHPsRyIIaXd1JLCLwJJMrQhrk6Lps8zP3YZzNhzmi+k7kcHNvEtH0xN2+n5OeShwM0bLj6D7GZBQj62BdDHaVdiJDpM6C4PPmSTgjMmGA30mjiQBeTnTCy9ANsQ7wII7gvfR8XjfSe/7rOmHzFOc15FPrXKGLLWBI++ZP8rL7SCB1ILOMyvh/XMOc3rj1bvYxGGYSHjXDXOLorQu72A3+l09ZtyrhOiVFxhn91Nu6ZlS2J3Rou7emiTE5gmcS7epgS4PotB3RFI0lRo6ov+Dgltvxl/pwjqe/DseUrnOlSBXrsE7RvGOmxyl7pMfMwSCGTCRzxR5acl8cwG6zx67lRwxrVMcsjRX457M4zYjwFAMeNDFJuP36UCEIDehpkmWbYePM6PdMVfUZd28rw2Di0I3h7zgXIQFba7WHLV89m3NNGq0Li8G+tfLpfBfwG6+Qqxm5Vy",
+  "notes": "Revenus : choix du bien pour un loyer saisi à la main ; un loyer sans bien reconnu va au bien dont le loyer est le plus proche."
 }
