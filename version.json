@@ -1,6 +1,6 @@
 {
-  "version": "1.53",
-  "sha256": "a9a97dc58f611802826e2e7eee37dc2cff94e4b203ffbefd89de7d8d7568d23e",
-  "signature": "GDH1YmFbEuRMYSli/BkNDpFCAYCilu08MrNAVeLW6JSHF/mZWlewDfDH0dVhl8UD4A2QCYe2MLVkIVKBkGcoSE4ZEg0U8V0ppZRPbypmFRaZdC+CPeQL1nhWf7qje9FztFofLTGD0O0eygueFlUMffP50ekG7mOnmWz01z2UFZn1EPzsH/oxFQ2gis4q7wDx6Oi96xHI90zSJvjSJbW0vdLXGnRF3fFSAWEpN6xq2iGPH7jnR/y0tfQPIL9TE1dKudcrqf2AjFEgSq7rToYKowCJphkpM1OLP22kprLMUb8X5gRxs5y00/aJk0qKaIeaCE9N7/1y+Vvok3iUXpJAhnZCaMxfdRyB8Qz/2D5DmGJUHVCetyMT0pcXBt1PNyCGFv97YpbVwWSMgkemst/ycWZajjt+6vR/jPMpJ17Z6DPaEk2IntoOWfZeIfEmgU0J6/ilBkduUH9AGqf9fTvMy7t74isJE/VE1rIs25j+SKpB47ykS3o8DFbVY4RI0rr9",
-  "notes": "Cases calculées automatiquement (meubles et travaux de la LMNP) grisées."
+  "version": "1.54",
+  "sha256": "3b9682710a6f8599a53c03e19510d8bcdc6da8daf37f0b8f5bf813e242ef21e5",
+  "signature": "V1bRExujiuyxpMhTi2vfI5XIsDXC1aAwxiaCZWn8nJW1cW078MhADgw0LFhkDbtoiYh8RSaO1HKNEFosQdI3ap3oMKFLhR4tCYTRAfpKwxkqQ9qY3qYrC5EsWMEToHyVRoDqF5l4E1+zfCCVBlf0IpqZaO2AMzd/peDTZdvLNkYWfeyejUIdzNsM5qsybYWhJI+pd4EuK/vOmr4n7dwkAt4ZEmDQznlJ59qHM7gfqXPFw9VFpRbFIET7mYyfbhD8k9JU1+5o/jQRuXPIPtFoH8L3R4eqw5UwZEKJFsHApeAl/yzXVTbd6xDDQXLJ9x4/fLbow9aMXrN6J5CdXv3/+PA2UqGYnIbF47BTs0UMRyzF6oRGxHdjdiLtUU8QcnbtOWma0qG/8Vb7UCAANNqnNUSiJYiftQcv05cjBzb4YjZZ74IbZavuGoSVy3J5EH6Ahpa+bFMwPYP0vVcbbYqbaMk1VtxFGG2zUk2pwT64RXSwdmPfO8q7DY04DYGM9Yln",
+  "notes": "Graphique des cours : 1 jour (toutes les 5 minutes) et 5 jours (toutes les 30 minutes)."
 }
