@@ -1,6 +1,6 @@
 {
-  "version": "1.52",
-  "sha256": "5afed15596b057c32118c04d256e14f2b93a54c0bd46b1d0bf43959fdb88f8d5",
-  "signature": "MeygbDn2Twgn4q+lQmLJBGYOuVkvZ0lVA19vYRnA94xMEEvMH/TYueHemIq3j3Pvzj1maTGKuynyb80BZHxO7b11eV3JY1yadayBmWyFYIPfiKFdyMDsHiO8VMuhHYRJQt/FPPTiHu5imErne0du0/Rt+cazz5LYxDwKgAppFrYrsZ9S3eI02K51CjG9EFK4p0HFaUKBRg6MIHjYP9o0KH7mBWtMHtR/4sdl8a2g0MF/+YHy3dDd9Y6YFnh1xQlo+1Poqm1elXTRTlOUIhKSpgZFtZpbkpV0Hhus0Jo/EecPomjj9aLEVGzPcoev6uukXYz2wWFor3D55ixoC+U3/74DCwlMmS61yo1cSPtSaSUW99d7YOL+6KRkgKxonmGiOFfxLkCVh3Q/iZg/6DUYELvvPFvOc1xoOhtA8CUzyFAc0K83OxHQewH30EL8v41gyCBL+vtMb7ve4NC1UCxIKT6vE5Cm3A5uveIfYI+zaLo/6lxY3fE7a6tPZ3k3HcOY",
-  "notes": "Bilan des biens : tri des dépenses (date, montant, type, libellé) et filtre par type, avec total."
+  "version": "1.53",
+  "sha256": "a9a97dc58f611802826e2e7eee37dc2cff94e4b203ffbefd89de7d8d7568d23e",
+  "signature": "GDH1YmFbEuRMYSli/BkNDpFCAYCilu08MrNAVeLW6JSHF/mZWlewDfDH0dVhl8UD4A2QCYe2MLVkIVKBkGcoSE4ZEg0U8V0ppZRPbypmFRaZdC+CPeQL1nhWf7qje9FztFofLTGD0O0eygueFlUMffP50ekG7mOnmWz01z2UFZn1EPzsH/oxFQ2gis4q7wDx6Oi96xHI90zSJvjSJbW0vdLXGnRF3fFSAWEpN6xq2iGPH7jnR/y0tfQPIL9TE1dKudcrqf2AjFEgSq7rToYKowCJphkpM1OLP22kprLMUb8X5gRxs5y00/aJk0qKaIeaCE9N7/1y+Vvok3iUXpJAhnZCaMxfdRyB8Qz/2D5DmGJUHVCetyMT0pcXBt1PNyCGFv97YpbVwWSMgkemst/ycWZajjt+6vR/jPMpJ17Z6DPaEk2IntoOWfZeIfEmgU0J6/ilBkduUH9AGqf9fTvMy7t74isJE/VE1rIs25j+SKpB47ykS3o8DFbVY4RI0rr9",
+  "notes": "Cases calculées automatiquement (meubles et travaux de la LMNP) grisées."
 }
