@@ -1,6 +1,6 @@
 {
-  "version": "1.50",
-  "sha256": "6fd7307654ef9f144aa75122d7ba1954e4b50662bd57031b9193e150e10c7882",
-  "signature": "gm/T2P0+pl9kJrOpSC7poW10WOKBz2qrN/YsYMA2RyhAkAy4hBTe7AvuJ5UBXyWmtHKdptjfE5MU+mBNvD2Fi5ITUmE8Nb1AVmjG+VWragKAa7b72jiYA6lKL5mglPC+k5EVHep6MTN+vAAnLkUzGvUc23zzYOZBEW1lFISnCjyGY8eYjooPT6tOFgcaqbIPdpzUZruHVJk52guYGHwS3OPNWyFBePRL9G+LQzkn0EiUr3E4ILdEGHnse+KbZ34Klj+1V9d1z6w/uaHn/7T99Gov01r/NUwMLzbo69mzDNZIStONg5qzoajYNbwxNM1ftNAdVol4sG/vJB4XXFacONRxoz/ovCgksP/ttosWWbf3m0IdIOEec8yLTWJCJHoVrdVCbUNk2Rwdn6cwms0WciMOd6BLozKtQII+qM6XtQmUyPonjRhoPyo5tWjtCuo2D0RfEQYoSvnAD7B5/eA6tYnSqA/dfAf66Jpx6fSTrElXfzdArrISpxg1lf3Ebpbt",
-  "notes": "Revenus : menu « Bien » sur chaque loyer saisi à la main, pour le rattacher à l'appartement ou au parking."
+  "version": "1.51",
+  "sha256": "f56e5a04fa446c350714f4ae9c483d3bac0a2de467bdca27774f96dc213c9f2d",
+  "signature": "i6nJGWhaLTjzVk7trecVU5kBWL1/uAbKiFVk8wLZy88r6WCb3VXIzF2AJTFumqzeG/frxnf+wMG9hWdoOy3B9ww4hKx5Ur8KE3Jxww71GbhtI3W7s3M9x/Hf+ut5hVplH7MDBV6eX/V/HySdb9n1wZjYy+m8WA+JOBJtD+CP347LTfg7rrn907EcWjWzoabcrWsoeXf2UO9OXxmw/9gBrIvFePpCZHb2Q2USGlX4zdIyAIrcdItjC8QtKsyLx09GzLgjKZVHSUkS+yEybLWKyRLV6wmdLgb57DAZrGCl5BpNx66ATGfW4C77snnvEyRH+QPnQAqsqcAGxIVoJ2H0riEfDMaddn3LPdCon5skqR8vILIaJWY8fWdllFkkeZVV3uUZtWvFuRgjbaNHJc7jpOd973UkvBHQUp2y6a+A8hM6LeX+SdMXpyRC1YPJeBP4OcEPdi11DOtl+OBBnj/klVcdiqlrFpJep4Jj9ZucY1iDrVOiP7w3GEpC+zmcLrya",
+  "notes": "LMNP : chaque meuble et chaque travaux s'amortit depuis sa date d'achat (prorata la première année) et s'arrête au bout de sa durée."
 }
