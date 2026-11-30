@@ -1,6 +1,6 @@
 {
-  "version": "1.55",
-  "sha256": "dd1c0588a836e718eae665670213284c3a6a07eedac6e27110c83cb554d690a3",
-  "signature": "K/sz1hDtR5KOaHQWd0ONPG8j98NZK2SD98McZ/IisTABBORPIb+ckFwB/1M4FxB92SbmiyhqB75jl1fp1+F2mnbM+M5MuzCwv+kjuPxm560eqvXVl0fbE7GRxJH/ETQ/pF0pGzz/CvS5ZqLaboQuesee60FV0EEwswl8aSadRSbMJp6CJ1t8nJ8MadaqKUuNFroLZVbnwSaktDQArtiKQ33wROJy1vxno6Hd5EXzhCEUrT28RjeBvqykxz+7gFt9qj2vc9eZ2RRLeT2EbeQi3b9UZ7y1qW9P3SDDEfrclSM9rJY2U8WyozK9LcRfOt901JVaDFRrsdLV6XTP66W9ygu4CfJwnmWNUWbmPYfPpe3nP6Zsy3CByY9rJzBOdHiI6SRxAluAmFKZZjcVtBnaNZPCM2lf6hiCw8iQZjRd3S9rX28EZXPSt03c+cOvDJxTpRzTwecS2OMmqU94vJJuQ7ioCbWw/bjwAlgfv+lwHDyQgtLTRukAIusc03ueTNgn",
-  "notes": "LMNP : plan d'amortissement élément par élément (bien, chaque travaux, chaque meuble) avec dates de début et de fin, déjà amorti, reste et avancement."
+  "version": "1.56",
+  "sha256": "6eb153ea3fbdca12353d10767d6c058900afdc554f13335796ae101f1c865c28",
+  "signature": "fb89+B84cpmS/27jcMGrTAp3ukhRi206orIQAXkEDeG0QW/LYf0Pi+vbIMD+nJ/c01mAjGrz8e+di8KkzpiggjqQtB+G0GrgxTA5Izw4cSK+EfEQh0G3/IYRq6+NLk7R82Y85cTPd5YMb6kMBxuVpfchi6iDQTuBvfyWBgyVwWpiTua/Pjp2/o4hct0w5sG1KpnVcq0HqCN9qP7MC8wBN+pE4LJacmesEUtK9MIDKJjgSFe6XpxllG6+NzK4cF8iEY4Hc1a+PSFoe40l8SLJSpGnvV4J7pDnXnHgn4vqZqYRTWa2NKa0jJCITs8cdUc13vHqY6rP3XS9rqzyUYLl3iC3DlJZCfrjTBpvnYOCM+lIxkeZrFglIy7QXIp7m75QHcZUm/zW/Id6wx1SocVrIlmxE4IgfRye3i4vj1J1rnGfNJqg2p08M7FG+bHI65MD1tWBdjzvaHyGz8zmbtstHbmWB/tw6IGH6eWvAzwRSY5+0B+L+ZSzfjTJrZFy6wvf",
+  "notes": "LMNP : avant le passage au réel, le plan d'amortissement indique « pas commencé » et le réel est présenté comme une simulation."
 }
