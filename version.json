@@ -1,6 +1,6 @@
 {
-  "version": "1.39",
-  "sha256": "d77456c1310249e7cb5dd795c7d0d13c5f1133cfd611f6db54c635cfadfdfac3",
-  "signature": "DVyLzGSchjFbYXf3Xm+hW4puEwHD/xI69hi8COHpz1iVqHAf3QWFVgetesoTy69or6v0KwOOHXxfbxPPSxxdsNCqtHInrCWOiq7+m696sn7AUs9hDm1lHHkHkUcdBbeBc6vBIMPdyUrMjHtHSeXN2X+rY93RAh9oTVw0U/O1mgLQrJ0Hb3w0Zht6ZhJg5geRxsTadGxc/p67OUYC5zU9JcZyAF7ETfMpYky364JbD58onOlASMvmpG5jYVrbabCcXt9VTi70bvgwpRCCUHAh3x+A7oyXxNsZbOHWNSTZWfXVMyIYnKqWSaRJFZ+s88fgY/TdUHGUro3Ro/DtEoW0JqXBSWZXlmJb+IpIHvLT/rhIJVK+DAWWT2fNnjunCZVAMR148y7OkunUqybX41gGvcU3EbrtG0ywT1HQgWwq3O/WBSuHcg55IIf11Xp4t0Lo7qlqNVaFECpdgkREXClB3bn0SY5hTfvz3jXw/7be1nErdCOTzOF05PggfHexX+6G",
-  "notes": "Banque : les opérations des comptes tout juste reliés sont lues aussitôt (12 mois d'historique si la connexion a moins d'une heure)."
+  "version": "1.40",
+  "sha256": "81e5fe7f0970c5852e1504075997cacdbd9aa45711062d4225c4cb8f32bb9f8c",
+  "signature": "RNjEPENRvfrqYLAIjL6xt7LZuKKcDVxDnGyKrrZOLJcUXcDyPQ1H5B2Gi0fS5g/tWORDESW1cuoATeMGBP4aheJxzbrwWfGS87pcVlZf6FQ+elOCGFGixXTMHvZGxfrTFbW++8LVe9U/vJujJ/b1fPQHtdoE7H9/O96CmdF5smTxSST8qHJ1/bQP0LpNxHtggVLIALZhX2lmwNBk0sCTKUjzc/aYl7H4aliXO4ajnItvQnWC0M1NCkSa2Ju4BDPsGoxSRG5HiRpmHTHWqUOXT2SCfWtXJYqSxm2T3hUXy8IezZXESF4nmCBfBm6YmmVuyjdRcqw5jm6FiZ6WjbnCV5qiZGpwr36OUHuqzDmErWm+PbxkZddSE0oVtD2X9W+k++Tn9vKhkPGDbgVpTiclD3GDScGe8cOKCJ8Gg0hixlxVRcQDdsNRiFsz4XKQJHTKCw6SYHcIBwhKco4JFT4ogYabIAaLtVFkQOjmm9hpKeuq627oA5ZOSztLqm2q7CKw",
+  "notes": "Dépenses réelles : recherche dans toutes les opérations (libellé, catégorie ou montant) avec total des résultats."
 }
