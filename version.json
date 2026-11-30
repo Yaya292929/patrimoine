@@ -1,6 +1,6 @@
 {
-  "version": "1.43",
-  "sha256": "c40f398de58e2386daca30de800229d1c062ed901ed0fb5fde67d461799d3456",
-  "signature": "l3r2ZXkLzmWtX4P/MJE4Vd03EA/YJBN/d1/pUpd5nIUlkQxF0eZFmSRi8eYWOVqN8WTJ1tYVWJMjt6sbBB2PREL2cDFYwMvibQIaTAZLa8Io+xyR1sOjozBUgaOmuyBUOLN0BhYDUYKqRvqgzDBsgnuditdjJKpitunCEL9b03zz4nSxhul22yv9YQnBHq9pGgmphSDr5drt2FtYszoJn7Y3G5DNcLSTI+K0bP+Vr/4k33AENwk4RSSLtvCNz5cLcB+pe00s7OPs6JyVVMHquZ1WLMn31MREz6FaFVCsdLr4xB6dea8G3zZKQF5dszLpRcfRCMf5QtneD8kiDFvQl9R7hE1U6yoIDmBfJpB5cwkUYHhpOsQKJBhrunZnKTRHd/HlnBCV5Vl5TN6eN8Z3ptpxl5NF9PCSnu2gj9x3vrFqBrUPYEVyIPuASoL/vHRnIcz60GTOf1B2G9bCQZIgaKAXpenCv94nK/fn9mTuiKZpCGoQXJErRJt0eN4xhwUL",
-  "notes": "Recherche : les nombres sont aussi cherchés dans le libellé (ex. « LE 3 ») et l'expression exacte passe en premier."
+  "version": "1.44",
+  "sha256": "552cbdf20b2d1b50e947129316d538ae5179d7f4c62a54b0af86e44632811481",
+  "signature": "aYtuZzhklKUX0vfoPlyOJXV7lahzDMQ7wVVcRAH1Df4d8+mN4m2zsxha+H2oeniITmGYel8XNoWWds63+zfnSDgdLv+Hmo+wmWEVedOO9QGKCUsRGeo7dXdPrgluvobNlF7IQ0H6aXt7wO6W9fnF/eZ0dY6HDZ3fO8nWvSjXx7w2eE1zcxgK2NCpuLWCjfWiHKiCCniPXs/mGiTjIGKfs51RVlq3rac/kPkLmhCNc30A4vds5Pgk4f0xxXBIxF6kCOngCJK6/pHXbB9Vf4Auofa2OItiTeLZHs27utOXijiEJXNHXFmOZT+yQTgkq5FSYDDbyz+1ZoEsAmfwcZnEZNyQ59vyLn4SPNNs8HEeee7JGEn497c4Y7VczpmgerjYtbOmdYuG/N/Ox+9p+vXXuTKqTeQr20ukqwjk34Vog3CuItkEfsjdEsoU0ESVCAaY/HsFsIhgZHBPXN9T8wGHBnubEZiSiWyP0j4aRkyCmw3ygo2YOjBSuj0U29HmpgNT",
+  "notes": "LMNP et revenus fonciers : la carte affiche les revenus utilisés pour l'impôt, avec un lien vers le simulateur."
 }
