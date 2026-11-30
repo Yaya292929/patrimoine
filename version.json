@@ -1,6 +1,6 @@
 {
-  "version": "1.56",
-  "sha256": "6eb153ea3fbdca12353d10767d6c058900afdc554f13335796ae101f1c865c28",
-  "signature": "fb89+B84cpmS/27jcMGrTAp3ukhRi206orIQAXkEDeG0QW/LYf0Pi+vbIMD+nJ/c01mAjGrz8e+di8KkzpiggjqQtB+G0GrgxTA5Izw4cSK+EfEQh0G3/IYRq6+NLk7R82Y85cTPd5YMb6kMBxuVpfchi6iDQTuBvfyWBgyVwWpiTua/Pjp2/o4hct0w5sG1KpnVcq0HqCN9qP7MC8wBN+pE4LJacmesEUtK9MIDKJjgSFe6XpxllG6+NzK4cF8iEY4Hc1a+PSFoe40l8SLJSpGnvV4J7pDnXnHgn4vqZqYRTWa2NKa0jJCITs8cdUc13vHqY6rP3XS9rqzyUYLl3iC3DlJZCfrjTBpvnYOCM+lIxkeZrFglIy7QXIp7m75QHcZUm/zW/Id6wx1SocVrIlmxE4IgfRye3i4vj1J1rnGfNJqg2p08M7FG+bHI65MD1tWBdjzvaHyGz8zmbtstHbmWB/tw6IGH6eWvAzwRSY5+0B+L+ZSzfjTJrZFy6wvf",
-  "notes": "LMNP : avant le passage au réel, le plan d'amortissement indique « pas commencé » et le réel est présenté comme une simulation."
+  "version": "1.57",
+  "sha256": "b3d590ca7dbd71783f126d718571fbb88015b9f0082279030db558b73c4a42b8",
+  "signature": "GgNMzzkpS59qTpLQ7doU8YNIHj/9I1xPHXZpMbrUqlbtcZIGCrFu2mrwsZR4yGAdXe49JdOjfUSSwjWCRxJfNRHhPN1PthmHaYKtXWztD845DQaYKuU/XGJ5Qt6SMFd27n5S5ioMIOtf50VS5UpiiB0/73EhxA8o2czWNwBmC3vpEzB+Td3cB9vuPTMZpJCzCM40Z1AKvaxIT4+mfGU6GF40e33Npbl1BpLDL88FAnp/pxia+LKtSxXv6k4twBbo0MDw9MQHBHB0bPgwiT1g8jjrfK5NqxVjKAt7gbrYv9OoH3k5wtj4TIMhR2sozPbgDtLoZ1huBPm8LsTpjZUiQBK1ciIpZrJXgOfxfendezwrPgIpaCBREO3S7SbzK1XOHadzuUiYCHRyS1gyHiYlBfz1dGgBMtNeoMtwdFpMNo25/nzAMB6x1EjNwDWVDk8pcEf6/YfGBpKNJBQIj8Oiq3RaXrGaWhvXLrngQk7KlCKigbCw2qUoyrn2nBvP3N4N",
+  "notes": "LMNP : l'amortissement non utilisé est reporté automatiquement d'une année sur l'autre depuis la première année au réel."
 }
