@@ -1,6 +1,6 @@
 {
-  "version": "1.47",
-  "sha256": "c1fed9babce214f111882ab2e60b2dd83b018a9535d31dab5f2b6d099c20dbcb",
-  "signature": "YtsIPkvlH0w0NlFVIzfBq/2aTMuJVKgZJRnnedtgml1bT4uNHKda97THvRibFRBmH4xWCzar4Ui4EzJniQzR2hq1bdu8cB7V3Q9N7OFvVt5x5ku3yoUqyNdvaHMTfAPvJtsGaiXFqgwM5tAC8ojxL4/AYLZcWY+dShq+Q8vCCtPJvbGM/s2c6bnSpUt1rGcgpaJApJXt0KbjO8i0YGD7FKxKWR4TWAMUFbfDKJn0cgzzxiI8gV5MdZvd4PLOrEg1SPHDhMfQ8FLQVqcat5PvVYalurfSs6BCsdfqxAFYxBaSoiXWBibBJVmhM3k/jkfxouofSRZTIQ4zE/007Ja+tRUlG5UHAa29ZvpQ6NNz8rWJKraKockXA1vvTI+k7wKWroHMNaBDvHJtMsEuumCz9tm0gtHj3Ucbp+btWzaR23SUwJIttJhQudyqCCkCgf/8V4JI21+tCpBH58lWRjvnEcymtrNoFb/YHKxYq4tvsx1ZEPyO9cN48NYgjMJfUQHi",
-  "notes": "Bilan des biens : « Charges payées », avec « déductibles au réel » seulement pour les années au réel."
+  "version": "1.48",
+  "sha256": "d5975c1534e7f11a008c9393cfd1b5bced18c01825543e0a43cc7ce4104592fe",
+  "signature": "CjD/DmR1DcoEmJ6wutO3bAXntJCiRvQ+7CAR12d2yQIVUqp8ddSbkg+fsC74W3bHUNay9OyHy0mxWCFBWzOKL1pRhmP8/nLHo9Fr8+y8ikL51eljac6EUe1bX9S2AT5C8uGD/Gh5I95mVFFgagpJU8oK/HcGyfE76XFWP3i6CuHvnYYt9owpYLQ3AIcQP+8whaXEFYluVBHmbrLQ7iWoTEDrK2ilvOd/5X4cGyGVy9pyWLnxp8xjoJKfLVg27dWyRqc6LRV+bb5xotWkvmAwU2D5sHv84+fwnRpIkYe91d+ptf3X6WwiOmtMjXwzbeXI5cWX33kkTh8GgIT6O3uu85BU3pRUxqrf16hS/P5Qdkmv9hDwFZwtlWa3zQ5NXSbe9KCHn7zYu0PzgX7YISPj2NkymwwmJzcjWDh/9rp4fMLspmMyOo/Q4L1T0ok/F7xM0x+byfaEBs/cm60bmk2CQS+CDE/oanAdt5bWiwoP6LZH60UlUNfOygQvecLXlJfP",
+  "notes": "Bilan des biens : capital remboursé, cashflow de l'année (capital compris) et patrimoine gagné."
 }
