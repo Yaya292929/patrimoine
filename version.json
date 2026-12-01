@@ -1,6 +1,6 @@
 {
-  "version": "1.64",
-  "sha256": "f00fd107770b8c0457efed0f1994409f6634f974f473cafb9471a15de151c8fc",
-  "signature": "GBv64mlZnomRDJNK1/eiCC4mqV+HsK94x9gMjc1hjIbZSoO12kQqiuBaS6exNs07AClLnInafMgC5GBcOubcQJegycbTGpZafAAPpeBkiWF+2+q0lQfGFk52UXBR7dbJL3KlVxBBKdfg8SC9AO+jEtq7tPpGofkIlaDxZnV7RQghrXjhjd9Jrk2+IIx+71r/oQVqp1xyPkMlEC0wDFKAQ4t+TkuEwxePvVQQwd5zYOPaI24MLH4ZZfG+jvtgnGtpJoXoqCKfOqrUpuakNgkHHZ/77eCj0VdYcl3lzUa9I1luI4hkx3pVej5rt4IRgI9fn3NBfDkhfSzO7n2/f8dEnMh6/qdgPbhikv7mj6xeXle5DFvxxa95lm6+RROTNrgElBSog2BPFYDozpJYWYAhhYuz/5GTXgFqzUyWvpSbN0zuquNvXtBg8tRtLj5k9bl1OsseSFuvE+WBBz7X8PEqmJlRpSkF3vIJpxkP88Afy5d1l1aGDV1Qwo4f9NRPfPFR",
-  "notes": "Mises à jour : le bandeau apparaît aussi quand une version sort pendant que l'app est ouverte (vérification toutes les 15 minutes et au retour sur la fenêtre)."
+  "version": "1.65",
+  "sha256": "47e88c4d2bbbc6a117cc30d42a72e45d267f46d86b861090dffc36bbab4651fb",
+  "signature": "jwFx3mGXYznM5RdLiGOHn+wxXw3ntupe++vKbeti5YpHO7vdOPms1dC9YZeO71lLkpKrltqGHTJmNI34uy8kdsev59BOa32KaBaJTbG+TSoD5WMaPmJWxSFM+agVSVUGumU5TFCfdMGmej43lfpOI+pQwJC9Zl/DaDPOiWTqhl1upfxrDEA+mJKnerJq6T+Mq2agBab0cNUXeZz7pmXIcQ9RcEzihN5xwxlZMjEvkMVHm4tNwhWIXdRIMzXLB+G9K54SgCEymOiYN+zLDUgdf0qYrhIBjtXNSABDWlcr8jp6RpulX9JFHLXLE2wm+wVow6EdIny9+VnOcWzGv2vVMmbzEbPyJrVkdq8smoBSoTwHMD94O1rMQi+IZLL7E5JcoMeNRazmGvlIqf4jwbJg738GPDU5VXaSjKylmWC3ZGzEaOPEjpJ5nimfh8VV7b6PmOT4rXsowiUcaMVTtrSCRWnx/HOP8Pw1cfPzrf3adWOJ43COpXxQwMg5uNyWzoqN",
+  "notes": "Bilan des biens : charges repérées dans la banque (copro, taxe foncière, assurance) à ajouter en un clic ; justificatif du bon mois proposé ; filtre « Sans justificatif »."
 }
