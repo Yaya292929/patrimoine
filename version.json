@@ -1,6 +1,6 @@
 {
-  "version": "1.60",
-  "sha256": "f79d884ee70c287e8cb0af61daefa25d76f3cd4c5ebca951d4b77d437bfa5e8e",
-  "signature": "HqhkoMdiq7zzBb68vKpAL0kW4JmRPauKMyX0XWrTHIj42yYfZjTDS1KHHxaFPClmHtrtX5NQFqwi6i6T+whMf++DUbedVPwQWioI7TXWiSe18u7p53EU3bkPNzvGXaygZoQz9p3gOYBoWDt+mWdlAqrGIU20+l5hVpiS3iDgRLh8jRiwkIgOQwzPsu6rzmoSLyhLaDMokd5Dwr1NDZiau30FegGhrrSlYyIsRjHTK58Mp7HvqZQ+oYb1D6TdhYrVX2a+xR2JUHD0CY5kChYJQJSSs0neMBjFfiwCPYUKledo+86LALrK5y8QlMbkUGglG01AaBBgNqdmgFfrXETzhmhQ6qh9ggpffUHQ9VULWdiF3Wkem4p3hk0n4Y5xEfT/FqaLQai37f/JQMpo3y6Cf4aTLHjKp/qPkewlpQVg9zQ20J7EhNiHO9yQuecSlf3IsNz3mlMNM1YSaKTiTSEZIu4LTDI0GXkfX4GQAdioD0DD2SlJrsaLTC9NtFB5IksW",
-  "notes": "Dépenses réelles : nouvelle carte « Revenus par catégorie » (salaire, loyers, CAF…) avec moyenne et filtre des opérations."
+  "version": "1.61",
+  "sha256": "b05e6b51a4e5847c30bdfadec570da94412ea469d7d75c5c44ccc2482e9042b1",
+  "signature": "my+TQqEsHK8OZFwzHXHtrVBKHmSs0NXteosijfLirGhECbDgBzu0fGJS4oHlorf6eadNnQz9JjRezJOv/XAVDfLgcN/rqhW9KbAcqYvS1/ERF1QO8nAUI8e0eIXDVIOrhQB22x3ZGpPbwUPtdWLeux2jnr7MGclR29JuAFVBd/8Syz50uKBLlTnImVkiCfhblEll1U1cNmDIwpwaXbE2Qk1cW9/nHLQseu1pJ0kU4jym2JKqEs9rPeAp0JoVcVdbkuHnNRQDvz8MwozbFDvXXvUBlwDiwrqoWgi2UHWqiHrzPdzkNodILWlwcjYECVZEVHzs/EOkteOsSSUJlb2JmJ8IK5v778w7+AkVkgEMMXzYHwe5b728IRuO/SCOYsiDSkiJMrLX6TWfKgGSgoUo9O3+iAUdByEebjOgKZCZUHVTCuW67MQT/tyPnlGAMR2femkbV2gpETubKdq5CBhlfF2krKCuFlb2TO/lz6Lf5Mzvz5aFZkdSJzri6y4dQDJu",
+  "notes": "Historique des achats : plus-value ou moins-value de chaque achat au cours du jour (colonne « Depuis l'achat »)."
 }
