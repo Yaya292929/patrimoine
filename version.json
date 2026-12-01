@@ -1,6 +1,6 @@
 {
-  "version": "1.66",
-  "sha256": "321bfc1c445824ebe2472ed0b60b8540a1a7ba5ac219463c96e315b169eec072",
-  "signature": "ZpwUO9b1mGzznivdLcvcwJw7a+FouJmEZVhwRjuZUGZNaJT25Lo4yFi87Hc7EJHJVr3F6WyxS9ZA5A+JrVIpHmgO/I4ft57oyXN6wi4r1pSm/wf4JKWFrgEgQ+2iRqGiYtEjlw+dOZtfiNb0tYzK/ouskqrHxf/+gsKwhabmY3TqY3VStPT9oGJyWJItxpAE9oklufVi1prAWRkaagWZYes8xSwf0AD0J3Jj6CEaGAr135EZjeZJRBdZQ+Ie+RZAasXpmqhPqZw4bna6lAThQ/N+qpGOt+lMxD8IjEJvOrjh4g74RuFPKrliHdhbdzzehVC2SqyiC2lauTPQ8NnSuPOXkqAsFh8IcZV1G+5SybtoVs+GjVnWVxU16mXZImGXTOT/+1ffCIjdm2Oy0SqmYOQg/yXY44ddepyeeFH0HbfQIpI7vuj+UGCxFSYbCQS+xSVl3Y91xScJqc/Pb07aMfop3QnzXPiw7qcjOqLKK2OvIA+H1KtwQzz+1AvyurgO",
-  "notes": "Locataires et dépôts de garantie (avec rappel de restitution), quittances de loyer en PDF, dossier LMNP de l'année pour la liasse (PDF + tableur)."
+  "version": "1.67",
+  "sha256": "b397dd8591d77c0e62af34cc37f3e6f9f1f1ae33df70cf6125f6d1aaa0e179c2",
+  "signature": "SbJ2osegrjgVG9WixwuJvVMkHQ405Y2T2wuvOI1PojwW8sMsfBAF6GdmycVY/oZ4YPTodnxXHX1rr798FSGGXumrRsHuy53ndRz8fdpx3yATvxBvgBiqsQS0g0ubVVPCdhpZbdHZIOt6Aw8YC8ZXkeOk8NIYOS5AJ3N6CBSh/+/0ssXIuYXZqw0WFQRnFtK3MesQYY/4Gpys4L/IHFkLc3nhVwB38e2v0+Nt1zFxyY7oawQxmFi3sbVjQFA3e2a5ymYPhAdBkc+0Y6YCIr8F1EwGYzxeJJ2bknuBhP2XUY0GkseaGQiT97TnhLg7RS29lE1Y/vf86GxRQJilFR1WC7FIwHXgLd0huYJMQ7gg57V1d+Nn5NVnVqcdpAY62Rd1ZA2V+qUIY7ZMTkvewO4/o2KoG6Xotk9TS8d+6IeuDrJqKmow7TV9VWRRjAl1fzr/8ykJPbIDBcKIO5aTMlE5QBBgIEHP5pqgNJmabJCTBSmrpmufJppLuWVkwJLnQ+Zm",
+  "notes": "Signature du bailleur ajoutée automatiquement sur les quittances (à dessiner ou importer depuis une image)"
 }
