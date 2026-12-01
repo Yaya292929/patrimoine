@@ -1,6 +1,6 @@
 {
-  "version": "1.63",
-  "sha256": "4c6e330acbe595173048a4079f5242d47364a9c0b797df3df26eadf0f3a14e05",
-  "signature": "moCaBPfyAl7ThZLWNBDnLbLPdX22W54NkVCwcNNGpFr5u27oXmKYCJp6CntrxTpQV0xs4Tqwj71DMNxn9GeYDMPZJWJMrSVTnr/XU8tf5R3Rdjkzb+Q+E+qix9D5jrdDrt7KZgCnPU1Z3qiC/wL9SdzdIY58Y7cePUNPnRgEs0cyouyco1i6S2yTt5pxf+LmlVxNGsNbM0PDTjhN14FlFKCzzA8rfrLSjIPsaSmsxe1jkEsN+ES6Rsxm7Abp7Siob1DeiSdT9UAi9suvkFsuurWGVmNwc+kdTuyT9DcRkhGm7YtYFvUfAs1w70H4HG8egSqMVqXuzzx7TvkgRBQ4xcFKAzwhJ0F98NM7RO3XpsyCGWFdU5nIAoljIa0bVMZPj+Vgqd5pDctd+YMca7wb07hkD5yX0ra6EHZ10MwDv04NX6fTkA1f7+eG4AlKqMOEOh2MkeNtVTFYgWzVSxMOSgFDEqdZDB0+KJtvrj4i6nznPSP0nV8j/g+WhJjDrBYa",
-  "notes": "Cours : pour les fonds (PER) dont le cours du marché a un jour de retard, la dernière valeur liquidative connue est utilisée."
+  "version": "1.64",
+  "sha256": "f00fd107770b8c0457efed0f1994409f6634f974f473cafb9471a15de151c8fc",
+  "signature": "GBv64mlZnomRDJNK1/eiCC4mqV+HsK94x9gMjc1hjIbZSoO12kQqiuBaS6exNs07AClLnInafMgC5GBcOubcQJegycbTGpZafAAPpeBkiWF+2+q0lQfGFk52UXBR7dbJL3KlVxBBKdfg8SC9AO+jEtq7tPpGofkIlaDxZnV7RQghrXjhjd9Jrk2+IIx+71r/oQVqp1xyPkMlEC0wDFKAQ4t+TkuEwxePvVQQwd5zYOPaI24MLH4ZZfG+jvtgnGtpJoXoqCKfOqrUpuakNgkHHZ/77eCj0VdYcl3lzUa9I1luI4hkx3pVej5rt4IRgI9fn3NBfDkhfSzO7n2/f8dEnMh6/qdgPbhikv7mj6xeXle5DFvxxa95lm6+RROTNrgElBSog2BPFYDozpJYWYAhhYuz/5GTXgFqzUyWvpSbN0zuquNvXtBg8tRtLj5k9bl1OsseSFuvE+WBBz7X8PEqmJlRpSkF3vIJpxkP88Afy5d1l1aGDV1Qwo4f9NRPfPFR",
+  "notes": "Mises à jour : le bandeau apparaît aussi quand une version sort pendant que l'app est ouverte (vérification toutes les 15 minutes et au retour sur la fenêtre)."
 }
