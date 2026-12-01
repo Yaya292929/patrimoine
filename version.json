@@ -1,6 +1,6 @@
 {
-  "version": "1.65",
-  "sha256": "47e88c4d2bbbc6a117cc30d42a72e45d267f46d86b861090dffc36bbab4651fb",
-  "signature": "jwFx3mGXYznM5RdLiGOHn+wxXw3ntupe++vKbeti5YpHO7vdOPms1dC9YZeO71lLkpKrltqGHTJmNI34uy8kdsev59BOa32KaBaJTbG+TSoD5WMaPmJWxSFM+agVSVUGumU5TFCfdMGmej43lfpOI+pQwJC9Zl/DaDPOiWTqhl1upfxrDEA+mJKnerJq6T+Mq2agBab0cNUXeZz7pmXIcQ9RcEzihN5xwxlZMjEvkMVHm4tNwhWIXdRIMzXLB+G9K54SgCEymOiYN+zLDUgdf0qYrhIBjtXNSABDWlcr8jp6RpulX9JFHLXLE2wm+wVow6EdIny9+VnOcWzGv2vVMmbzEbPyJrVkdq8smoBSoTwHMD94O1rMQi+IZLL7E5JcoMeNRazmGvlIqf4jwbJg738GPDU5VXaSjKylmWC3ZGzEaOPEjpJ5nimfh8VV7b6PmOT4rXsowiUcaMVTtrSCRWnx/HOP8Pw1cfPzrf3adWOJ43COpXxQwMg5uNyWzoqN",
-  "notes": "Bilan des biens : charges repérées dans la banque (copro, taxe foncière, assurance) à ajouter en un clic ; justificatif du bon mois proposé ; filtre « Sans justificatif »."
+  "version": "1.66",
+  "sha256": "321bfc1c445824ebe2472ed0b60b8540a1a7ba5ac219463c96e315b169eec072",
+  "signature": "ZpwUO9b1mGzznivdLcvcwJw7a+FouJmEZVhwRjuZUGZNaJT25Lo4yFi87Hc7EJHJVr3F6WyxS9ZA5A+JrVIpHmgO/I4ft57oyXN6wi4r1pSm/wf4JKWFrgEgQ+2iRqGiYtEjlw+dOZtfiNb0tYzK/ouskqrHxf/+gsKwhabmY3TqY3VStPT9oGJyWJItxpAE9oklufVi1prAWRkaagWZYes8xSwf0AD0J3Jj6CEaGAr135EZjeZJRBdZQ+Ie+RZAasXpmqhPqZw4bna6lAThQ/N+qpGOt+lMxD8IjEJvOrjh4g74RuFPKrliHdhbdzzehVC2SqyiC2lauTPQ8NnSuPOXkqAsFh8IcZV1G+5SybtoVs+GjVnWVxU16mXZImGXTOT/+1ffCIjdm2Oy0SqmYOQg/yXY44ddepyeeFH0HbfQIpI7vuj+UGCxFSYbCQS+xSVl3Y91xScJqc/Pb07aMfop3QnzXPiw7qcjOqLKK2OvIA+H1KtwQzz+1AvyurgO",
+  "notes": "Locataires et dépôts de garantie (avec rappel de restitution), quittances de loyer en PDF, dossier LMNP de l'année pour la liasse (PDF + tableur)."
 }
