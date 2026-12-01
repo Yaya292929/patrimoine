@@ -1,6 +1,6 @@
 {
-  "version": "1.59",
-  "sha256": "be695be6bc718e51a3395a929dffa1c6e243e6a31bd51116ed94f04c0460094b",
-  "signature": "jTtCcbheEoIbpmiiZaZZweh2iaX/DKeEk5/I793vhy3lrxIicE1f+I7WgMIsJmZhxsvhXwvFmJUgiJATbd9Kbv12AdnpOpQutCx8jUu61xrkTPEMJGBqIai2Bcg/ELjrFtqsAa5Ui4/EiQImalH36dmuzcFMoELphyZBfYDyb3txDPjt6eptKGuF/54NCV/DX9GZy8Tvf+vdfK8F3D0lfWB3Y2Pa3UiBvpAaI6eZ3FeTIKoFf7PaZW1bY15wT03Tjn3Y6DO41mLskhFUyDwB27W4Y9NIFdXZREImdvLqafLtRPPz0eTnh3VI2PpBu+WsMTpGTWvKWmmf1vThV3T23AE7h3pwNL549+Q5tFD7ijcbXy3zoWKpDINrQ7L1IqSzGsPPLn9rhmd2N75Au7tCeOb4zLboDU1QggDHfwiedeBvilbzD+4VsVkoswv1SNJKRMybM7gL5mzdBxQmlhEkj5xPQ9d+St+D6OiEp9YlG1xNGWc9GVRjIGW3O9dKAFpM",
-  "notes": "Bilan des biens : menu Type sur chaque dépense (charge, petit matériel, travaux, mobilier) pour la reclasser d'un clic."
+  "version": "1.60",
+  "sha256": "f79d884ee70c287e8cb0af61daefa25d76f3cd4c5ebca951d4b77d437bfa5e8e",
+  "signature": "HqhkoMdiq7zzBb68vKpAL0kW4JmRPauKMyX0XWrTHIj42yYfZjTDS1KHHxaFPClmHtrtX5NQFqwi6i6T+whMf++DUbedVPwQWioI7TXWiSe18u7p53EU3bkPNzvGXaygZoQz9p3gOYBoWDt+mWdlAqrGIU20+l5hVpiS3iDgRLh8jRiwkIgOQwzPsu6rzmoSLyhLaDMokd5Dwr1NDZiau30FegGhrrSlYyIsRjHTK58Mp7HvqZQ+oYb1D6TdhYrVX2a+xR2JUHD0CY5kChYJQJSSs0neMBjFfiwCPYUKledo+86LALrK5y8QlMbkUGglG01AaBBgNqdmgFfrXETzhmhQ6qh9ggpffUHQ9VULWdiF3Wkem4p3hk0n4Y5xEfT/FqaLQai37f/JQMpo3y6Cf4aTLHjKp/qPkewlpQVg9zQ20J7EhNiHO9yQuecSlf3IsNz3mlMNM1YSaKTiTSEZIu4LTDI0GXkfX4GQAdioD0DD2SlJrsaLTC9NtFB5IksW",
+  "notes": "Dépenses réelles : nouvelle carte « Revenus par catégorie » (salaire, loyers, CAF…) avec moyenne et filtre des opérations."
 }
