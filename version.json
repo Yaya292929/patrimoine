@@ -1,6 +1,6 @@
 {
-  "version": "1.58",
-  "sha256": "8b275cfeaeaa038f7a6a95010a6f98556be0d06c953a1caa25189ee24ea9a39c",
-  "signature": "FyWHQgYEAKL/7KTWMmnVbjNA7mBD28ztiUjI6ihfF+/K125e0smkjIETFif1wlDOrGBSEiXVTCaUFuW0f8687hb8KLkDoUPnQfk42PhG80cByNbBOGLBrVX7R65+FHAaXciZDQOkXfK8/c6zDtswiP0oYMCVsZyHwmbhLdgbsOlXLyNfWDUdYcKv0woeK2dcUHfNDL+OznXH4DWJhywWoKvs3Jz146DvbW0VLHZdvkJsq5LodR42Iys6RNjvZ0uWrfj4OWQlEcHTXlynZtwM0eKitdA9UshHN+fZGfkonV4XJiSlUkVJzmO4VLKBmyszkaibrgnhxGrXKXwCder/AAxP4XEK0qbpBqc40Y0FBPhrkfxkZeMXhQWMFJ1phdD7ujrFPEfmeGd/UTTb970CmnbcE7hkpU25F/GAeVFz1FVDc0bjDIV7rP+7AT2LduKQlxqyr6WRFzDzxFj8zdKGkMOsulvI0JUSaSfOV3rHXKVEkxOy86whme/BtD0EWUIV",
-  "notes": "Immobilier : la case Travaux du tableau des biens reprend les travaux du bilan (grisée) ; plus-value et rendement recalculés."
+  "version": "1.59",
+  "sha256": "be695be6bc718e51a3395a929dffa1c6e243e6a31bd51116ed94f04c0460094b",
+  "signature": "jTtCcbheEoIbpmiiZaZZweh2iaX/DKeEk5/I793vhy3lrxIicE1f+I7WgMIsJmZhxsvhXwvFmJUgiJATbd9Kbv12AdnpOpQutCx8jUu61xrkTPEMJGBqIai2Bcg/ELjrFtqsAa5Ui4/EiQImalH36dmuzcFMoELphyZBfYDyb3txDPjt6eptKGuF/54NCV/DX9GZy8Tvf+vdfK8F3D0lfWB3Y2Pa3UiBvpAaI6eZ3FeTIKoFf7PaZW1bY15wT03Tjn3Y6DO41mLskhFUyDwB27W4Y9NIFdXZREImdvLqafLtRPPz0eTnh3VI2PpBu+WsMTpGTWvKWmmf1vThV3T23AE7h3pwNL549+Q5tFD7ijcbXy3zoWKpDINrQ7L1IqSzGsPPLn9rhmd2N75Au7tCeOb4zLboDU1QggDHfwiedeBvilbzD+4VsVkoswv1SNJKRMybM7gL5mzdBxQmlhEkj5xPQ9d+St+D6OiEp9YlG1xNGWc9GVRjIGW3O9dKAFpM",
+  "notes": "Bilan des biens : menu Type sur chaque dépense (charge, petit matériel, travaux, mobilier) pour la reclasser d'un clic."
 }
