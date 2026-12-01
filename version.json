@@ -1,6 +1,6 @@
 {
-  "version": "1.67",
-  "sha256": "b397dd8591d77c0e62af34cc37f3e6f9f1f1ae33df70cf6125f6d1aaa0e179c2",
-  "signature": "SbJ2osegrjgVG9WixwuJvVMkHQ405Y2T2wuvOI1PojwW8sMsfBAF6GdmycVY/oZ4YPTodnxXHX1rr798FSGGXumrRsHuy53ndRz8fdpx3yATvxBvgBiqsQS0g0ubVVPCdhpZbdHZIOt6Aw8YC8ZXkeOk8NIYOS5AJ3N6CBSh/+/0ssXIuYXZqw0WFQRnFtK3MesQYY/4Gpys4L/IHFkLc3nhVwB38e2v0+Nt1zFxyY7oawQxmFi3sbVjQFA3e2a5ymYPhAdBkc+0Y6YCIr8F1EwGYzxeJJ2bknuBhP2XUY0GkseaGQiT97TnhLg7RS29lE1Y/vf86GxRQJilFR1WC7FIwHXgLd0huYJMQ7gg57V1d+Nn5NVnVqcdpAY62Rd1ZA2V+qUIY7ZMTkvewO4/o2KoG6Xotk9TS8d+6IeuDrJqKmow7TV9VWRRjAl1fzr/8ykJPbIDBcKIO5aTMlE5QBBgIEHP5pqgNJmabJCTBSmrpmufJppLuWVkwJLnQ+Zm",
-  "notes": "Signature du bailleur ajoutée automatiquement sur les quittances (à dessiner ou importer depuis une image)"
+  "version": "1.68",
+  "sha256": "607aba11231e2afb91ee06b63e520e5cb0d97d00c12121e52894133d40e532bd",
+  "signature": "Lpgb7ytq4twqKOcHxwIaUkyo4b4LVH9KxcJq8kkXWGU4r9TrGc8UEVWgpE2bHixtYEbOcMWmbYxHpE0l7AONb90snaUVr8QA8mYweZzjjl8J1h1c274WTn+CT2uE7RFeIGCUosxJ+/SZD974N8sYOu65OVyZgfeePwLfoE4OsuyEwOAiV95WHThevH9lHTfCo3nIe0IGtMJzzoTqCgb90HHFhpjlpsUtggNEhSIbCA5FC18B7n34HFSCeX4GvzmXCjd8ZLF4BeLVDwpwN07ETWhMTWWe2x/IekGyssF/bsAH8ktIEtY3prrSeJ7XkwchDVQZZwbHbdJL3CTFJ2E3JYkk+niB0xzmiIjzFttiPd/3fAnhcFw9S3zoW6H7/K0WuP8q2UHGh3ZSuvioZokyaF0CT79ancpRZcf91g0lQ5/YGFwjtn9qODcuY8VaJhas8BN1INUxCWbhZxj+upc6gBWttwIme4PIAqfculZ9SgPALHneduB6Kv01xaRfD8vf",
+  "notes": "Dons dans le simulateur d'impôt (7UF 66 %, 7UD 75 %), catégorie Dons dans le budget, case 7UF dans l'aide à la déclaration"
 }
