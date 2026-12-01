@@ -1,6 +1,6 @@
 {
-  "version": "1.69",
-  "sha256": "e5ebbe3d0eb7566ad3e84308a3c9fda7f8ffc628c97ca8c6bc98516a72730eb4",
-  "signature": "iq4JBp5ls6zQqK5rOxDcnygTLZ3LxXhFZ3gyFpVRQkugJBHrUr4EtX+udZEosqC7UCKZJnbTtBbAOFLz228q1wRUaeJxjmmRrCEf6pxy7Dc7VOqNgMM0X5o7/Av6mrmSclsku7sFuWvyo2YYZmsVe79Bn/zYjBNuJ/CegiNdQ8PDe27pvE2LcRT1iPPhz4fSj/NJYkn5M0DNderSXfgIVkx82YEXwoRH+TZHNTglXxvPDJdEmUIwkQCqS/IIWaWCCS7Wm6+i5TNTTSPYVtV20hIfKyb+obrjglq3s8UkiD1DVui2jK8VBqYluz4jugSzs6mOK048XCSD7nUyvMrcTqrH16AYhPZXSFxpwi9Ciw51D5AXXiQnfEXgVgmDSvtpyy7gDG5nobL+j2nbI2hDbLw6Q3CBZu6VYEK4ERDCzEv9VRStyBy47/oDSn5Cujjll85lqqOfhlmX1OvQDDafWSovgO2Msr0WK3+fSzIJeKo84nM18THqgoYMfdQjNCGf",
-  "notes": "Prix du marché d'un logement avec les ventes réelles (DVF) ; fin d'année : gain d'impôt d'un versement PER ou d'un don"
+  "version": "1.70",
+  "sha256": "f282a27c181aa65888711bd20caf28c6708327f990d4e1f9fb6d080b0c3ef8db",
+  "signature": "EGbu19W+NHaaA1rh3kx/xsp0c/VgIHE+GX+Nwre8dNPLTVC7vb0aWjl2QQf75YP3Fgij+piB6iKcuKBhxgpk+jlLYEVTvlqdKnYwhhQ2wf8jEiqXE/L4BejlfQw7M4imS0UVugNzYMxNYqBxxsomFMnVTZkYKv7I8Lvmq+/Hibb/RxiJz7ibAQJr9OpA1fek1MaBjfjTIkQ1Hy9pHLaOoHHdfrbQbsN5TuS3JkWxo06E3KB3mZ9t8oawpxY7H7X1HJ6XPnoqfqgRSu4KgZTm1ubkoOFXQpz6FQuJ6BvekY5I5pkatlakSnhpPWt+nZfSqzXdETKTw75DH7t3h8YOndj/ME9IJYyRzBSak9/ftMn9xsVF/dX6MyRTJxo9itod2bPOBl7aqMippJI93xLQUzA7Muh7CVLD33CGjP1RYoVdcWr17ocJMXUiJoC0NpRnZ6haANf4Wmy3+VHr8xvyrunlwD0C3BthO/5/J7vfqzUzPuGjPkmna+Jblna61hBE",
+  "notes": "Prix du marché : appartement ou maison, rayon automatique, communes voisines pour les villages, message pour l'Alsace-Moselle"
 }
