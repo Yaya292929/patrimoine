@@ -1,6 +1,6 @@
 {
-  "version": "1.68",
-  "sha256": "607aba11231e2afb91ee06b63e520e5cb0d97d00c12121e52894133d40e532bd",
-  "signature": "Lpgb7ytq4twqKOcHxwIaUkyo4b4LVH9KxcJq8kkXWGU4r9TrGc8UEVWgpE2bHixtYEbOcMWmbYxHpE0l7AONb90snaUVr8QA8mYweZzjjl8J1h1c274WTn+CT2uE7RFeIGCUosxJ+/SZD974N8sYOu65OVyZgfeePwLfoE4OsuyEwOAiV95WHThevH9lHTfCo3nIe0IGtMJzzoTqCgb90HHFhpjlpsUtggNEhSIbCA5FC18B7n34HFSCeX4GvzmXCjd8ZLF4BeLVDwpwN07ETWhMTWWe2x/IekGyssF/bsAH8ktIEtY3prrSeJ7XkwchDVQZZwbHbdJL3CTFJ2E3JYkk+niB0xzmiIjzFttiPd/3fAnhcFw9S3zoW6H7/K0WuP8q2UHGh3ZSuvioZokyaF0CT79ancpRZcf91g0lQ5/YGFwjtn9qODcuY8VaJhas8BN1INUxCWbhZxj+upc6gBWttwIme4PIAqfculZ9SgPALHneduB6Kv01xaRfD8vf",
-  "notes": "Dons dans le simulateur d'impôt (7UF 66 %, 7UD 75 %), catégorie Dons dans le budget, case 7UF dans l'aide à la déclaration"
+  "version": "1.69",
+  "sha256": "e5ebbe3d0eb7566ad3e84308a3c9fda7f8ffc628c97ca8c6bc98516a72730eb4",
+  "signature": "iq4JBp5ls6zQqK5rOxDcnygTLZ3LxXhFZ3gyFpVRQkugJBHrUr4EtX+udZEosqC7UCKZJnbTtBbAOFLz228q1wRUaeJxjmmRrCEf6pxy7Dc7VOqNgMM0X5o7/Av6mrmSclsku7sFuWvyo2YYZmsVe79Bn/zYjBNuJ/CegiNdQ8PDe27pvE2LcRT1iPPhz4fSj/NJYkn5M0DNderSXfgIVkx82YEXwoRH+TZHNTglXxvPDJdEmUIwkQCqS/IIWaWCCS7Wm6+i5TNTTSPYVtV20hIfKyb+obrjglq3s8UkiD1DVui2jK8VBqYluz4jugSzs6mOK048XCSD7nUyvMrcTqrH16AYhPZXSFxpwi9Ciw51D5AXXiQnfEXgVgmDSvtpyy7gDG5nobL+j2nbI2hDbLw6Q3CBZu6VYEK4ERDCzEv9VRStyBy47/oDSn5Cujjll85lqqOfhlmX1OvQDDafWSovgO2Msr0WK3+fSzIJeKo84nM18THqgoYMfdQjNCGf",
+  "notes": "Prix du marché d'un logement avec les ventes réelles (DVF) ; fin d'année : gain d'impôt d'un versement PER ou d'un don"
 }
