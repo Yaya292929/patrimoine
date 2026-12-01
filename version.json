@@ -1,6 +1,6 @@
 {
-  "version": "1.72",
-  "sha256": "e6936082ae8223ecaab1c723e0d9a4c034bd9413d6824643728dfeb51102486b",
-  "signature": "Rv/hZs7luTeSDzZvQu1YEDeCHrUxu0peGGS+nq44aU0ef7mWjQVW2iUfOebepTn7eDDB58lfIHkVwKhKr1CX+3Zb63iqF5waNQGP15JIvrtPmXKHdl97O3HgamjiiQgxroGemQtdyKAX5Ep+TZvwtf0p+mmlYrdSc6pYWEhjhsze90t8UbYx3ofrXGdNQt7XvQiylEhVTXRnlHBFvMCTp1H2+WOP2iHZ1TWMCL/NNB5hPZ7M4May5/2MyX3v8bFA/unJdLR3aQqOn+o7RNcFY7FzTJSekgL5ivEyPgR6oqmdlz9QKvwP/VkPrKoJFyO9yAq5GXTIMiUUFl+nYwADuKJRlv+b9aDqtGOZVtJC0IhTEa9AwobY6xSRRzKKQv93ic19zq7JwfJWyAjA9YE7+Tj0ix2jMOM6yRmYOtW5q5ZZy2bKBJJ4JKqLE3QaiJ51kS79+AtXflkWwUt0OEJOPkPDsbFWaaDtCjxc72J6SuJCjuQMMEHfKnNiMmUYumTY",
-  "notes": "Alerte quand un prélèvement change, prix du marché des parkings"
+  "version": "1.73",
+  "sha256": "5077cbe37b6fb39f6511a006acc4bd78794fd474c792d5057df7efaf376aaed4",
+  "signature": "bagH3iJs8BtD6cfJKzjjF/zgVBPqhj5z8u40AwR7IDRFObsPHWyvbDvHUe42cMUHw+iTnDHNqGHw9TYcu48CaeqcE+pyDmKk62wX9ao/0un8UlolILQ2k2HAIxoe8FhNJJflewqfuJ/BD7wD5wx+qb0tjjAooCLLF7XypMWJUTMWyE+RqWmDvmGaTgB/0nAalHbHo67ZyngWbcLHTMZD0xXRJ8YD9FKSsbjwGJ3N8HFX706+3w3c5jM+pwlXnvMDxfJ26cYIAu5HdlAzv1MZGm/VyauOZgVvYnsDTHfnwAGLSlM3HXWQewn9eV/XXcbiAOlPHrw5aQIZmzUTcRRD2bveUjS1wRTkEJ4mRcG80Lozny7oCOMcStQourfVvW2DutiC/Av0896I+LUiYqPhHRAKXdcSxRy8/gBzkXlzos/mYdNvKeZ1PGtKRY9x44VhSxh7BgmsoVhYUB+tIcM+1aJyzAg7yjjMgMaqFgkd1/XntYarcTyiizLM2NbfnAOb",
+  "notes": "Suivi des loyers reçus et alerte de retard"
 }
