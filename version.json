@@ -1,6 +1,6 @@
 {
-  "version": "1.74",
-  "sha256": "a862194944b0dcc71e60ff4e26015c441bdc74674f87771b08b06b5fe7c32eb4",
-  "signature": "V3WxMI04yQrqWYcs59PJ4Q9zu2VG8IXFfMcH1FWpvpF+WcNx/kheiv2XSfVOgigVp3RoTfnxg/OflcnGBXdZuP4AgycVU2g2vw2QeLlsXaESlvyyeYibcG8ollmOa8zZKZ5JGqBy2AsfOfjyFqPt4GGQY1S2iTTrCEdhD6cZrJfjhlzpiiWZ/KEqUP0OdgX4GmtouoquM0095NAkhV9KS0kj3iiVjLtiT39SUx4VcuROOto8c+Yf4ZcgfmGl3euGE/5CVQCMpQ7xOQN8R1CNfbrPaeoipwFdf3W3qFQG00CB1QCKRQFFwscDS1QAI/hDVD6cC8m6nvPbnSIEcK6TEO+hYr8VFh/78dtzTQCVkr27unRhZIVVrwU0/vFmuLMTDkcvdSKFYhbE60DhX92vBzFhkKKGS9Ardgm7BDZ88uxfgDl9m6lB9SJeyyEujkxB9gTbJwnaDgdfEXAixqBTMxh/T11MXVxQLCZxdj1s+2OhST2k8K7AoVFw3GvoVgpv",
-  "notes": "Assurance du locataire : attestation et rappel annuel"
+  "version": "1.75",
+  "sha256": "a31cac29ac968111d24885a99e529ee406f22d11d4de90451f1ebbd3c46c475a",
+  "signature": "NiZ3wCEZWQLtX6xlxy5n3Ybyk/NK605vOk9zjYW+swGJZO1iq+8jnpny0aNJMPriMT40MBtdM1wYHw7RY2RNdImUoqJcR5bFzsOwFNl/vYqG5xBEMGrpYEHnzP063iFcIgBp6LKXcP4lQNZBn9HZgo9S7e2OtUzehIS+Mdp1A5+qmIB5bNDUpfAolhL392laRPg8jMUROg5v/lmdM3B1G/03VLQnFQQUZBHSnibV0M8Vg5y78EUTKh3/2bCNO3xOXhMHyTomgBlrx6iHcD82oJflQw+bzhsl3HAcwOuB1S0ZwdAXPQb57uW0ZC4PO2wcRkTLD9VC1r3PSJmFf/jyQfPk2gTS5D1F85W58jqM7mzaGTe29Xq30lkvY9S+sGIfzarEW1vKpkCbrs8glAoici7BqPGT6Wc2EbNKYZjiIrsNzUJM/Vrq0V6vjQvYCt/itiyXBOIlkw0zbewPLnlaH6DX1d/XwmxsLMIJQrYUmmX3amA7mUHca9Dqhcv9PT2C",
+  "notes": "Dossier de chaque locataire : pièces rangées et liste de ce qui manque"
 }
