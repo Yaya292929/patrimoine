@@ -1,6 +1,6 @@
 {
-  "version": "1.73",
-  "sha256": "5077cbe37b6fb39f6511a006acc4bd78794fd474c792d5057df7efaf376aaed4",
-  "signature": "bagH3iJs8BtD6cfJKzjjF/zgVBPqhj5z8u40AwR7IDRFObsPHWyvbDvHUe42cMUHw+iTnDHNqGHw9TYcu48CaeqcE+pyDmKk62wX9ao/0un8UlolILQ2k2HAIxoe8FhNJJflewqfuJ/BD7wD5wx+qb0tjjAooCLLF7XypMWJUTMWyE+RqWmDvmGaTgB/0nAalHbHo67ZyngWbcLHTMZD0xXRJ8YD9FKSsbjwGJ3N8HFX706+3w3c5jM+pwlXnvMDxfJ26cYIAu5HdlAzv1MZGm/VyauOZgVvYnsDTHfnwAGLSlM3HXWQewn9eV/XXcbiAOlPHrw5aQIZmzUTcRRD2bveUjS1wRTkEJ4mRcG80Lozny7oCOMcStQourfVvW2DutiC/Av0896I+LUiYqPhHRAKXdcSxRy8/gBzkXlzos/mYdNvKeZ1PGtKRY9x44VhSxh7BgmsoVhYUB+tIcM+1aJyzAg7yjjMgMaqFgkd1/XntYarcTyiizLM2NbfnAOb",
-  "notes": "Suivi des loyers reçus et alerte de retard"
+  "version": "1.74",
+  "sha256": "a862194944b0dcc71e60ff4e26015c441bdc74674f87771b08b06b5fe7c32eb4",
+  "signature": "V3WxMI04yQrqWYcs59PJ4Q9zu2VG8IXFfMcH1FWpvpF+WcNx/kheiv2XSfVOgigVp3RoTfnxg/OflcnGBXdZuP4AgycVU2g2vw2QeLlsXaESlvyyeYibcG8ollmOa8zZKZ5JGqBy2AsfOfjyFqPt4GGQY1S2iTTrCEdhD6cZrJfjhlzpiiWZ/KEqUP0OdgX4GmtouoquM0095NAkhV9KS0kj3iiVjLtiT39SUx4VcuROOto8c+Yf4ZcgfmGl3euGE/5CVQCMpQ7xOQN8R1CNfbrPaeoipwFdf3W3qFQG00CB1QCKRQFFwscDS1QAI/hDVD6cC8m6nvPbnSIEcK6TEO+hYr8VFh/78dtzTQCVkr27unRhZIVVrwU0/vFmuLMTDkcvdSKFYhbE60DhX92vBzFhkKKGS9Ardgm7BDZ88uxfgDl9m6lB9SJeyyEujkxB9gTbJwnaDgdfEXAixqBTMxh/T11MXVxQLCZxdj1s+2OhST2k8K7AoVFw3GvoVgpv",
+  "notes": "Assurance du locataire : attestation et rappel annuel"
 }
