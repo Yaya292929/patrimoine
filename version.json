@@ -1,6 +1,6 @@
 {
-  "version": "1.77",
-  "sha256": "68aefc5c306b08e544890ab99b4c7f6539a52bf6b9a3f01c739dfe4020180ff5",
-  "signature": "DCoY2vIBHN/kMSbc5uJsa7Htm0QqyN8JMqUdmnYAUcVQNO7F7iSlWhCGsxpSIpgm/DE4zAHLkHBfVPmsCAbXULph2bc3Fx7Xy/OatNo9PEtsV2vr/+xXF4QngRasborIedXIAk2DJYONzAXtl1zvcdlLyMpyu0YfjYkYAhqiz3TfNK+MNDb6KvJ0lSnq1TpqPf4f8piwY8hOlXUz1UrJZoCNgZpahbEGlB0zvSQwpLS1LGRFO5OlmSKBADNC7ykcSGgMNTTpwgAb1E6g3LiY19ZEiMeRK5QPYG61fgubLMsS4+j83xykTM6y2hIeOG5ndujuzEqOC/cnG6CkLkR/ok1uqOSHuAGmPFIYNAqJzoqcsjtqPQ1+vUSR+Wo+I75AhRRbdJLJnZpxWFIcaQtwayTj55DEHDSHPEpMRzIGTQwqXxklMjF5oWTczb29F/kgF6H0RfJMYyZRSANwWlPuCRttEFUFj94cw+q0uI6UNAd5zjVOPF5Gmr3nMTfdRojj",
-  "notes": "Loyers : retards rattrapés affichés clairement"
+  "version": "1.78",
+  "sha256": "aba43f12e39ecc7eefbc48f093e134bfcaf4e9d7662833c15f8b7c407d1c1901",
+  "signature": "VVSQwMg6i04/e3JtKmsLXdT++71fLqU2RD+tUK1pumskuFiVhpHxw+NuVgktXuezlL79nP0nBebmSgxgavi5N4QBU9lsn0BC+Hit93bHngqfJLU0Wuj+IpwdJjTDXmAuUxJ5pz2rm+FizKL4QZvWPGlh+wmwFY4Jj8fn58kztXD0uaoEHeibqu3aWyIhkUZWa2jKKvcZ44KdBM7Xga3h6KOUrRvn55KX4usJOalyXpHCxwPnrst1M4Ofp/9B6SpL5V00umfo97NsJwVT9CT3B9bdJVRIqFH2MUhENSiuVvrMdC3P1jIm3wzfCk//UR3cMLtv+VG+zAYv3kEzi0+nwunu3H7FqdJUMb9pB66XbF/B4vpgvssREVTyVoGwUyLCHlANVcMMUCsKNaw0TEGJWvcgHy1fhNMYYOPy/bG8DnGNsVBzxHkZB8N7Fb0uZitsdH1KpJjtEyHTMMxK66etkeydBFMG35ATIRNpLw97q1DYk1aB40I2vyJwkBETb6qT",
+  "notes": "Loyers : date de paiement de chaque mois et jours de retard"
 }
