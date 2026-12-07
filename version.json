@@ -1,6 +1,6 @@
 {
-  "version": "1.78",
-  "sha256": "aba43f12e39ecc7eefbc48f093e134bfcaf4e9d7662833c15f8b7c407d1c1901",
-  "signature": "VVSQwMg6i04/e3JtKmsLXdT++71fLqU2RD+tUK1pumskuFiVhpHxw+NuVgktXuezlL79nP0nBebmSgxgavi5N4QBU9lsn0BC+Hit93bHngqfJLU0Wuj+IpwdJjTDXmAuUxJ5pz2rm+FizKL4QZvWPGlh+wmwFY4Jj8fn58kztXD0uaoEHeibqu3aWyIhkUZWa2jKKvcZ44KdBM7Xga3h6KOUrRvn55KX4usJOalyXpHCxwPnrst1M4Ofp/9B6SpL5V00umfo97NsJwVT9CT3B9bdJVRIqFH2MUhENSiuVvrMdC3P1jIm3wzfCk//UR3cMLtv+VG+zAYv3kEzi0+nwunu3H7FqdJUMb9pB66XbF/B4vpgvssREVTyVoGwUyLCHlANVcMMUCsKNaw0TEGJWvcgHy1fhNMYYOPy/bG8DnGNsVBzxHkZB8N7Fb0uZitsdH1KpJjtEyHTMMxK66etkeydBFMG35ATIRNpLw97q1DYk1aB40I2vyJwkBETb6qT",
-  "notes": "Loyers : date de paiement de chaque mois et jours de retard"
+  "version": "1.79",
+  "sha256": "3417f8222a5f1ad5a0e742db7487a36b2582d10fee8b1a759ac55030abddb93b",
+  "signature": "aUoirTou+v2m2nBaRXtpKZ+wohUNdZCMs1gfmGG4Z7OiKs1MHvS7omd0m7L8YKBdiZTNYLqkh6BklqqvQqsXP8NICuHIvho5SVcLpkOm9y3q2/UojZgYuIttKM1P5OUsVDdaHK5aM1tkTUxq7JYhCtA0XfO16MXDo2AKdnLjUKcAhhjEI3XA3eVMc9hgcGIAfA73uDZ/XEdqBIYEqdjeC9MqEUC31QS4wAVxo3rneYj07HRH80ivq2SjXKSISKrjciKUrk+hh0rdzorK08kh+GWbv4llcDkUU+GvMIuFFYLB+jXX3kxwbNkG6+aG5n9r+Q/OT13KSGmVH1nujKktNgNpufmgsu+NwFlTLcUBBCUozv2nF7xtGr2bN+lwlCF5o3/EIt0G9JaaG/VajINxjtltYXw6nFh5/g6gJJWQDIuSyMCXGYJXaGNc/LTz8/fYEeEFqMcs24X0OKAbXtU47ZQCwP8BcPJMqiRrMch01d4U6SOGRWIh1xlRqGZf9AQW",
+  "notes": "Lecture bancaire : une réponse vide ou partielle de la banque n'efface plus d'opérations"
 }
