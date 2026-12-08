@@ -1,6 +1,6 @@
 {
-  "version": "1.81",
-  "sha256": "fc856fa20a0c14a7226cf61cc5460bf19d65ecf7238edd54158fe587b7fa95e0",
-  "signature": "hugCFV0TCgVZyQweGNTPN3tI4TreA+Qg1JJXYdv9eBS+ryORPZidItJUs0+63jccWyEY8/vpyW/91i3IovmGMFGTIj2+xX0U06Qkg7KrplGE2vlRPoHrOuL/gMNHTpam7EiwJZPH2G8Mk7L6nL/4tmY7mf9YwhLWHsBWmLfzLFpwzHWheYf3D2NdWRpok6IMZPPfasFM2sHTmabD8SNnHJV65hjG6lMcurPIF9IvxK+61F1EFvse7HknZuiROouqUsg4qFxVZCKpC0PoV/qTA1nzkOhFpOdpIQ7dIGT7p+uEdS+4RGSBDwYPrdYs2ygsWn1dJ4Il3/bCPHkq80kdyoo2VN8YKDr8z3VDZpv5ZboSgE6RcqPAdGbHfFKYYUNe38+AjarekymJrKI5lyFpOhxqySrWjSlu5ypR4rD1ZHSpy56v452XOvYHD5UfcBEW4cmmjnXdQjNp/YAxCFhZzC4zFrxUefMIGMoSn/QDACZgGvprCLHvJJznU1mpLFQ9",
-  "notes": "Nouveau : bilan annuel complet en PDF pour chaque bien (synthèse, mois par mois, loyers, dépenses, prêts, cases de la déclaration)."
+  "version": "1.82",
+  "sha256": "0080e95513067e06fe556a7263aaf007824528f2c10f3284f84cf09069cabecc",
+  "signature": "gsIdBNijg1fHotbnTFU/IaJbUUf5dQo+aAu43nmn43MlWk/vWFfe5Zi2glKzEXVK7e6lKCIoPsbhoeJRDZF2UzGgTuIFCNPrWEIWchyBL74oFzfZP96OBGVt0HPxUyd2STLJTJrQCeoX3OqtgsREeEXDX1xdJ+gRlzbF8WsWD38lnxlvonOcKuiA76cOrq+2x/vCwui6k4Pr+W8sY7ilN+ss+BHgi5fqggMPF41aEV0IxWZOopMGDyfOtSwiY/wWY+sXW0/2ZVnGzXjSLYA9UDyOC1rupfvfxIQD4zqrLz2sGRI9m57NrOMwi8JVdzLcQCNwQua/dcDTwMFX6qpA61oBHFmElwtVQxZMBnyhZNYBTNe7Tw+/imbUOueN4K7zn1fQcIVmY9HuCLjM9YINE+CObf4ZCgbDqn9OuYgnNl9njoG893dzPMd6Qn+BasK44x07bCNj3MNMh7Rt9V21fozhiJAcqrsEImKS5ReBFClbZuy1M+dEt6TDU9+ag84B",
+  "notes": "Bilan PDF : création plus fiable (attend que le PDF soit écrit) et message affiché sous le bouton."
 }
