@@ -1,6 +1,6 @@
 {
-  "version": "1.79",
-  "sha256": "3417f8222a5f1ad5a0e742db7487a36b2582d10fee8b1a759ac55030abddb93b",
-  "signature": "aUoirTou+v2m2nBaRXtpKZ+wohUNdZCMs1gfmGG4Z7OiKs1MHvS7omd0m7L8YKBdiZTNYLqkh6BklqqvQqsXP8NICuHIvho5SVcLpkOm9y3q2/UojZgYuIttKM1P5OUsVDdaHK5aM1tkTUxq7JYhCtA0XfO16MXDo2AKdnLjUKcAhhjEI3XA3eVMc9hgcGIAfA73uDZ/XEdqBIYEqdjeC9MqEUC31QS4wAVxo3rneYj07HRH80ivq2SjXKSISKrjciKUrk+hh0rdzorK08kh+GWbv4llcDkUU+GvMIuFFYLB+jXX3kxwbNkG6+aG5n9r+Q/OT13KSGmVH1nujKktNgNpufmgsu+NwFlTLcUBBCUozv2nF7xtGr2bN+lwlCF5o3/EIt0G9JaaG/VajINxjtltYXw6nFh5/g6gJJWQDIuSyMCXGYJXaGNc/LTz8/fYEeEFqMcs24X0OKAbXtU47ZQCwP8BcPJMqiRrMch01d4U6SOGRWIh1xlRqGZf9AQW",
-  "notes": "Lecture bancaire : une réponse vide ou partielle de la banque n'efface plus d'opérations"
+  "version": "1.80",
+  "sha256": "2d47f53628a2549adf9fc81fcfcdfcd8592ffbdefd34ce8907660afea72730e2",
+  "signature": "Ve/cAOB4wtDe8BFXgZuvGmE297gH+9W0sM9F5GfrQamklSq1ljBVZc6BhISntphxQ7SJjlodMxfBnVJPVxCPSHSH666Em2jXhrkSdpXii+g/JVcYV3qD/nTgmVIv3bclnEyKLpX2L4olhA2zNxKvpqNvt0yUI6Qy5XrBOrZuhBiT8uV6eE6x+ms/tJu8wMYFZGNwWOV2PM+ExsmMMpBA4m05FIsweUYg/+6S2O5/fD4uGNwnfNNmz51ZrUcnbLdwY0iDIshQjhaE3JDzwIpFGpE3gBRiPVIy1NkN2+NumcaxsqlSypX+POc6mDt2hi32dQu2OU6LznzFBoNTIwm8rZ4m+yc+zSYKO973F2ZQBlNQJFNGqcHSMyvdwTyb02ILFky++Pc4Cr/V/lgG7hyMIQdBtSpYX2EkY3WblUlVVXRlYVdIk4uMHYdC2SPFfiuHjaXFe9JjREbxqmH50netkhZKZOUHIbaebbT7oRyeLtoRmFKSYjHtUX4MIWhGNP5C",
+  "notes": "Opérations Crédit Agricole : les dates bidon (1970) sont remplacées par la date de valeur, les nouvelles opérations s'affichent de nouveau."
 }
