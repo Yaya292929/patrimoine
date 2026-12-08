@@ -1,6 +1,6 @@
 {
-  "version": "1.80",
-  "sha256": "2d47f53628a2549adf9fc81fcfcdfcd8592ffbdefd34ce8907660afea72730e2",
-  "signature": "Ve/cAOB4wtDe8BFXgZuvGmE297gH+9W0sM9F5GfrQamklSq1ljBVZc6BhISntphxQ7SJjlodMxfBnVJPVxCPSHSH666Em2jXhrkSdpXii+g/JVcYV3qD/nTgmVIv3bclnEyKLpX2L4olhA2zNxKvpqNvt0yUI6Qy5XrBOrZuhBiT8uV6eE6x+ms/tJu8wMYFZGNwWOV2PM+ExsmMMpBA4m05FIsweUYg/+6S2O5/fD4uGNwnfNNmz51ZrUcnbLdwY0iDIshQjhaE3JDzwIpFGpE3gBRiPVIy1NkN2+NumcaxsqlSypX+POc6mDt2hi32dQu2OU6LznzFBoNTIwm8rZ4m+yc+zSYKO973F2ZQBlNQJFNGqcHSMyvdwTyb02ILFky++Pc4Cr/V/lgG7hyMIQdBtSpYX2EkY3WblUlVVXRlYVdIk4uMHYdC2SPFfiuHjaXFe9JjREbxqmH50netkhZKZOUHIbaebbT7oRyeLtoRmFKSYjHtUX4MIWhGNP5C",
-  "notes": "Opérations Crédit Agricole : les dates bidon (1970) sont remplacées par la date de valeur, les nouvelles opérations s'affichent de nouveau."
+  "version": "1.81",
+  "sha256": "fc856fa20a0c14a7226cf61cc5460bf19d65ecf7238edd54158fe587b7fa95e0",
+  "signature": "hugCFV0TCgVZyQweGNTPN3tI4TreA+Qg1JJXYdv9eBS+ryORPZidItJUs0+63jccWyEY8/vpyW/91i3IovmGMFGTIj2+xX0U06Qkg7KrplGE2vlRPoHrOuL/gMNHTpam7EiwJZPH2G8Mk7L6nL/4tmY7mf9YwhLWHsBWmLfzLFpwzHWheYf3D2NdWRpok6IMZPPfasFM2sHTmabD8SNnHJV65hjG6lMcurPIF9IvxK+61F1EFvse7HknZuiROouqUsg4qFxVZCKpC0PoV/qTA1nzkOhFpOdpIQ7dIGT7p+uEdS+4RGSBDwYPrdYs2ygsWn1dJ4Il3/bCPHkq80kdyoo2VN8YKDr8z3VDZpv5ZboSgE6RcqPAdGbHfFKYYUNe38+AjarekymJrKI5lyFpOhxqySrWjSlu5ypR4rD1ZHSpy56v452XOvYHD5UfcBEW4cmmjnXdQjNp/YAxCFhZzC4zFrxUefMIGMoSn/QDACZgGvprCLHvJJznU1mpLFQ9",
+  "notes": "Nouveau : bilan annuel complet en PDF pour chaque bien (synthèse, mois par mois, loyers, dépenses, prêts, cases de la déclaration)."
 }
