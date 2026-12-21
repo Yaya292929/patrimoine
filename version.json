@@ -1,6 +1,6 @@
 {
-  "version": "1.97",
-  "sha256": "0bb9369881a595c672911c4fbf435b43222947c3e11cf4cb14963ed78fafd229",
-  "signature": "De5OYbHUcT+YVNKZC2thfwPnXGH4hZzvIkVPoL9LVBI5scTJEsKFoQJOlj6CIZIVvxskWGHNSIsgDS8cLH3C3WncTsMuR/e3UYsJXZ9bEPpptIWG32w8tdP3phMvzxgXWcOoDSt7r2zAcZ09gL44CwHlGkqLMVJ5wm+hgpopb8wyKSiuGgXJjqoaroqFTERZmYVmhEB5lzmXQwxPhfxdqUGsOIs9Ii1VsB++h6bf4Tw/HQ7x9plce1YTWZHpWMZtPkWqw5IPiGwblMePgjnf1NtX/3Ep5snIGYHowNFVWtIYcSIFG5a9gM9hKMJoRW7Kn0a/bBFhzHQmgCKCxwXpQUkpFEFNu7MKFa3zo9ik7irW/Ki3EqdKWV+s+FJn7RQrJLqPRXrxMIyv3HxkfUxMUMVm+NVaRE+m/Q2VdYFVlJOqLiSuKXIcI6nwypgHL4YuS59sDw9SUkCwCpIWNatPkzxBKhrVg+KcHeCx7IiPix0wDqKVYKGY4oEsFLnYToMw",
-  "notes": "Signal en haut de l'app quand la synchronisation est coupée."
+  "version": "1.98",
+  "sha256": "1e37569a74475359501b7156b15b187c8ac2a2ccfd4203770c38e56b1c7f3df5",
+  "signature": "Y7THFj6JqyiwRGWKpPfyZ65LvCdJhCLXGz9EmeRy/7XVMRXcyrNcfgCX5qlyMVUCJuI+i0QHADJnyYaIWLHT038YzWu3FA/MPQGxcu40sd11FY7N2a50syZHU1+1bR5mwL57sF7UlB3ZldEHlEdaVNMCF7fbGguZY/SZpBhTEkNXdxCZYm73fQ9zPKLTLfdisfml5CNyz9SJfXMjk5PG62kxchDPlf0G2OkjtxhP/iIzGQsazyjr778HekaWh3w/TAkJxY4kyCgxeHr9v9YhwEVOxs0cSxSRPb9sgYTDaLg1z+T3H3NJuP0PnmER29Ss2pTM5ZWlWmvFM0Na3j1/KJ7OkGp06SnGM+9A1CSGbTcVcyhcbZguHqS9WaSYS4jjSZ9CWM0YpgftpJ1KHmP08qCoP18tVRlR2F5TV3g/sWrlpA0RlqpS7+AnA/Bo8GNkOjNIe5V3gDrleEPfRVgASWPj9U6NB3+NRXfhRWLluQhQpsoeJMyKvKNsu+EgHLbL",
+  "notes": "Téléphone : bandeau et bouton de mise à jour."
 }
