@@ -490,6 +490,33 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 }
 @media (max-width:350px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (hover:none){.btn.ghost.danger{opacity:.85}}
+/* pages à onglets : Placements et Immobilier */
+.ptabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 0 16px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.ptabs button{font:inherit;font-size:14px;padding:8px 16px;color:var(--muted);background:none;border:0;border-radius:10px;cursor:pointer}
+.ptabs button:hover{color:var(--text)}.ptabs button[aria-selected="true"]{color:var(--accent);font-weight:650;background:var(--accent-soft)}
+.pfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.pfil .chip[aria-pressed="true"]{color:var(--text);font-weight:600;background:var(--raised);border-color:var(--raised)}.pfil>.btn{margin-left:auto}
+.card.hero.flat{padding:22px 24px 20px}.hero.flat .hero-val{font-size:44px}.pbar{display:flex;gap:3px;height:12px;margin-top:16px}.pbar i{min-width:4px;border-radius:4px}
+.pgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-size:15px;font-weight:650}.pgrp .sq{width:10px;height:10px;border-radius:3px}.pgrp .tot{margin-left:auto;font-variant-numeric:tabular-nums}.pgrp .tot span{font-size:inherit}
+.pln{border-top:1px solid var(--border)}.pln-b{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.pln-b:hover .nm{color:var(--accent)}.pln .nm{display:block;font-weight:600;overflow-wrap:anywhere}.pln .mid{flex:1;min-width:0}.pln-b small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.pln .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pln .gain{width:100px}.pln .gain b.v2{display:none}
+.pico{width:36px;height:36px;flex:none;display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 17%,transparent);border-radius:11px}
+.chev{flex:none;width:14px;color:var(--muted);transition:transform .15s}.open>.pln-b .chev{transform:rotate(90deg)}
+.pdet{padding:0 0 18px 50px}.pdet .loan-grid{margin-top:0}.pdet .form{margin-bottom:12px}.pdet .field .cur{gap:6px}
+.pday{width:44px;height:44px;flex:none;display:grid;place-content:center;text-align:center;font-weight:700;line-height:1.1;background:var(--soft);border-radius:12px}.pday small{font-size:11px;font-weight:400;color:var(--muted)}
+.phis{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.phis .mid{flex:1;min-width:0}.phis small{display:block;font-size:12.5px;color:var(--muted)}.phis small.pos{color:var(--pos)}.phis small.neg{color:var(--neg)}
+.prop{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 16px}.prop button{display:flex;align-items:center;gap:14px;min-width:0;padding:14px 18px;font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;cursor:pointer}
+.prop button:hover{background:var(--soft)}.prop button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.prop .mid{flex:1;min-width:0}.prop b{display:block;overflow-wrap:anywhere}.prop small{display:block;font-size:13px;color:var(--muted)}.prop .num{text-align:right;white-space:nowrap}
+.card.hero .hero-strip.only{margin:0;border:0}
+.flow{display:flex;gap:4px;height:42px;margin:2px 0 14px}.flow i{min-width:4px;border-radius:9px}.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fx small{display:block;font-size:12.5px;color:var(--muted)}.fx b{font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fx .sq{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+.kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
+.pill{display:inline-block;padding:2px 10px;font-size:12.5px;font-weight:600;color:var(--pos);background:color-mix(in srgb,currentColor 15%,transparent);border-radius:99px}.pill.w{color:var(--warn)}.pill.n{color:var(--neg)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div{min-width:0;padding:15px 18px;background:var(--soft);border:1px solid transparent;border-radius:14px}.cmp>.best{border-color:var(--pos)}.cmp b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmp .nm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.cmp small{color:var(--muted);font-size:12.5px}
+.fold>summary{font-size:15px;font-weight:650;cursor:pointer}.fold[open]>summary{margin-bottom:14px}.fold>.card{margin:0;padding:0;background:none;border:0;box-shadow:none}.fold>.card>h2:first-child{display:none}
+.crd{margin:10px 0 2px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@container (max-width:700px){.ptabs{width:auto}.ptabs button{flex:1;padding:9px 4px;font-size:13px}.pln-b{gap:11px}.pln .val{display:none}.pln .gain{width:auto}.pln .gain b.v2{display:block}.pdet{padding-left:0}.fx{grid-template-columns:repeat(2,minmax(0,1fr))}.card.hero.flat{padding:18px 16px}.hero.flat .hero-val{font-size:36px}.prop{grid-template-columns:minmax(0,1fr)}.pfil>.btn{margin-left:0}}
+@container (max-width:480px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:420px){.loan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.loan-cell{padding:10px 11px}.loan-cell .v{font-size:16px}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
@@ -564,9 +591,9 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.90', VERSION_DATE='2026-12-21';
+const VERSION='1.91', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
-const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier et prêts','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Bourse, crypto et or','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
+const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
   budget:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18"/><path d="M15.5 15.5h2"/>',
   income:'<path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 16.5V20h16v-3.5"/>',
@@ -1093,24 +1120,45 @@ function viewPlan(){
   return h+budgetTable('income')+budPropCard()+budgetTable('expense')+budgetTable('invest')+simCard(b.invest);
 }
 
+/* Immobilier : une fiche par bien */
+let immoSel='', immoTab='resume', immoEdit='', loanOpen=false;
+const propFlow=i=>{ const mine=loansOf(i), rent=num(i.rent), ch=chargesMonth(i), pay=mine.reduce((t,l)=>t+loanMonthly(l),0); return {mine:mine,rent:rent,ch:ch,pay:pay,flow:rent-ch-pay}; };
 function viewImmo(t){
-  const props=state.items.filter(i=>i.cat==='immo'), loans=state.items.filter(i=>i.cat==='loan');
-  const pv=t.byCat.immo, ld=t.byCat.loan;
-  let h='<div class="grid g4" style="margin-bottom:14px">'
-    +kpi('Valeur immobilière',eur(pv),'')
-    +kpi('Prêts (capital restant dû)',eur(ld),'')
-    +kpi('Valeur nette immobilière','<span class="'+cls(pv-ld)+'">'+eur(pv-ld)+'</span>','')
-    +kpi('Endettement',pv>0?(ld/pv*100).toFixed(0)+' %':'—','')
-    +'</div>';
-  h+='<div class="card"><h2>Biens immobiliers</h2><div class="tw"><table><thead><tr><th>Bien</th><th class="r">Prix d’achat (frais compris)</th><th class="r">Travaux</th><th class="r">Valeur estimée</th><th class="r">Plus-value</th><th class="r">Loyer / mois</th><th class="r">Rendement brut</th><th></th></tr></thead><tbody>';
-  let sb=0,sp=0,sw=0,sv=0,sr=0;
-  props.forEach(it=>{ const v=num(it.value),w=worksOf(it),b=num(it.buy)>0?num(it.buy)+w:0,r=num(it.rent); sb+=b; sp+=num(it.buy); sw+=w; sv+=v; sr+=r;
-    h+='<tr><td class="name">'+inp(it,'name')+'</td><td>'+inp(it,'buy','n')+'</td><td>'+(investTotal(it,'travaux')>0?'<span class="cur"><input type="text" class="n amt" value="'+esc(fmtIn(investTotal(it,'travaux')))+'" readonly title="Total des travaux enregistrés dans le bilan du bien"></span>':inp(it,'works','n'))+'</td><td>'+inp(it,'value','n')+'</td><td class="r amt '+(b>0?cls(v-b):'')+'">'+(b>0?sgn(v-b):'—')+'</td><td>'+inp(it,'rent','n')+'</td><td class="r amt">'+(v>0?(r*12/v*100).toFixed(1).replace('.',',')+' %':'—')+'</td><td>'+delBtn(it)+'</td></tr>'+noteRow(it,8); });
-  if(!props.length) h+='<tr><td colspan="8" class="muted">Aucun bien.</td></tr>';
-  else h+='</tbody><tfoot><tr><td>Total</td><td class="r amt">'+eur(sp)+'</td><td class="r amt">'+(sw>0?eur(sw):'—')+'</td><td class="r amt">'+eur(sv)+'</td><td class="r amt">'+(sb>0?sgn(sv-sb):'—')+'</td><td class="r amt">'+eur(sr)+'</td><td class="r amt">'+(sv>0?(sr*12/sv*100).toFixed(1).replace('.',',')+' %':'—')+'</td><td></td></tr></tfoot>';
-  h+=(props.length?'':'</tbody>')+'</table></div><div class="row">'+addBtn('immo','Ajouter un bien')+'</div></div>';
-
-  return h+rentalProps().concat(props.filter(i=>!rentalProps().includes(i)&&num(i.value)>0)).map(i=>rentalCard(i)+lmnpCard(i)+fonCard(i)).join('')+props.filter(i=>isHome(i)||isPark(i)).map(dvfCard).join('')+loansSection();
+  const props=state.items.filter(i=>i.cat==='immo'), pv=t.byCat.immo, ld=t.byCat.loan, i=props.find(x=>x.id===immoSel)||props[0]||null;
+  let h='<div class="card hero"><div class="hero-strip only"><div><span>Valeur des biens</span><b class="amt">'+eur(pv)+'</b></div><div><span>Reste à rembourser</span><b class="amt">'+eur(ld)+'</b></div><div><span>Valeur nette</span><b class="amt '+cls(pv-ld)+'">'+eur(pv-ld)+'</b></div><div><span>Endettement</span><b>'+(pv>0?(ld/pv*100).toFixed(0)+' %':'—')+'</b></div></div></div>';
+  if(!i) return h+'<div class="card"><h2>Biens immobiliers</h2><p class="muted">Aucun bien.</p><div class="row">'+addBtn('immo','Ajouter un bien')+'</div></div>'+loansSection(null);
+  h+='<div class="prop">'+props.map(x=>{ const f=propFlow(x); return '<button data-act="immo-sel" data-id="'+x.id+'" aria-pressed="'+(x===i)+'"><span class="pico" style="--c:var(--c-immo)">'+(isPark(x)?'P':icon('building'))+'</span><span class="mid"><b>'+(esc(String(x.name||'').trim())||'Sans nom')+'</b><small><span class="amt">'+eur(num(x.value))+'</span>'+(f.rent>0?' · loyer <span class="amt">'+eur(f.rent)+'</span>':'')+'</small></span>'
+    +(f.rent>0||f.ch>0||f.pay>0?'<span class="num"><b class="amt '+cls(f.flow)+'">'+sgn(f.flow)+'</b><small>par mois</small></span>':'')+'</button>'; }).join('')+'</div>';
+  const tabs=[['resume','Résumé'],['loyers','Loyers']].concat(num(i.rent)>0?[['impots','Impôts']]:[],[['pret','Prêt']]), cur=tabs.some(x=>x[0]===immoTab)?immoTab:'resume';
+  h+=pageTabs('immo-tab',tabs,cur);
+  if(cur==='loyers') return h+rentalCard(i);
+  if(cur==='impots') return h+'<div class="card"><label class="field" style="max-width:260px">Type de location<select data-lease="'+i.id+'"><option value="meuble"'+(leaseOf(i)==='meuble'?' selected':'')+'>Meublée (LMNP)</option><option value="nu"'+(leaseOf(i)==='nu'?' selected':'')+'>Nue</option></select></label></div>'+lmnpCard(i)+fonCard(i);
+  if(cur==='pret') return h+loansSection(i);
+  return h+propSummary(i)+'<div class="row" style="margin:0 0 16px">'+addBtn('immo','Ajouter un bien')+'</div>';
+}
+const kvl=(l,v,c,tot)=>'<div class="kvl'+(tot?' tot':'')+'"><span>'+l+'</span><b class="amt '+(c||'')+'">'+v+'</b></div>';
+function propSummary(i){
+  const f=propFlow(i), v=num(i.value), w=worksOf(i), buy=num(i.buy)>0?num(i.buy)+w:0, cost=buy||v, yt=x=>cost>0?(x*12/cost*100).toFixed(1).replace('.',',')+' %':'—', y=todayStr().slice(0,4);
+  const cap=f.mine.reduce((t,l)=>{ const p=loanPlan(l), r=p&&p.rows.find(x=>x[0]>=todayStr()); return t+(r?r[1]:0); },0), capY=loanRowsOf(i,y).reduce((t,r)=>t+r[1],0);
+  let h='';
+  if(immoEdit===i.id){
+    const g=(l,x,wd)=>'<label class="field'+(wd?' wide':'')+'">'+l+x+'</label>', wt=investTotal(i,'travaux');
+    h+='<div class="card"><h2>Modifier le bien</h2><div class="form">'+g('Nom',inp(i,'name'),1)+g('Prix d’achat (frais compris)',inp(i,'buy','n'))+g('Travaux',wt>0?'<span class="cur"><input type="text" class="n amt" value="'+esc(fmtIn(wt))+'" readonly title="Total des travaux enregistrés dans le bilan du bien"></span>':inp(i,'works','n'))+g('Valeur estimée',inp(i,'value','n'))+g('Loyer par mois',inp(i,'rent','n'))+'</div>'
+      +'<div class="row"><button class="btn primary" data-act="immo-edit" data-id="'+i.id+'">Terminé</button><button class="btn danger" data-act="del" data-id="'+i.id+'">Supprimer</button></div></div>';
+  }
+  if(f.rent>0||f.ch>0||f.pay>0){
+    const c=(l,x,col,cl)=>'<div><small>'+(col?'<i class="sq" style="background:'+col+'"></i>':'')+l+'</small><b class="amt '+(cl||'')+'">'+x+'</b></div>';
+    h+='<div class="card"><h2>Chaque mois</h2><div class="flow" aria-hidden="true">'+[[f.ch,'var(--c-or)'],[f.pay,'var(--c-immo)'],[Math.max(0,f.flow),'var(--pos)']].map(x=>x[0]>0?'<i style="flex:'+x[0]+';background:'+x[1]+'"></i>':'').join('')+'</div><div class="fx">'
+      +c('Loyer',eur(f.rent,2))+c('Charges',f.ch>0?'− '+eur(f.ch,2):'aucune','var(--c-or)')+c(f.mine.length>1?'Prêts':'Prêt',f.pay>0?'− '+eur(f.pay,2):'aucun','var(--c-immo)')+c(f.flow<0?'À ajouter':'Il reste',sgn(f.flow),f.flow<0?'':'var(--pos)',cls(f.flow))+'</div></div>';
+  }
+  const ad=isHome(i)||isPark(i)?dvfAddr(i):null, st=APP&&ad&&dvfData[ad.key]?dvfStats(i):null, gap=st&&st.est&&v?v-st.est:0;
+  h+='<div class="grid g2" style="margin-bottom:16px">';
+  if(f.rent>0||f.pay>0) h+='<div class="card"><h2>Patrimoine gagné</h2>'+kvl('Reste chaque mois',sgn(f.flow),cls(f.flow))+kvl('Capital remboursé par mois',cap>0?sgn(cap):'—')+kvl('Gagné par mois',sgn(f.flow+cap),cls(f.flow+cap),1)+kvl('Gagné par an',sgn((f.flow+cap)*12),cls(f.flow+cap))+'<div class="tag">Sans compter la hausse ou la baisse du prix du bien'+(capY>0?' · <span class="amt">'+eur(capY)+'</span> de dette en moins sur '+y:'')+'</div></div>';
+  h+='<div class="card"><h2>Valeur du bien'+(immoEdit===i.id?'':'<button class="link" data-act="immo-edit" data-id="'+i.id+'">Modifier</button>')+'</h2>'+kvl('Dans l’app',v>0?eur(v):'—')+(buy>0?kvl('Prix d’achat'+(w>0?', travaux compris':''),eur(buy))+kvl('Plus-value',sgn(v-buy),cls(v-buy)):'')
+    +(st&&st.est?kvl('Prix du marché estimé',eur(st.est))+(Math.abs(gap)>=v*.05?'<span class="pill w">'+(gap>0?'Au-dessus':'En dessous')+' du marché de <span class="amt">'+eur(Math.abs(gap))+'</span></span>':''):'')+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></div>';
+  if(f.rent>0) h+='<div class="card"><h2>Rendement</h2><div class="fx"><div><small>Brut</small><b>'+yt(f.rent)+'</b></div><div><small>Net de charges</small><b>'+yt(f.rent-f.ch)+'</b></div><div><small>Location</small><b>'+(leaseOf(i)==='meuble'?'Meublée':'Nue')+'</b></div></div></div>';
+  if(isHome(i)||isPark(i)) h+=fold('dvf','Prix du marché <span class="tag">ventes réelles DVF · indicatif</span>',dvfCard(i));
+  return h;
 }
 /* ---------- prêts : chiffres clés, fiche et saisie ---------- */
 let editingLoan='', editSnapshot='';
@@ -1140,14 +1188,12 @@ function loanCard(it,color){
   }
   const s=loanStats(it,plan), next=s.next?s.next[1]+s.next[2]+s.ins:0, day=s.next?Number(s.next[0].slice(8)):0;
   const cell=(label,value,sub)=>'<div class="loan-cell"><div class="l">'+label+'</div><div class="v amt">'+value+'</div><div class="s">'+sub+'</div></div>';
-  return '<div class="card">'+head+'<div class="loan-grid">'
-    +cell('Capital restant dû',eur(s.crd,2),'sur <span class="amt">'+eur(plan.principal)+'</span> empruntés'+(num(it.rate)>0?' à '+fmtIn(num(it.rate),3)+' %':''))
+  return '<div class="card">'+head+'<div class="crd amt">'+eur(s.crd,2)+'</div><div class="tag">reste à rembourser sur <span class="amt">'+eur(plan.principal)+'</span>'+(num(it.rate)>0?' à '+fmtIn(num(it.rate),3)+' %':'')+'</div><div class="progress" role="img" aria-label="'+Math.round(s.done*100)+' % du capital remboursé"><span style="width:'+(s.done*100).toFixed(1)+'%"></span></div><div class="tag">'+Math.round(s.done*100)+' % remboursé</div><div class="loan-grid">'
     +cell('Mensualité',s.next?eur(next,2):'—',s.next?(s.ins?'dont assurance <span class="amt">'+eur(s.ins,2)+'</span> · ':'')+'prélevée le '+(day===1?'1er':day):'prêt terminé')
+    +cell('Fin',s.next?dateFr(s.last):'terminé',s.next?'encore '+spanTxt(s.leftN):'')
     +cell('Reste à payer',eur(s.leftTotal),'dont intérêts <span class="amt">'+eur(s.leftInterest)+'</span>'+(s.ins?' et assurance <span class="amt">'+eur(s.leftInsurance)+'</span>':''))
     +cell('Déjà payé',eur(s.paidTotal),s.paidN+' échéance'+(s.paidN>1?'s':'')+' sur '+s.n)
-    +'</div><div class="progress" role="img" aria-label="'+Math.round(s.done*100)+' % du capital remboursé"><span style="width:'+(s.done*100).toFixed(1)+'%"></span></div>'
-    +'<div class="loan-dates"><span><strong>'+Math.round(s.done*100)+' %</strong> du capital remboursé</span><span>1er prélèvement : <strong>'+dateFr(s.first)+'</strong></span><span>Dernier : <strong>'+dateFr(s.last)+'</strong></span>'
-    +(s.next?'<span>Prochain : <strong>'+dateFr(s.next[0])+'</strong></span><span>Encore <strong>'+spanTxt(s.leftN)+'</strong></span>':'')+'</div>'
+    +'</div>'+(s.next?'<div class="tag">Prochain prélèvement : <strong>'+dateFr(s.next[0])+'</strong> · premier : '+dateFr(s.first)+'</div>':'')
     +amortTable(it,plan)+note+'</div>';
 }
 /* tableau d'amortissement, une année à la fois */
@@ -1170,17 +1216,22 @@ function loanForm(){
     +f('loanName','Nom du prêt','ex. Résidence principale',220).replace('class="field"','class="field wide"')+f('loanAmount','Montant emprunté (€)','ex. 150000',170)+f('loanRate','Taux annuel (%)','ex. 3,4',130)+f('loanFirst','Date du 1er prélèvement','',190,'date')
     +f('loanPay','Mensualité (€)','ex. 862',150)+f('loanMonths','Durée (mois)','ex. 240',130)+f('loanLast','Dernier prélèvement','',180,'date')+f('loanIns','Assurance (€ par mois)','0',170)
     +'<label class="check"><input type="checkbox" id="loanInsIn"> comprise dans la mensualité</label></div>'
-    +'<div class="row"><button class="btn primary" data-act="loan-add">'+(editingLoan?'Enregistrer':'Ajouter ce prêt')+'</button>'+(editingLoan?'<button class="btn" data-act="loan-cancel">Annuler</button>':'')+'</div>'
+    +'<div class="row"><button class="btn primary" data-act="loan-add">'+(editingLoan?'Enregistrer':'Ajouter ce prêt')+'</button>'+(editingLoan||loanOpen?'<button class="btn" data-act="loan-cancel">Annuler</button>':'')+'</div>'
     +(loanMsg?'<p class="note neg" role="status">'+esc(loanMsg)+'</p>':'')
     +'</div>';
 }
-function loansSection(){
-  const loans=state.items.filter(i=>i.cat==='loan'), data=loanSeries();
-  let h='';
+function loansSection(prop){
+  const loans=state.items.filter(i=>i.cat==='loan'), data=loanSeries(), mine=prop?loansOf(prop):[], linked=new Set(state.items.filter(i=>i.cat==='immo').flatMap(p=>loansOf(p).map(l=>l.id)));
+  const colored=loans.filter(i=>loanPlan(i)), card=it=>{ const k=colored.indexOf(it); return loanCard(it,k>=0&&colored.length>1?'var(--series-'+Math.min(8,k+1)+')':''); };
+  const free=loans.filter(l=>!linked.has(l.id)&&!mine.includes(l));
+  let h=mine.map(card).join('');
+  if(prop&&!mine.length) h+='<div class="card"><p class="muted" style="margin:0">Aucun prêt pour ce bien.</p></div>';
+  if(free.length) h+=(prop?'<h2 style="margin:18px 2px 10px;font-size:15px">Prêts sans bien</h2>':'')+free.map(card).join('');
+  if(prop&&loans.length) h+=fold('ploans','Choisir les prêts de ce bien','<div class="row" style="margin:0">'+loans.map(l=>'<label class="pdf-part"><input type="checkbox" data-ploans="'+prop.id+'" value="'+l.id+'"'+(mine.some(x=>x.id===l.id)?' checked':'')+'> '+esc(l.name)+' <span class="muted amt">'+eur(loanMonthly(l),2)+'/mois</span></label>').join('')+'</div>');
+  const sim=loanSimCard(); if(sim) h+=fold('lsim','Rembourser plus tôt ou renégocier',sim);
   if(data) h+='<div class="card"><h2>Capital restant dû</h2><div class="sim-legend">'+data.series.map((s,i)=>'<span><i class="sim-key" style="background:'+s.color+'"></i>'+esc(s.name)+'</span>').join('')+'</div><div class="sim-plot" id="loanPlot"></div></div>';
-  const colored=loans.filter(i=>loanPlan(i));
-  h+=loans.length?loans.map(it=>{ const k=colored.indexOf(it); return loanCard(it,k>=0&&colored.length>1?'var(--series-'+Math.min(8,k+1)+')':''); }).join(''):'<div class="card"><h2>Prêts</h2><p class="muted">Aucun prêt.</p></div>';
-  return h+loanSimCard()+loanForm()+'<div class="row" style="margin:0 0 14px">'+addBtn('loan','Prêt en saisie libre')+'</div>';
+  if(loanOpen||editingLoan||loanMsg||!loans.length) return h+loanForm()+'<div class="row" style="margin:0 0 14px">'+addBtn('loan','Prêt en saisie libre')+'</div>';
+  return h+'<div class="row" style="margin:0 0 14px"><button class="btn small" data-act="loan-new">+ Ajouter un prêt</button></div>';
 }
 const LOAN_FIELDS=['loanName','loanAmount','loanRate','loanFirst','loanPay','loanMonths','loanLast','loanIns','loanInsIn'];
 const clearLoanForm=()=>LOAN_FIELDS.forEach(id=>{ const e=$('#'+id); if(e){ if(e.type==='checkbox') e.checked=false; else e.value=''; } });
@@ -1198,7 +1249,7 @@ function loanEdit(id){
   editSnapshot=loanTerms();
   const form=$('#loanForm'); if(form) form.scrollIntoView({block:'start'});
 }
-function loanDone(){ editingLoan=''; loanMsg=''; clearLoanForm(); state.edited=true; save(); render(); }
+function loanDone(){ loanOpen=false; editingLoan=''; loanMsg=''; clearLoanForm(); state.edited=true; save(); render(); }
 function loanAdd(){
   const v=id=>(($('#'+id)||{}).value||'').trim(), fail=m=>{ loanMsg=m; render(); };
   const edited=editingLoan&&state.items.find(i=>i.id===editingLoan);
@@ -1514,16 +1565,6 @@ function goldBar(){
 }
 /* gain d’une ligne : le montant, et le pourcentage en dessous */
 const gainCell=(v,inv)=>'<td class="r amt '+(inv>0?cls(v-inv):'')+'">'+(inv>0?sgn(v-inv)+'<div class="under pc">'+pct((v-inv)/inv)+'</div>':'—')+'</td>';
-function orRow(it){
-  const v=itemValue(it), inv=num(it.invested), auto=num(it.fine)>0&&num(state.gold&&state.gold.price)>0;
-  return '<tr><td class="name">'+inp(it,'name')+'</td><td>'+inp(it,'qty','n')+'</td><td>'+inp(it,'fine','n')+'</td><td>'+(auto?inp(it,'prem','n'):'')+'</td><td class="r amt">'+(auto?eur(v,2):inp(it,'price','n'))+'</td><td>'+inp(it,'invested','n')+'</td>'+gainCell(v,inv)+'<td>'+delBtn(it)+'</td></tr>'+noteRow(it,8);
-}
-function orFoot(og){
-  if(!og.length) return '';
-  let v=0,gain=0,invd=0;
-  og.forEach(i=>{ v+=itemValue(i); if(num(i.invested)>0){ invd+=num(i.invested); gain+=itemValue(i)-num(i.invested); } });
-  return '<tfoot><tr><td>Total</td><td></td><td></td><td></td><td class="r amt">'+eur(v,2)+'</td><td class="r amt">'+eur(invd,2)+'</td><td class="r amt '+cls(gain)+'">'+(invd>0?sgn(gain)+' <span class="muted">('+pct(gain/invd)+')</span>':'—')+'</td><td></td></tr></tfoot>';
-}
 const px=p=>p>=10?eur(p,2):new Intl.NumberFormat('fr-FR',{maximumSignificantDigits:5}).format(p||0)+' €';
 const round8=v=>Math.round(v*1e8)/1e8, round2=v=>Math.round(v*100)/100;
 function opCard(){
@@ -1536,7 +1577,7 @@ function opCard(){
     +'<label class="field" style="flex:0 0 110px">Opération<select id="opType" class="btn small" style="padding:7px"><option value="buy">Achat</option><option value="sell">Vente</option></select></label>'
     +'<label class="field wide">Crypto, action, ETF ou pièce<select id="opAsset" class="btn small" style="padding:7px">'+opts+'</select></label>'
     +f('opQty','Quantité','ex. 0,01',120)+f('opPrice','Prix payé par unité (€)','ex. 100',170)+f('opTotal','ou montant total (€)','sans les frais',150)+f('opFees','Frais (€)','0',90)
-    +'<div class="form-actions"><button class="btn primary" data-act="op-save">Enregistrer</button>'+((state.ops||[]).length?'<button class="btn" data-act="op-show">Historique ('+state.ops.length+')</button>':'')+'</div></div>'
+    +'<div class="form-actions"><button class="btn primary" data-act="op-save">Enregistrer</button><button class="btn" data-act="op-close-card">Fermer</button>'+'</div></div>'
     +(opMsg?'<p class="note" role="status"><strong class="'+(opErr?'neg':'pos')+'">'+esc(opMsg)+'</strong></p>':'')
     +'</div>';
 }
@@ -1648,43 +1689,97 @@ function opPanel(o){
   const text=p.gone?'La ligne de cette opération n’existe plus.':p.error?'<span class="neg">'+esc(p.error)+'</span>'
     :'Aujourd’hui : '+show(num(p.it.qty),costOf(p.it.invested))+'<br>Après annulation : '+(p.removeLine?'<strong>la ligne « '+esc(p.it.name)+' » sera supprimée</strong>':show(p.qty,p.invested));
   const what=o.type==='buy'?'cet achat':'cette vente';
-  return '<tr><td colspan="10"><div class="op-panel"><div>'+text+'</div><div class="row">'+(can?btn('op-confirm','Annuler '+what+' et corriger mon patrimoine',' primary'):'')+btn('op-close','Fermer','')+'</div>'
-    +'<div class="row">'+btn('op-forget','Effacer de la liste sans rien corriger',' ghost')+'</div></div></td></tr>';
+  return '<div class="op-panel" style="margin:0 0 12px"><div>'+text+'</div><div class="row">'+(can?btn('op-confirm','Annuler '+what+' et corriger mon patrimoine',' primary'):'')+btn('op-close','Fermer','')+'</div>'
+    +'<div class="row">'+btn('op-forget','Effacer de la liste sans rien corriger',' ghost')+'</div></div>';
 }
 /* achat : ce qu'il a rapporté jusqu'ici au cours du jour (plus-value latente, frais compris) */
 function opLatent(o){
   const it=o.type==='buy'&&state.items.find(i=>i.id===o.itemId), cur=it&&!goldLine(it)?num(it.price):0;
-  if(!(cur>0)) return '<td class="r">—</td>';
+  if(!(cur>0)) return null;
   const cost=o.qty*o.price+num(o.fees), g=o.qty*cur-cost;
-  return '<td class="r amt '+cls(g)+'" title="Au cours de '+esc(px(cur))+'">'+sgn(g)+'<div class="under pc">'+(cost>0?pct(g/cost):'')+'</div></td>';
+  return {g:g,p:cost>0?g/cost:null};
 }
 function opHistory(){
   const ops=(state.ops||[]).slice().reverse().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   if(!ops.length&&!histMsg) return '';
-  const msg=histMsg?'<p class="note" role="status" style="margin:0 0 8px"><strong class="pos">'+esc(histMsg)+'</strong></p>':'';
-  if(!ops.length) return '<div class="card" id="opHistory"><h2>Historique des achats et ventes</h2>'+msg+'<p class="muted">Aucune opération.</p></div>';
-  return '<div class="card" id="opHistory"><h2>Historique des achats et ventes</h2>'+msg+'<div class="tw"><table><thead><tr><th>Date</th><th>Opération</th><th>Ligne</th><th class="r">Quantité</th><th class="r">Prix</th><th class="r">Frais</th><th class="r">Montant</th><th class="r">Gain réalisé</th><th class="r">Depuis l’achat</th><th></th></tr></thead><tbody>'
-    +ops.map(o=>'<tr><td>'+dateFr(o.date)+'</td><td>'+(o.type==='buy'?'Achat':'Vente')+'</td><td>'+esc(o.name)+'</td><td class="r amt">'+fmtIn(o.qty,8)+'</td><td class="r amt">'+px(o.price)+'</td><td class="r amt">'+(o.fees?eur(o.fees,2):'—')+'</td><td class="r amt">'+eur(o.qty*o.price+(o.type==='buy'?1:-1)*(o.fees||0),2)+'</td><td class="r amt '+(o.gain!=null?cls(o.gain):'')+'">'+(o.gain!=null?sgn(o.gain):'—')+'</td>'+opLatent(o)+'<td><button class="btn small ghost danger" data-act="op-undo" data-id="'+o.id+'" aria-label="Annuler l’opération" title="Annuler cette opération">✕</button></td></tr>'+(opPending===o.id?opPanel(o):'')).join('')
-    +'</tbody></table></div></div>';
+  const msg=histMsg?'<p class="note" role="status" style="margin:0 0 8px"><strong class="pos">'+esc(histMsg)+'</strong></p>':'', M=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  let year='', h='<div class="card" id="opHistory"><h2>Achats et ventes</h2>'+msg+(ops.length?'':'<p class="muted">Aucune opération.</p>');
+  ops.forEach(o=>{
+    const y=o.date.slice(0,4), l=opLatent(o), g=o.gain!=null?{g:o.gain,t:'gain réalisé'}:l; if(y!==year){ year=y; h+='<div class="muted" style="margin:14px 0 6px;font-size:13px">'+y+'</div>'; }
+    h+='<div class="phis"><span class="pday">'+o.date.slice(8)+'<small>'+M[+o.date.slice(5,7)-1]+'</small></span><span class="mid"><b>'+esc(o.name)+'</b><small>'+(o.type==='buy'?'Achat':'<strong>Vente</strong>')+' · <span class="amt">'+fmtIn(o.qty,8)+'</span> à <span class="amt">'+px(o.price)+'</span>'+(o.fees?' · frais <span class="amt">'+eur(o.fees,2)+'</span>':'')+'</small></span>'
+      +'<span class="num" style="text-align:right"><b class="amt">'+eur(o.qty*o.price+(o.type==='buy'?1:-1)*(o.fees||0),2)+'</b>'+(g?'<small class="'+cls(g.g)+'"><span class="amt">'+sgn(g.g)+'</span>'+(g.p!=null?' · '+pct(g.p):'')+(g.t?' '+g.t:'')+'</small>':'')+'</span>'
+      +'<button class="btn small ghost danger" data-act="op-undo" data-id="'+o.id+'" aria-label="Annuler l’opération" title="Annuler cette opération">✕</button></div>'+(opPending===o.id?opPanel(o):'');
+  });
+  return h+'</div>';
 }
 
+/* Placements : lignes, graphique, simulation et historique, chacun dans son onglet */
+let posTab='lignes', posCat='', posOpen='', posEdit='', posAdd='', opOpen=false, folds={};
+const POS_CATS=[['bourse','Actions et ETF','var(--c-bourse)'],['crypto','Crypto','var(--c-crypto)'],['or','Or','var(--c-or)']];
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.fold) folds[d.dataset.fold]=d.open; },true);
+const fold=(key,title,html,cl)=>'<details class="'+(cl||'card fold')+'" data-fold="'+key+'"'+(folds[key]?' open':'')+'><summary>'+title+'</summary>'+html+'</details>';
+const pageTabs=(act,list,cur)=>'<div class="ptabs" role="tablist">'+list.map(x=>'<button role="tab" data-act="'+act+'" data-v="'+x[0]+'" aria-selected="'+(x[0]===cur)+'">'+x[1]+'</button>').join('')+'</div>';
+const posCell=(l,v,s)=>'<div class="loan-cell"><div class="l">'+l+'</div><div class="v amt">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>';
+/* gain et montant investi des lignes dont le prix payé est connu */
+const posGain=l=>l.reduce((o,i)=>{ const inv=num(i.invested); if(inv>0){ o.i+=inv; o.g+=itemValue(i)-inv; } o.v+=itemValue(i); return o; },{v:0,i:0,g:0});
+const posAuto=it=>it.cat==='or'?num(it.fine)>0&&num(state.gold&&state.gold.price)>0:num(it.qty)>0&&num(it.price)>0;
+const posEnv=i=>i.cat==='bourse'?(ENVS.bourse.find(e=>e[0]===(i.env||envGuess(i)))||['',''])[1]:'';
+const posIco=it=>it.cat==='or'?'Or':esc(String(it.symbol||it.name||'').trim().replace(/\..*$/,'').slice(0,4).toUpperCase()||'—');
+function posLine(it,color){
+  const v=itemValue(it), inv=num(it.invested), q=num(it.qty), g=v-inv, open=posOpen===it.id, d='data-id="'+it.id+'"';
+  const unit=it.cat==='or'?(q>1?'pièces':'pièce'):it.cat==='crypto'?esc(String(it.symbol||'').toUpperCase()):(q>1?'parts':'part'), env=posEnv(it);
+  let h='<div class="pln'+(open?' open':'')+'"><button class="pln-b" data-act="pos-open" '+d+' aria-expanded="'+open+'"><span class="pico" style="--c:'+color+'">'+posIco(it)+'</span><span class="mid"><span class="nm">'+(esc(String(it.name||'').trim())||'Sans nom')+'</span><small>'+(q>0?'<span class="amt">'+fmtIn(q,8)+'</span> '+unit:v>0?'':'<span class="neg">à compléter</span>')+(env?(q>0||!(v>0)?' · ':'')+env:'')+'</small></span>'
+    +'<span class="num val"><b class="amt">'+eur(v)+'</b></span><span class="num gain"><b class="amt v2">'+eur(v)+'</b>'+(inv>0?'<span class="'+cls(g)+'"><strong>'+pct(g/inv)+'</strong></span><small class="amt">'+sgn(g)+'</small>':'<span class="muted">—</span>')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+  if(!open) return h+'</div>';
+  h+='<div class="pdet">';
+  if(posEdit===it.id){
+    const f=(l,x,w)=>'<label class="field'+(w?' wide':'')+'">'+l+x+'</label>', auto=posAuto(it);
+    h+='<div class="form">'+f('Nom',inp(it,'name'),1)
+      +(it.cat==='bourse'?f('Code ISIN',inp(it,'isin','s','class="code" placeholder="FR00…" title="'+esc(it.symbol?'Cotation suivie : '+it.symbol:'Aucune cotation suivie : saisissez l’ISIN')+'"')):it.cat==='crypto'?f('Symbole',inp(it,'symbol','s','class="code"')):'')
+      +f('Quantité',inp(it,'qty','n'))+(it.cat==='or'?f('Or fin par pièce (g)',inp(it,'fine','n'))+(auto?f('Prime (%)',inp(it,'prem','n')):f('Valeur (€)',inp(it,'price','n'))):f('Cours',inp(it,'price','n'))+(auto?'':f('ou valeur totale',inp(it,'value','n'))))
+      +f('Montant investi',inp(it,'invested','n'))
+      +(it.cat==='bourse'?f('Enveloppe','<select data-env="'+it.id+'">'+ENVS.bourse.map(([k,l])=>'<option value="'+k+'"'+((it.env||envGuess(it))===k?' selected':'')+'>'+l+'</option>').join('')+'</select>'):'')+'</div>'
+      +'<div class="row"><button class="btn primary" data-act="pos-edit" '+d+'>Terminé</button><button class="btn danger" data-act="del" '+d+'>Supprimer</button></div>';
+  }else{
+    const per=it.cat==='bourse'?divPerShare(it):0, price=num(it.price);
+    h+='<div class="loan-grid">'+posCell(it.cat==='or'?'Valeur par pièce':'Cours',q>0?px(v/q):'—',it.priceDate?'du '+dateFr(it.priceDate).slice(0,5):'')+posCell('Prix de revient',q>0&&inv>0?px(inv/q):'—','par unité')+posCell('Investi',inv>0?eur(inv,2):'—','')
+      +(per>0&&price>0?posCell('Dividendes par an',eur(per*q,2),(per/price*100).toFixed(2).replace('.',',')+' %'):posCell('Gain',inv>0?'<span class="'+cls(g)+'">'+sgn(g)+'</span>':'—',''))+'</div>'+(it.note?'<p class="note">'+esc(it.note)+'</p>':'')
+      +'<div class="row"><button class="btn primary" data-act="op-for" data-t="buy" '+d+'>Acheter</button>'+(q>0?'<button class="btn" data-act="op-for" data-t="sell" '+d+'>Vendre</button>':'')
+      +(saleLines().some(x=>x.id===it.id)?'<button class="btn" data-act="pos-sim" '+d+'>Simuler une vente</button>':'')+(chartLines().some(x=>x.id===it.id)?'<button class="btn" data-act="pos-chart" '+d+'>Graphique</button>':'')
+      +'<button class="btn" data-act="pos-edit" '+d+'>Modifier</button></div>';
+  }
+  return h+'</div></div>';
+}
+function posAddPanel(cat){
+  if(cat==='bourse') return stockBar()+'<div class="row">'+addBtn('bourse','Ligne sans cotation')+'</div>';
+  if(cat==='crypto') return cryptoPicker()+'<div class="row">'+addBtn('crypto','Autre crypto (saisir le symbole)')+'</div>';
+  return goldBar()+'<div class="row">'+addBtn('or','Ajouter une pièce')+'</div>';
+}
 function viewBourse(t){
-  const bs=state.items.filter(i=>i.cat==='bourse'), cr=state.items.filter(i=>i.cat==='crypto'), og=state.items.filter(i=>i.cat==='or');
-  let h='<div class="grid g3" style="margin-bottom:14px">'+kpi('Actions et ETF',eur(t.byCat.bourse),divYear()>0?'<span class="amt">≈ '+eur(divYear())+'</span> de dividendes par an':'')+kpi('Crypto',eur(t.byCat.crypto),'')+kpi('Or',eur(t.byCat.or),'')+'</div>';
-  h+=opCard();
-  const row=(it,crypto)=>{ const v=itemValue(it), inv=num(it.invested), auto=num(it.qty)>0&&num(it.price)>0;
-    const code=crypto==='isin'?inp(it,'isin','s','class="code" placeholder="code ISIN" title="'+esc(it.symbol?'Cotation suivie : '+it.symbol:'Aucune cotation suivie : saisissez l’ISIN')+'"'):inp(it,'symbol','s','class="code" placeholder="symbole"');
-    return '<tr><td class="name">'+inp(it,'name','s','title="'+esc(it.name)+'"')+code+'</td><td>'+inp(it,'qty','n')+'</td><td>'+inp(it,'price','n')+(it.priceDate?'<div class="tag under">cours du '+dateFr(it.priceDate).slice(0,5)+'</div>':'')+'</td><td class="r amt">'+(auto?eur(v,2):inp(it,'value','n'))+'</td><td>'+inp(it,'invested','n')+(num(it.qty)>0&&num(it.invested)>0?'<div class="tag amt under">PRU '+px(num(it.invested)/num(it.qty))+'</div>':'')+'</td>'+gainCell(v,inv)+(crypto==='isin'?divCell(it):'')+'<td>'+delBtn(it)+'</td></tr>'+noteRow(it,crypto==='isin'?8:7); };
-  h+='<div class="card"><h2>Actions et ETF</h2>'+stockBar()+'<div class="tw"><table class="holdings"><thead><tr><th>Ligne</th><th class="r">Quantité</th><th class="r">Cours (€)</th><th class="r">Valeur</th><th class="r">Investi</th><th class="r">+/−</th><th class="r">Dividende</th><th></th></tr></thead><tbody>'
-    +(bs.length?bs.map(i=>row(i,'isin')).join(''):'<tr><td colspan="8" class="muted">Aucune ligne.</td></tr>')+'</tbody></table></div><div class="row">'+addBtn('bourse','Ajouter une ligne')+'</div></div>';
-  h+=priceCard()+saleCard();
-  h+='<div class="card"><h2>Crypto</h2>'+cryptoPicker()+'<div class="tw"><table class="holdings"><thead><tr><th>Ligne</th><th class="r">Quantité</th><th class="r">Cours (€)</th><th class="r">Valeur</th><th class="r">Investi</th><th class="r">+/−</th><th></th></tr></thead><tbody>'
-    +(cr.length?cr.map(i=>row(i,true)).join(''):'<tr><td colspan="7" class="muted">Aucune ligne.</td></tr>')+'</tbody></table></div><div class="row">'+addBtn('crypto','Autre crypto (saisir le symbole)')+'<button class="btn small primary" data-act="refresh-crypto">Actualiser les cours</button><span class="tag" id="cryptoStatus">'+esc(cryptoStatus)+'</span></div></div>';
-  h+='<div class="card"><h2>Or</h2>'+goldBar()+'<div class="tw"><table class="holdings"><thead><tr><th>Pièce</th><th class="r">Quantité</th><th class="r">Or fin (g)</th><th class="r">Prime %</th><th class="r">Valeur</th><th class="r">Investi</th><th class="r">+/−</th><th></th></tr></thead><tbody>'
-    +(og.length?og.map(orRow).join(''):'<tr><td colspan="8" class="muted">Aucune pièce.</td></tr>')+'</tbody>'+orFoot(og)+'</table></div><div class="row">'+addBtn('or','Ajouter une pièce')+'</div></div>';
-  h+=envCard();
-  h+=opHistory();
-  return h;
+  const by=c=>state.items.filter(i=>i.cat===c), all=POS_CATS.map(c=>[c,by(c[0])]), tot=posGain(all.flatMap(x=>x[1])), dy=divYear();
+  let h='<div class="card hero flat"><div class="muted">Total des placements</div><div class="hero-val amt">'+eur(tot.v)+'</div>'
+    +(tot.i>0?'<span class="hero-var '+cls(tot.g)+'"><span class="amt">'+sgn(tot.g)+'</span> · '+pct(tot.g/tot.i)+'</span><span class="tag">depuis l’achat'+(dy>0?' · ≈ <span class="amt">'+eur(dy)+'</span> de dividendes par an':'')+'</span>':'')
+    +(tot.v>0?'<div class="pbar" aria-hidden="true">'+all.map(([c])=>t.byCat[c[0]]>0?'<i style="flex:'+t.byCat[c[0]]+';background:'+c[2]+'"></i>':'').join('')+'</div>':'')+'</div>';
+  if(opOpen||opMsg) h+=opCard();
+  h+=pageTabs('pos-tab',[['lignes','Mes lignes'],['graph','Graphique'],['simu','Simuler'],['hist','Historique']],posTab);
+  if(posTab==='graph') return h+(priceCard()||'<div class="card"><p class="muted">Aucun placement avec un cours suivi.</p></div>');
+  if(posTab==='simu') return h+(saleCard()||'<div class="card"><p class="muted">Aucune ligne à vendre.</p></div>');
+  if(posTab==='hist') return h+(opHistory()||'<div class="card"><p class="muted">Aucun achat ni vente enregistré.</p></div>');
+  h+='<div class="pfil">'+[['','Tout']].concat(POS_CATS).map(c=>'<button class="chip" data-act="pos-cat" data-v="'+c[0]+'" aria-pressed="'+(posCat===c[0])+'">'+c[1]+'</button>').join('')+'<button class="btn small" data-act="pos-refresh">Actualiser les cours</button></div>';
+  if(priceSync&&priceSync.err&&priceSync.err.length&&posAdd!=='bourse') h+='<p class="note neg">Cours indisponible pour : '+priceSync.err.map(esc).join(', ')+'.</p>';
+  all.filter(([c])=>!posCat||posCat===c[0]).forEach(([c,l])=>{
+    const s=posGain(l), add=posAdd===c[0];
+    h+='<div class="card"><div class="pgrp"><i class="sq" style="background:'+c[2]+'"></i><span>'+c[1]+'</span><button class="btn small ghost" data-act="pos-add" data-v="'+c[0]+'" aria-expanded="'+add+'">'+(add?'Fermer':'+ Ajouter')+'</button>'
+      +(l.length?'<span class="tot"><span class="amt">'+eur(s.v)+'</span>'+(s.i>0?' <span class="'+cls(s.g)+'">'+pct(s.g/s.i)+'</span>':'')+'</span>':'')+'</div>'+(add?'<div style="margin-bottom:14px">'+posAddPanel(c[0])+'</div>':'')
+      +(l.length?l.slice().sort((a,b)=>itemValue(b)-itemValue(a)).map(i=>posLine(i,c[2])).join(''):'<p class="muted" style="margin:0">Aucune ligne.</p>')+'</div>';
+  });
+  const env=envCard();
+  return h+(env?fold('env','Enveloppe de chaque placement (PEA, compte-titres, PER…)',env):'');
+}
+function opFor(id,type){
+  opOpen=true; opMsg=''; render();
+  const a=$('#opAsset'), ty=$('#opType'), q=$('#opQty'); if(!a) return;
+  a.value=id; ty.value=type; opPrefill(); a.closest('.card').scrollIntoView({block:'start'}); if(q) q.focus({preventScroll:true});
 }
 
 /* ---------- diversification : pays, secteurs, principales positions ---------- */
@@ -1987,10 +2082,10 @@ function lmnpCard(i){
   const f=(k,label,w)=>'<label class="field" style="flex:0 0 '+(w||150)+'px">'+label+'<input type="text" inputmode="decimal" class="n" data-lmnp="'+i.id+'|'+k+'" value="'+esc(fmtIn(num(p[k])))+'"></label>';
   const row=(l,a,b,strong)=>'<tr><td class="name month">'+l+'</td><td class="r amt">'+(strong?'<strong>'+a+'</strong>':a)+'</td><td class="r amt">'+(strong?'<strong>'+b+'</strong>':b)+'</td></tr>';
   const ro=(label,v)=>'<label class="field" style="flex:0 0 190px">'+label+'<input type="text" class="n amt" value="'+esc(fmtIn(v))+'" readonly title="Total des achats de ce type enregistrés dans le bilan du bien"></label>';
-  let h='<div class="card"><h2>LMNP : micro-BIC ou réel <span class="seg">'+modes.map(m=>'<button class="btn small'+(m===mode?' primary':' ghost')+'" data-act="lmnp-mode" data-id="'+i.id+'" data-m="'+m+'">'+(m==='prev'?'Prévision '+(now+1):m)+'</button>').join(' ')+'</span></h2>';
+  let h='<div class="card"><h2>LMNP : quel régime ? <span class="seg">'+modes.map(m=>'<button class="btn small'+(m===mode?' primary':' ghost')+'" data-act="lmnp-mode" data-id="'+i.id+'" data-m="'+m+'">'+(m==='prev'?'Prévision '+(now+1):m)+'</button>').join(' ')+'</span></h2>';
   const yrs=[now-1,now,now+1,now+2];
-  h+='<div class="row" style="margin:0 0 12px"><label class="field" style="flex:0 0 260px">Régime déclaré<select data-reel="'+i.id+'"><option value="">Micro-BIC</option>'+yrs.concat(i.reelFrom&&!yrs.includes(+i.reelFrom)?[+i.reelFrom]:[]).map(x=>'<option value="'+x+'"'+(String(i.reelFrom)===String(x)?' selected':'')+'>Réel à partir de '+x+'</option>').join('')+'</select></label></div>';
-  h+='<div class="row" style="margin:0 0 12px;align-items:flex-end">'+f('base','Prix d’achat, frais compris (€)',200)+f('land','Part du terrain (%)')+f('buildYears','Amortir le bien sur (ans)')+(investTotal(i,'mobilier')&&!(i.lmnp&&i.lmnp.furn!=null)?ro('Meubles (dépenses du bilan)',investTotal(i,'mobilier')):f('furn','Meubles (€)'))+f('furnYears','Amortir les meubles sur (ans)')+(investTotal(i,'travaux')&&!(i.lmnp&&i.lmnp.works!=null)?ro('Travaux (dépenses du bilan)',investTotal(i,'travaux')):f('works','Travaux (€)'))+f('worksYears','Amortir les travaux sur (ans)')+'</div>';
+  let par='<div class="row" style="margin:0 0 12px"><label class="field" style="flex:0 0 260px">Régime déclaré<select data-reel="'+i.id+'"><option value="">Micro-BIC</option>'+yrs.concat(i.reelFrom&&!yrs.includes(+i.reelFrom)?[+i.reelFrom]:[]).map(x=>'<option value="'+x+'"'+(String(i.reelFrom)===String(x)?' selected':'')+'>Réel à partir de '+x+'</option>').join('')+'</select></label></div>';
+  par+='<div class="row" style="margin:0 0 12px;align-items:flex-end">'+f('base','Prix d’achat, frais compris (€)',200)+f('land','Part du terrain (%)')+f('buildYears','Amortir le bien sur (ans)')+(investTotal(i,'mobilier')&&!(i.lmnp&&i.lmnp.furn!=null)?ro('Meubles (dépenses du bilan)',investTotal(i,'mobilier')):f('furn','Meubles (€)'))+f('furnYears','Amortir les meubles sur (ans)')+(investTotal(i,'travaux')&&!(i.lmnp&&i.lmnp.works!=null)?ro('Travaux (dépenses du bilan)',investTotal(i,'travaux')):f('works','Travaux (€)'))+f('worksYears','Amortir les travaux sur (ans)')+'</div>';
   const sim=!i.reelFrom||String(ay)<String(i.reelFrom); /* année au micro : le réel n'est qu'une comparaison */
   h+=regimeKpis('Micro-BIC',totM,'Réel',totR,sim?'simulation : si vous aviez choisi le réel en '+ay:'')+taxBasis(o,tr);
   h+='<details class="sim-table"><summary>Voir le calcul</summary><div class="tw"><table><thead><tr><th>'+esc(y.label)+(y.est?'':' (enregistré)')+'</th><th class="r">Micro-BIC</th><th class="r">Réel</th></tr></thead><tbody>'
@@ -2004,7 +2099,7 @@ function lmnpCard(i){
     +row('Prélèvements sociaux',eur(psM),eur(psR))
     +'</tbody></table></div>'
     +'<div class="row"><span class="tag">Amortissement '+ay+' : <span class="amt">'+eur(amort)+'</span> (bien <span class="amt">'+eur(ad.bat)+'</span> · travaux <span class="amt">'+eur(ad.works)+'</span> · mobilier <span class="amt">'+eur(ad.furn)+'</span>, chaque achat depuis sa date)'+(carryOut>.5?' · reporté sur '+(+ay+1)+' : <span class="amt">'+eur(carryOut)+'</span>':'')+(before<0?' · déficit reportable : <span class="amt">'+eur(-before)+'</span>':'')+'</span></div></details>'+amortPlanTable(i,ay)+(+ay<=+todayStr().slice(0,4)?'<div class="row" style="margin-top:10px"><button class="btn small" data-act="lmnp-dossier" data-p="'+i.id+'" data-y="'+ay+'" data-f="pdf">Dossier '+ay+' pour la liasse (PDF)</button><button class="btn small ghost" data-act="lmnp-dossier" data-p="'+i.id+'" data-y="'+ay+'" data-f="csv">Tableur</button></div>':'');
-  return h+'</div>';
+  return h+fold('lmnp','Régime déclaré et chiffres du bien',par,'sim-table')+'</div>';
 }
 
 /* revenus du foyer pris pour calculer l'impôt d'une location (ceux du simulateur) */
@@ -2112,9 +2207,8 @@ async function makeBilan(i,year){
 }
 /* deux régimes comparés : le moins cher est signalé tout seul */
 function regimeKpis(la,a,lb,b,noteB){
-  const best=a<=b?0:1, tag=k=>k===best&&Math.abs(a-b)>=1?' · <strong class="pos">meilleur choix</strong>':'', gain=a-b;
-  return '<div class="grid g3">'+kpi(la,eur(a),'impôt et prélèvements sociaux'+tag(0))+kpi(lb,eur(b),'impôt et prélèvements sociaux'+tag(1)+(noteB?'<br><span class="muted">'+noteB+'</span>':''))
-    +kpi(gain>=0?'Économie avec le '+lb.toLowerCase():'Surcoût avec le '+lb.toLowerCase(),'<span class="'+cls(gain)+'">'+eur(Math.abs(gain))+'</span>','par an')+'</div>';
+  const same=Math.abs(a-b)<1, best=a<=b?0:1, gain=Math.abs(a-b), one=(k,l,v,n)=>'<div'+(!same&&k===best?' class="best"':'')+'><div class="nm">'+l+(!same&&k===best?'<span class="pill">Meilleur choix</span>':'')+'</div><b class="amt">'+eur(v)+'</b><small>impôt et prélèvements sociaux'+(n?'<br>'+n:'')+'</small></div>';
+  return '<div class="cmp">'+one(0,la,a)+one(1,lb,b,noteB)+'</div><p style="margin:14px 0 0">'+(same?'Les deux régimes reviennent au même.':'Écart : <strong class="pos amt">'+eur(gain)+'</strong> par an en faveur du '+(best?lb:la).replace(/^Réel/,'réel').replace(/^Micro/,'micro')+'.')+'</p>';
 }
 /* ---------- location nue : micro-foncier ou réel ---------- */
 function fonCard(i){
@@ -2125,7 +2219,7 @@ function fonCard(i){
   const t0=taxCalc(Object.assign({},o,{foncier:other,foncierNet:null})), tm=taxCalc(Object.assign({},o,{foncier:other+y.got,foncierNet:null})), tr=taxCalc(Object.assign({},o,{foncierNet:other*(1-TAX.microFoncier)+reelNet}));
   const irM=tm.ir-t0.ir, irR=tr.ir-t0.ir, psM=tm.psRent-t0.psRent, psR=tr.psRent-t0.psRent;
   const row=(l,a,b,strong)=>'<tr><td class="name month">'+l+'</td><td class="r amt">'+(strong?'<strong>'+a+'</strong>':a)+'</td><td class="r amt">'+(strong?'<strong>'+b+'</strong>':b)+'</td></tr>';
-  let h='<div class="card"><h2>Revenus fonciers : '+esc(i.name)+' <span class="seg">'+modes.map(m=>'<button class="btn small'+(m===mode?' primary':' ghost')+'" data-act="lmnp-mode" data-id="'+i.id+'" data-m="'+m+'">'+(m==='prev'?'Prévision '+(now+1):m)+'</button>').join(' ')+'</span></h2>';
+  let h='<div class="card"><h2>Location nue : quel régime ? <span class="seg">'+modes.map(m=>'<button class="btn small'+(m===mode?' primary':' ghost')+'" data-act="lmnp-mode" data-id="'+i.id+'" data-m="'+m+'">'+(m==='prev'?'Prévision '+(now+1):m)+'</button>').join(' ')+'</span></h2>';
   h+=regimeKpis('Micro-foncier',irM+psM,'Réel',irR+psR)+taxBasis(o,tm);
   h+='<details class="sim-table"><summary>Voir le calcul</summary><div class="tw"><table><thead><tr><th>'+esc(y.label)+(y.est?'':' (enregistré)')+'</th><th class="r">Micro-foncier</th><th class="r">Réel</th></tr></thead><tbody>'
     +row('Loyers',eur(y.got),eur(y.got))
@@ -2595,11 +2689,6 @@ function divPerShare(it){
   return list.filter(d=>d.date>since&&d.date<=today).reduce((s,d)=>s+d.montant,0);
 }
 /* rendement au cours actuel, et montant attendu sur un an pour la quantité détenue */
-function divCell(it){
-  const per=divPerShare(it), price=num(it.price), qty=num(it.qty);
-  if(!(per>0&&price>0)) return '<td class="r muted">—</td>';
-  return '<td class="r" title="'+px(per)+' par action sur 12 mois">'+(per/price*100).toFixed(2).replace('.',',')+' %'+(qty>0?'<div class="under pc muted"><span class="amt">'+eur(per*qty,per*qty<100?2:0)+'</span> par an</div>':'')+'</td>';
-}
 /* total des dividendes attendus sur un an */
 const divYear=()=>divLines().reduce((s,i)=>s+(divPerShare(i)||0)*num(i.qty),0);
 /* quantité détenue la veille d’une date : un achat fait ce jour-là ou après ne touche pas le dividende */
@@ -3496,28 +3585,9 @@ function rentTrackBlock(i){
     +'<p class="muted" style="font-size:12.5px;margin:6px 0 0">Virements lus jusqu’au '+dateFr(r.upTo)+'. Loyer et charges de chaque locataire, au prorata le mois d’entrée et de sortie.</p></details>';
 }
 function rentalCard(i){
-  const rent=num(i.rent), charges=chargesMonth(i), mine=loansOf(i), pay=mine.reduce((t,l)=>t+loanMonthly(l),0), flow=rent-charges-pay, cost=num(i.buy)>0?num(i.buy)+worksOf(i):num(i.value);
-  const yieldTxt=v=>cost>0?(v*12/cost*100).toFixed(1).replace('.',',')+' %':'—', d='data-id="'+i.id+'"';
-  const cell=(label,value,sub)=>'<div class="loan-cell"><div class="l">'+label+'</div><div class="v amt">'+value+'</div><div class="s">'+sub+'</div></div>';
-  const loans=state.items.filter(x=>x.cat==='loan');
-  const capMonth=mine.reduce((t,l)=>{ const plan=loanPlan(l), r=plan&&plan.rows.find(x=>x[0]>=todayStr()); return t+(r?r[1]:0); },0);
-  const capYear=loanRowsOf(i,todayStr().slice(0,4)).reduce((t,r)=>t+r[1],0);
-  let h='<div class="card"><h2>Location : '+esc(i.name)+'</h2><div class="loan-grid">'
-    +cell('Loyer par mois',eur(rent,2),'rendement brut '+yieldTxt(rent))
-    +cell('Charges par mois',eur(charges,2),'rendement net '+yieldTxt(rent-charges))
-    +cell(mine.length>1?'Prêts par mois':'Prêt par mois',mine.length?eur(pay,2):'—',mine.length>1?mine.length+' prêts, assurance comprise':mine.length?esc(mine[0].name):'aucun prêt lié')
-    +cell('Reste chaque mois','<span class="'+cls(flow)+'">'+sgn(flow)+'</span>','loyer moins charges et prêt')+'</div>';
-  if(capMonth>0) h+='<div class="loan-grid" style="margin-top:10px">'
-    +cell('Capital remboursé par mois',eur(capMonth,2),'dette en moins, '+eur(capYear)+' sur '+todayStr().slice(0,4))
-    +cell('Patrimoine gagné par mois','<span class="'+cls(flow+capMonth)+'">'+sgn(flow+capMonth)+'</span>','reste du mois + capital remboursé')
-    +cell('Patrimoine gagné par an','<span class="'+cls((flow+capMonth)*12)+'">'+sgn((flow+capMonth)*12)+'</span>','hors hausse ou baisse du prix du bien')+'</div>';
-  h+='<div class="row"><label class="field" style="flex:0 0 220px">Type de location<select data-lease="'+i.id+'"><option value="meuble"'+(leaseOf(i)==='meuble'?' selected':'')+'>Meublée (LMNP)</option><option value="nu"'+(leaseOf(i)==='nu'?' selected':'')+'>Nue</option></select></label></div>';
-  if(loans.length) h+='<div class="field" style="margin-top:12px">Prêts qui financent ce bien<div class="row" style="margin:6px 0 0">'+loans.map(l=>'<label class="pdf-part"><input type="checkbox" data-ploans="'+i.id+'" value="'+l.id+'"'+(mine.some(x=>x.id===l.id)?' checked':'')+'> '+esc(l.name)+' <span class="muted amt">'+eur(loanMonthly(l),2)+'/mois</span></label>').join('')+'</div></div>';
-  h+=rentTrackBlock(i)+tenantBlock(i);
+  const rent=num(i.rent), charges=chargesMonth(i), d='data-id="'+i.id+'"', tr=rentTrack(i), late=tr&&tr.tenants.some(x=>x.miss);
+  let h='<div class="card"><h2>Loyers'+(tr?late?' <span class="pill n">En retard</span>':' <span class="pill">À jour</span>':'')+'</h2>'+kvl('Loyer par mois',rent>0?eur(rent,2):'—')+rentTrackBlock(i)+tenantBlock(i);
   const lines=i.charges||[];
-  if(lines.length) h+='<div class="tw" style="margin-top:12px"><table><thead><tr><th>Charge</th><th class="r">Montant (€)</th><th>Fréquence</th><th class="r">Par mois</th><th></th></tr></thead><tbody>'
-    +lines.map(c=>{ const a='data-charge="'+i.id+'|'+c.id+'"'; return '<tr><td class="name"><input type="text" '+a+' data-f="label" value="'+esc(c.label)+'" aria-label="Charge"></td><td><input type="text" inputmode="decimal" class="n amt" '+a+' data-f="amount" value="'+esc(fmtIn(c.amount))+'" placeholder="0" aria-label="Montant"></td><td><select class="btn small" '+a+' data-f="every" aria-label="Fréquence">'+Object.keys(EVERY).map(k=>'<option value="'+k+'"'+(c.every===k?' selected':'')+'>'+EVERY[k]+'</option>').join('')+'</select></td><td class="r amt">'+eur(perMonth(c),2)+'</td><td><button class="btn small ghost danger" data-act="chg-del" '+d+' data-c="'+c.id+'" aria-label="Supprimer la charge" title="Supprimer">✕</button></td></tr>'; }).join('')+'</tbody></table></div>';
-  h+='<div class="chips" style="margin-top:10px">'+COSTS.map(c=>'<button class="chip" data-act="chg-add" '+d+' data-name="'+c[0]+'" data-every="'+c[1]+'">+ '+c[0]+'</button>').join('')+'</div>';
   const open=rentOpen===i.id;
   h+='<div class="row"><button class="btn small" data-act="rent-open" '+d+'>'+(open?'Fermer le bilan':'Bilan de l’année')+'</button></div>';
   if(open){
@@ -3535,6 +3605,10 @@ function rentalCard(i){
       +(y.costs.length?costTools(y.costs)+'<ul class="bkps">'+sortCosts(y.costs).map(c=>'<li><span>'+esc(c.label)+'<small>'+dateFr(c.d)+'</small></span><select class="btn small" style="width:140px;flex:0 0 140px" data-costkind="'+c.id+'" aria-label="Type de dépense">'+Object.keys(COST_KINDS).map(k=>'<option value="'+k+'"'+(costKind(c)===k?' selected':'')+'>'+COST_KINDS[k]+'</option>').join('')+'</select><strong class="amt">'+eur(num(c.amount),2)+'</strong>'+(c.f?'<button class="btn small ghost" data-act="justif-open" data-p="'+esc(c.f)+'" title="'+esc(c.f)+'">📎 Voir</button>':(APP?((g=>g?'<button class="btn small" data-act="justif-link" data-c="'+c.id+'" data-p="'+esc(g)+'" title="Joindre ce fichier trouvé dans le dossier des justificatifs">📎 '+esc(g.split('/').pop())+' ?</button>':'')(justifGuess(c)))+'<label class="btn small ghost" style="cursor:pointer" title="Joindre un justificatif">📎 Joindre<input type="file" data-justif="'+c.id+'" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden></label>':''))+'<button class="btn small ghost danger" data-act="cost-del" data-c="'+c.id+'" aria-label="Supprimer la dépense">✕</button></li>').join('')+'</ul>':'')
       +'<div class="row"><button class="btn small primary" data-act="rent-pdf" '+d+' data-y="'+year+'">Bilan '+year+' complet (PDF)</button><button class="btn small" data-act="rent-csv" '+d+' data-y="'+year+'">Exporter '+year+' (tableur)</button></div>'+(/^(Bilan |Création du bilan)/.test(rentMsg)?statusLine(rentMsg,true):'')+'</div>';
   }
+  h+='</div><div class="card"><h2>Charges <small><span class="amt">'+eur(charges,2)+'</span> par mois</small></h2>';
+  if(lines.length) h+='<div class="tw"><table><thead><tr><th>Charge</th><th class="r">Montant (€)</th><th>Fréquence</th><th class="r">Par mois</th><th></th></tr></thead><tbody>'
+    +lines.map(c=>{ const a='data-charge="'+i.id+'|'+c.id+'"'; return '<tr><td class="name"><input type="text" '+a+' data-f="label" value="'+esc(c.label)+'" aria-label="Charge"></td><td><input type="text" inputmode="decimal" class="n amt" '+a+' data-f="amount" value="'+esc(fmtIn(c.amount))+'" placeholder="0" aria-label="Montant"></td><td><select class="btn small" '+a+' data-f="every" aria-label="Fréquence">'+Object.keys(EVERY).map(k=>'<option value="'+k+'"'+(c.every===k?' selected':'')+'>'+EVERY[k]+'</option>').join('')+'</select></td><td class="r amt">'+eur(perMonth(c),2)+'</td><td><button class="btn small ghost danger" data-act="chg-del" '+d+' data-c="'+c.id+'" aria-label="Supprimer la charge" title="Supprimer">✕</button></td></tr>'; }).join('')+'</tbody></table></div>';
+  h+='<div class="chips" style="margin-top:10px">'+COSTS.map(c=>'<button class="chip" data-act="chg-add" '+d+' data-name="'+c[0]+'" data-every="'+c[1]+'">+ '+c[0]+'</button>').join('')+'</div>';
   return h+'</div>';
 }
 function addCharge(id,label,every){ const i=state.items.find(x=>x.id===id); if(!i) return; const c={id:uid(),label:label,amount:undefined,every:every}; (i.charges||(i.charges=[])).push(c); state.edited=true; save(); render(); const e=document.querySelector('input[data-charge="'+id+'|'+c.id+'"][data-f="amount"]'); if(e) e.focus(); }
@@ -4265,6 +4339,7 @@ const NEW = {
 };
 function addItem(cat){
   state.items.push(Object.assign({id:uid(),cat:cat},NEW[cat])); state.edited=true;
+  const nid=state.items[state.items.length-1].id; if(['bourse','crypto','or'].includes(cat)){ posTab='lignes'; posCat=posAdd=''; posOpen=posEdit=nid; } if(cat==='immo'){ immoSel=immoEdit=nid; immoTab='resume'; } if(cat==='loan') immoTab='pret';
   if(cat==='cash') editingAcct=state.items[state.items.length-1].id; /* on demande la banque et le type */
   save();
   view = {immo:'immo',loan:'immo',cash:'epargne',retraite:'epargne',autres:'epargne',debt:'depenses',expense:'depenses',bourse:'bourse',crypto:'bourse',or:'bourse'}[cat];
@@ -4272,15 +4347,15 @@ function addItem(cat){
 }
 const coinOf=it=>CRYPTOS.find(c=>c[2]===it.gecko)||CRYPTOS.find(c=>c[0]===String(it.symbol||'').trim().toUpperCase());
 function cryptoPicker(){
-  return '<div class="row" style="margin:0 0 10px"><label class="field" style="flex:0 0 260px">Ajouter une crypto déjà détenue<select id="cryptoPick" class="btn small" style="padding:7px"><option value="">Choisir dans la liste…</option>'+CRYPTOS.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+' ('+c[0]+')</option>').join('')+'</select></label><label class="field" style="flex:0 0 140px">Quantité<input type="text" inputmode="decimal" id="cryptoQty" placeholder="ex. 2,5"></label><label class="field" style="flex:0 0 170px">Investi en € (facultatif)<input type="text" inputmode="decimal" id="cryptoInv"></label><button class="btn small primary" data-act="crypto-add">Ajouter</button></div>';
+  return '<div class="row" style="margin:0 0 10px"><label class="field" style="flex:0 0 260px">Crypto déjà détenue<select id="cryptoPick" class="btn small" style="padding:7px"><option value="">Choisir dans la liste…</option>'+CRYPTOS.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+' ('+c[0]+')</option>').join('')+'</select></label><label class="field" style="flex:0 0 140px">Quantité<input type="text" inputmode="decimal" id="cryptoQty" placeholder="ex. 2,5"></label><label class="field" style="flex:0 0 170px">Investi en € (facultatif)<input type="text" inputmode="decimal" id="cryptoInv"></label><button class="btn small primary" data-act="crypto-add">Ajouter</button><span class="tag" id="cryptoStatus">'+esc(cryptoStatus)+'</span></div>';
 }
 function cryptoAdd(){
   const sym=(($('#cryptoPick')||{}).value||''), c=CRYPTOS.find(x=>x[0]===sym);
   if(!c){ cryptoStatus='Choisissez une crypto dans la liste.'; render(); return; }
-  if(state.items.some(i=>i.cat==='crypto'&&String(i.symbol||'').toUpperCase()===sym)){ cryptoStatus='Vous avez déjà une ligne '+sym+' : modifiez sa quantité dans le tableau.'; render(); return; }
+  if(state.items.some(i=>i.cat==='crypto'&&String(i.symbol||'').toUpperCase()===sym)){ cryptoStatus='Vous avez déjà une ligne '+sym+' : modifiez sa quantité dans la ligne.'; render(); return; }
   const q=(($('#cryptoQty')||{}).value||'').trim(), inv=(($('#cryptoInv')||{}).value||'').trim();
   state.items.push({id:uid(),cat:'crypto',name:c[1],symbol:c[0],gecko:c[2],qty:q?num(q):undefined,price:undefined,value:0,invested:inv?num(inv):undefined});
-  state.edited=true; cryptoStatus=c[1]+' ajouté.'; ['cryptoPick','cryptoQty','cryptoInv'].forEach(id=>{ const e=$('#'+id); if(e) e.value=''; }); save(); render(); refreshCrypto(true).then(()=>loadPerf());
+  posOpen=state.items[state.items.length-1].id; posEdit=q?'':posOpen; posAdd=''; state.edited=true; cryptoStatus=c[1]+' ajouté.'; ['cryptoPick','cryptoQty','cryptoInv'].forEach(id=>{ const e=$('#'+id); if(e) e.value=''; }); save(); render(); refreshCrypto(true).then(()=>loadPerf());
 }
 async function refreshCrypto(silent){
   const items=state.items.filter(i=>i.cat==='crypto'&&i.symbol);
@@ -4370,7 +4445,7 @@ async function bourseSearchRun(){
 }
 function bourseAdd(sym,name,isin){
   state.items.push({id:uid(),cat:'bourse',name:name,isin:isin||'',symbol:sym,qty:undefined,price:undefined,value:0,invested:undefined});
-  state.edited=true; bourseSearch=null; bourseQuery=''; bourseStatus='Ligne ajoutée : renseignez la quantité et le montant investi.';
+  state.edited=true; bourseSearch=null; bourseQuery=''; bourseStatus=''; posOpen=posEdit=state.items[state.items.length-1].id; posCat=posAdd='';
   save(); render(); liveQuotes(true).then(()=>{ loadPerf(); loadDividends(); });
 }
 function bankConnCard(){
@@ -4772,7 +4847,7 @@ document.addEventListener('click',e=>{
   else if(a==='rep-mode'){ state.prefs.rep=b.dataset.m; save(); render(); }
   else if(a==='loan-add') loanAdd();
   else if(a==='loan-edit') loanEdit(b.dataset.id);
-  else if(a==='loan-cancel'){ editingLoan=''; loanMsg=''; clearLoanForm(); render(); }
+  else if(a==='loan-cancel'){ loanOpen=false; editingLoan=''; loanMsg=''; clearLoanForm(); render(); }
   else if(a==='add') addItem(b.dataset.cat);
   else if(a==='goto-add'){ addItem(b.dataset.cat); const e=document.querySelector('#main [data-id="'+state.items[state.items.length-1].id+'"][data-f="name"]'); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='del'){ if(confirm('Supprimer cette ligne ?')){ unlink(b.dataset.id); state.items=state.items.filter(i=>i.id!==b.dataset.id); state.edited=true; save(); render(); } }
@@ -4784,7 +4859,20 @@ document.addEventListener('click',e=>{
   else if(a==='op-confirm') opRemove(b.dataset.id,true);
   else if(a==='op-forget') opRemove(b.dataset.id,false);
   else if(a==='op-close'){ opPending=''; render(); }
-  else if(a==='op-show'){ const h=$('#opHistory'); if(h) h.scrollIntoView({block:'start'}); }
+  else if(a==='op-close-card'){ opOpen=false; opMsg=''; clearFields(['opAsset','opQty','opPrice','opTotal','opFees']); render(); }
+  else if(a==='op-for') opFor(b.dataset.id,b.dataset.t);
+  else if(a==='pos-tab'){ posTab=b.dataset.v; render(); }
+  else if(a==='pos-cat'){ posCat=b.dataset.v; render(); }
+  else if(a==='pos-add'){ posAdd=posAdd===b.dataset.v?'':b.dataset.v; render(); }
+  else if(a==='pos-open'){ const id=b.dataset.id, it=state.items.find(i=>i.id===id); posOpen=posOpen===id?'':id; posEdit=posOpen&&it&&!(itemValue(it)>0)?id:''; render(); const e=document.querySelector('.pln-b[data-id="'+id+'"]'); if(e) e.focus({preventScroll:true}); }
+  else if(a==='pos-edit'){ posEdit=posEdit===b.dataset.id?'':b.dataset.id; render(); }
+  else if(a==='pos-sim'){ state.prefs.sale={id:b.dataset.id}; posTab='simu'; save(); render(); window.scrollTo(0,0); }
+  else if(a==='pos-chart'){ chartSel.id=b.dataset.id; posTab='graph'; render(); window.scrollTo(0,0); }
+  else if(a==='pos-refresh'){ b.disabled=true; b.textContent='Actualisation…'; Promise.allSettled([liveQuotes(false),refreshCrypto(true),refreshGold()]).then(()=>{ loadPerf(); render(); }); }
+  else if(a==='immo-sel'){ immoSel=b.dataset.id; immoEdit=''; render(); }
+  else if(a==='immo-tab'){ immoTab=b.dataset.v; render(); }
+  else if(a==='immo-edit'){ immoEdit=immoEdit===b.dataset.id?'':b.dataset.id; render(); }
+  else if(a==='loan-new'){ loanOpen=true; render(); const e=$('#loanName'); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='crypto-add') cryptoAdd();
   else if(a==='paid') markPaid(b.dataset.id);
   else if(a==='bank-reload') loadBanksLive(true);
@@ -4804,7 +4892,7 @@ document.addEventListener('click',e=>{
   else if(a==='theme-look'){ state.prefs.look=b.dataset.v; save(); render(); }
   else if(a==='net-per'){ state.prefs.netPer=b.dataset.p; save(); render(); }
   else if(a==='perf-all'){ perfAll=!perfAll; render(); }
-  else if(a==='add-go'){ go(b.dataset.v); const e=document.getElementById(b.dataset.f); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
+  else if(a==='add-go'){ if(b.dataset.f==='opAsset'){ opOpen=true; opMsg=''; } if(b.dataset.f==='loanName'){ loanOpen=true; immoTab='pret'; } go(b.dataset.v); const e=document.getElementById(b.dataset.f); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='theme-accent'){ state.prefs.accent=b.dataset.v; save(); render(); }
   else if(a==='theme-mode'){ state.prefs.mode=b.dataset.v; save(); render(); }
   else if(a==='lsim-set'){ state.prefs.lsim=Object.assign({},state.prefs.lsim,{[b.dataset.k]:b.dataset.v}); save(); render(); }
