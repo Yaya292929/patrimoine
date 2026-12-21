@@ -1,6 +1,6 @@
 {
-  "version": "1.91",
-  "sha256": "53d0ba135c77051713e6feb5cfff41dbdb283e20a0f4bcfac42b705fa53b4e71",
-  "signature": "NYao9AAptJf2znWK3Y1pCht2vL1aTYciEbo4WrSb0NRSx+rXvPAWAT/zyLJ/9Jy4qeGLaDqnoZyPYn4yHdI1qlDEYsJaaEBGf2VXQWfPR589lhuf5YseeD2tbj9MaV+vPivu+ZswPklBrXBaPqycDpRocmIETeNJ1Ef2mfBAqlBtg6i6RO4hcqxUpfc1xXnnmDI2rA0nBCzx0SF5+JDirOcMUNnisd/0wlxk5ltDgkjic1uh57RT1n1YAH3OiVxX/hePOjFLrwEceirJgEKGlMZDdOe17E9O+XNHUm86zRi1qqZK8KP8XsmWRLi4+H0VZNJykOxaNSGKyCKnjWUV8IePkQumVvWxuDDrGzq+TQwDJ+uU4yclD1uAEmjE3FTRhHvQIFoUq7ciHnp4PCYKNPk3MdYyw503A/Cp7IBTd358fZRxTHoDLUi4wKvxvPvSOVINN/QflrX1SQ4ZcRB0u8AfgsFs/yVA74UIym9K/6b6JRBSYk0IH2FZo6Gnqld9",
-  "notes": "Placements et Immobilier plus clairs : des onglets, une fiche par bien, le détail au clic."
+  "version": "1.92",
+  "sha256": "5d1604599624b2f6c1b8b5a14eaa1c282504f59b5419fc2f90197d70f0a4b84f",
+  "signature": "AdyOAh61K0EmK1qyJynj9dXKpdlYxq/PDeKz2AhvM9kEB4iJ+KDMJ9e2h0Q6zMmGsi3c2+qgoiLdu7NRleCNShwr5PvAXXc9mkbzoNYeMTFTTF1EKRe+vUlg9CsSdiennRjuUAxGVOCxpmjlwwSjZQA+nWJD4DBCAAvb48SAG7T2k8A9e6K3R9+2mCj+k/BYTJLv/3B4PdamegWCi9fUrhkGsieLE1t/c116Ef3OMM+2SKZyu78sRTr8iL7TPWWxatLF+jI4yspwyiz10SsJHx3G8QelU+WFztGPdwHPfPwWP8IcBbSerUkesac1gBpJIxE2ExkLBEBRk3dOsex0fZ625dAocSvuxuTAzL0WR9hdStAt7BHCuqE5bgwWtxzVz+qCYcpa25LONIMCZUSlb9LzarBv5WleWXxM4p9KRoowx0lelO/bUDkaonggqsqRjqUe95+Z3FmxqU2iXfTkjOa6u5Ukphlr8rnZYfjpEFIfdIBI/AydYMNA7CNflhym",
+  "notes": "Achats par carte Boursorama : plus de doublon quand l'achat est en attente."
 }
