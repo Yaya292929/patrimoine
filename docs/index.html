@@ -615,7 +615,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.97', VERSION_DATE='2026-12-21';
+const VERSION='1.98', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -4297,6 +4297,25 @@ function phoneCard(){
 if(!WEB||typeof window!=='undefined') window.cloudPaint=()=>{ syncSignal(); if(view==='data'){ const e=document.getElementById('phoneCard'); if(e) e.outerHTML=phoneCard(); const p=document.getElementById('phoneSt'); if(p) p.innerHTML=phoneState(); } };
 /* Réglages : une liste de rubriques avec leur état ; le contenu s'ouvre au clic */
 const setState=(txt,c)=>txt?'<span class="st '+(c==='m'?'tag':'pill'+(c==='w'?' w':c==='n'?' n':''))+'">'+txt+'</span>':'';
+/* téléphone : la version publiée est regardée à l'ouverture, au retour sur l'app et toutes les 15 minutes */
+let webUpd={v:'',msg:'',at:0,busy:false};
+async function webCheck(asked){
+  if(!WEB||webUpd.busy||(!asked&&Date.now()-webUpd.at<5*60e3)) return;
+  webUpd.busy=true; webUpd.at=Date.now(); const was=webUpd.v;
+  try{ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}), v=r.ok?String((await r.json()).version||''):''; if(!v) throw new Error('version'); webUpd.v=vcmp(v,VERSION)>0?v:''; webUpd.msg=webUpd.v?'':'À jour.'; }
+  catch(e){ if(asked) webUpd.msg='Vérification impossible : pas de connexion.'; }
+  webUpd.busy=false; if(asked||webUpd.v!==was) render();
+}
+async function webInstall(b){
+  b.disabled=true; b.textContent='Mise à jour…';
+  /* les derniers changements partent avant de recharger */
+  try{ await Promise.race([window.cloudFlush?window.cloudFlush():null,new Promise(ok=>setTimeout(ok,6000))]); }catch(e){}
+  location.reload();
+}
+function webUpdCard(){
+  return '<div class="card"><h2>Mises à jour</h2><div class="row" style="margin:0">'+(webUpd.v?'<button class="btn primary" data-act="web-upd">Installer la version '+esc(webUpd.v)+'</button>':'<button class="btn" data-act="web-check">Vérifier</button>')+(webUpd.msg?'<span class="tag" role="status">'+esc(webUpd.msg)+'</span>':'')+'</div></div>';
+}
+if(WEB){ setTimeout(webCheck,3000); setInterval(webCheck,15*60e3); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) webCheck(); }); }
 /* état réel : le réseau coupé se voit tout de suite, sans attendre le prochain envoi */
 const cloudPhase=()=>{ const p=(window.cloudInfo||{}).phase||'off'; return p==='ok'&&navigator.onLine===false?'offline':p; };
 /* signal en haut de l'app, seulement quand quelque chose bloque la synchro */
@@ -4313,7 +4332,8 @@ function viewData(){
   const L=[], add=(k,title,st,html)=>{ if(html) L.push([k,title,st,html]); };
   const end='<p class="version">Patrimoine · version '+VERSION+' du '+dateFr(VERSION_DATE)+'</p>';
   add('r-tel',WEB?'Compte':'Compte et téléphone','<span id="phoneSt" class="st" style="display:contents">'+phoneState()+'</span>',phoneCard());
-  if(!WEB) add('r-maj','Mises à jour',updNewer()?setState('Version '+esc(updState.version)+' disponible','w'):setState('Version '+VERSION,'m'),updCard());
+  if(WEB) add('r-maj','Mises à jour',webUpd.v?setState('Version '+esc(webUpd.v)+' disponible','w'):setState('Version '+VERSION,'m'),webUpdCard());
+  else add('r-maj','Mises à jour',updNewer()?setState('Version '+esc(updState.version)+' disponible','w'):setState('Version '+VERSION,'m'),updCard());
   add('r-app','Apparence',setState(lookOf()[1],'m'),themeCard());
   if(!WEB){
     const cx=(bankConns&&bankConns.connexions)||[], left=cx.filter(c=>c.jours!=null).map(c=>c.jours), min=left.length?Math.min(...left):null, au=!!(autoState&&autoState.actif), last=backups&&backups[0];
@@ -4392,6 +4412,7 @@ function render(){
   if(saveError) a+='<div class="banner">Les dernières modifications n’ont pas pu être enregistrées dans le fichier de données. Exportez une copie (« Réglages »).</div>';
   if(APP&&bankInfo&&!bankInfo.error&&view!=='epargne') a+='<div class="banner">Des comptes bancaires viennent d’être lus : choisissez à quelle ligne les rattacher.<div class="row"><button class="btn small" data-act="nav" data-v="epargne">Choisir</button></div></div>';
   if(updNewer()&&!updBusy&&state.updHidden!==updState.version) a+='<div class="banner">Nouvelle version '+esc(updState.version)+' disponible'+(updState.notes?' : '+esc(updState.notes):'')+'.<div class="row"><button class="btn small primary" data-act="upd-install">Installer et redémarrer</button><button class="btn small ghost" data-act="upd-later">Plus tard</button></div></div>';
+  if(WEB&&webUpd.v&&view!=='data') a+='<div class="banner">Nouvelle version '+esc(webUpd.v)+' disponible.<div class="row"><button class="btn small primary" data-act="web-upd">Installer</button></div></div>';
   if(!storageOk) a+='<div class="banner">Le navigateur refuse d’enregistrer les données localement : exportez une copie (« Réglages ») avant de fermer la page.</div>';
   $('#alerts').innerHTML=a;
   fitTables();
@@ -5141,6 +5162,8 @@ document.addEventListener('click',e=>{
   else if(a==='fee-open'){ feeOpen=feeOpen===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='chg-open'){ chgOpen=chgOpen===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='ten-open'){ tenOpen=b.dataset.o==='1'?'-'+b.dataset.id:b.dataset.id; render(); }
+  else if(a==='web-check') webCheck(true);
+  else if(a==='web-upd') webInstall(b);
   else if(a==='sync-go'){ folds['r-tel']=true; go('data'); window.scrollTo(0,0); }
   else if(a==='perf-env'){ perfEnv=perfEnv===b.dataset.v?'':b.dataset.v; render(); }
   else if(a==='add-go'){ if(b.dataset.f==='incType') incOpen=true; if(b.dataset.f==='opAsset'){ opOpen=true; opMsg=''; } if(b.dataset.f==='loanName'){ loanOpen=true; immoTab='pret'; } go(b.dataset.v); const e=document.getElementById(b.dataset.f); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
@@ -5488,6 +5511,7 @@ async function cycle(){
   finally{ busy=false; if(again){ clearTimeout(timer); timer=setTimeout(cycle,1500); } }
 }
 window.cloudSaved=()=>{ if(!started) return; clearTimeout(timer); timer=setTimeout(cycle,2500); };
+window.cloudFlush=async()=>{ clearTimeout(timer); for(let n=0;busy&&n<40;n++) await new Promise(r=>setTimeout(r,100)); await cycle(); };
 window.addEventListener('online',()=>cycle());
 document.addEventListener('visibilitychange',()=>{ if(started&&document.hidden){ clearTimeout(timer); cycle(); } });
 function begin(){ started=true; B.getRec(user.uid).then(r=>{ info.rescue=!!r&&r.salt===salt; },()=>{}); if(stopWatch) stopWatch(); stopWatch=B.watch(user.uid,m=>{ if(m===undefined) return; const r=m?m.rev:0; if(r!==seen||r!==base.rev){ if(!busy) seen=null; else again=true; cycle(); } }); cycle(); }
