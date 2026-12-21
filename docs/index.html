@@ -564,7 +564,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.89', VERSION_DATE='2026-12-21';
+const VERSION='1.90', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier et prêts','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Bourse, crypto et or','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -5020,7 +5020,7 @@ async function backend(){
   const app=A.initializeApp(CFG), auth=U.getAuth(app), db=F.initializeFirestore(app,{}), at=(uid,n)=>F.doc(db,'users',uid,'coffre',n);
   return B={
     onUser:cb=>U.onAuthStateChanged(auth,cb), login:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()), mailIn:(m,p)=>U.signInWithEmailAndPassword(auth,m,p), mailNew:(m,p)=>U.createUserWithEmailAndPassword(auth,m,p), setMail:(m,k)=>{ const u=auth.currentUser; return u.providerData.some(p=>p.providerId==='password')?U.updatePassword(u,k):U.linkWithCredential(u,U.EmailAuthProvider.credential(m,k)); },
-    sendReset:m=>{ auth.languageCode='fr'; return U.sendPasswordResetEmail(auth,m); }, checkReset:c=>U.verifyPasswordResetCode(auth,c), doReset:(c,k)=>U.confirmPasswordReset(auth,c,k),
+    sendReset:m=>{ auth.languageCode='fr'; return U.sendPasswordResetEmail(auth,m,{url:'https://yaya292929.github.io/patrimoine/?reinit=1'}); }, checkReset:c=>U.verifyPasswordResetCode(auth,c), doReset:(c,k)=>U.confirmPasswordReset(auth,c,k),
     viaGoogle:()=>auth.currentUser.providerData.some(p=>p.providerId==='google.com'), loginWith:t=>U.signInWithCredential(auth,U.GoogleAuthProvider.credential(null,t)), logout:()=>U.signOut(auth), token:()=>auth.currentUser.getIdToken(),
     read:uid=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if(!m.exists()) return null; const e=m.data(); let data=''; for(let i=0;i<e.n;i++) data+=(await t.get(at(uid,'p'+i))).data().d; return {...e,data}; }),
     write:(uid,e,rev)=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if((m.exists()?m.data().rev:0)!==rev) return false;
@@ -5075,13 +5075,26 @@ async function recover(){
 /* lien reçu par e-mail : il ouvre la version téléphone avec un code à usage unique */
 let resetCode='', note='', watched=false;
 async function mailReset(password){
-  const m=info.mail, k=await mailKey(m,password); await B.doReset(resetCode,k); resetCode=''; user=(await B.mailIn(m,k)).user; note='';
-  const e=await B.read(user.uid); let ok=!e;
+  const m=info.mail, k=await mailKey(m,password); await B.doReset(resetCode,k); resetCode=''; user=(await B.mailIn(m,k)).user; await afterReset(password);
+}
+/* la page standard de Firebase enregistre le mot de passe tel quel : on le remplace aussitôt par son empreinte, puis on rechiffre */
+const asked={get:()=>{ try{ return Date.now()-(+localStorage.getItem('patrimoine-reinit')||0)<864e5; }catch(e){ return false; } }, set:v=>{ try{ v?localStorage.setItem('patrimoine-reinit',Date.now()):localStorage.removeItem('patrimoine-reinit'); }catch(e){} }};
+let resetting=false;
+async function rawLogin(m,password){
+  resetting=true;
+  try{ user=(await B.mailIn(m,password)).user; }catch(e){ resetting=false; throw e; }
+  if(password.length<12) return say('reset','12 caractères minimum : choisissez-en un plus long.');
+  await afterReset(password);
+}
+async function afterReset(password){
+  note=''; await setMail(password); asked.set(false);
+  const u=user, e=await B.read(u.uid); let ok=!e;
   if(e){ entry={e,rec:null}; try{ await recover(); note=info.msg; }catch(x){ note=why(x); }
     if(saved){ say('busy'); try{ const n=await rekey(saved.old,password,saved.data,e.rev,saved.rk); await n.end().catch(()=>{}); ok=true; }catch(x){ note=why(x); } saved=null; } }
-  await recDel(); entry=null; user=null; say('busy'); if(ok){ note=''; typedPw=password; } watchUser();
+  await recDel(); entry=null; user=null; say('busy'); if(ok){ note=''; typedPw=password; } resetting=false; if(watched) await onUser(u); else watchUser();
 }
-const watchUser=()=>{ if(watched) return; watched=true; return B.onUser(u=>userReady(u).then(()=>{ if(note&&info.phase==='pass') say('pass',note); note=''; }).catch(e=>say('err',why(e)))); };
+const onUser=u=>userReady(u).then(()=>{ if(note&&info.phase==='pass') say('pass',note); note=''; }).catch(e=>say('err',why(e)));
+const watchUser=()=>{ if(watched) return; watched=true; return B.onUser(onUser); };
 async function newPassword(password,rescue){
   await cycle(); while(busy) await new Promise(r=>setTimeout(r,200));
   if(info.phase!=='ok'||seen!==base.rev) throw new Error('Synchronisation impossible, réessayez.');
@@ -5147,12 +5160,13 @@ async function sendBank(){ /* PC : accès bancaires, chiffrés, pour actualiser 
 /* ---------- compte et mot de passe ---------- */
 let entry=null;
 async function userReady(u){
+  if(resetting) return;
   if(started&&user){
     if(u&&u.uid===user.uid) return; /* simple reconnexion */
     if(u){ started=false; key=null; if(stopWatch) stopWatch(); if(window.WEB) return location.reload(); }
   }
   if(u&&user&&u.uid===user.uid&&(info.phase==='busy'||saved)) return;
-  user=u; if(!u){ if(info.phase!=='off') say('login'); return; }
+  user=u; if(!u){ if(info.phase!=='off') say('login',info.phase==='login'?info.msg:''); return; }
   say('busy');
   const r=await recGet(), mineRec=r&&r.uid===u.uid?r:null;
   if(!window.WEB&&mineRec&&mineRec.key){ key=mineRec.key; salt=mineRec.salt; iter=mineRec.iter; base={rev:mineRec.rev,data:mineRec.base?await open(key,kind(),mineRec.base):undefined}; whenOpen(begin); return; }
@@ -5179,6 +5193,7 @@ window.cloudAct=async(a,p1,p2,keep,again2,rescue)=>{ if(keep!==undefined) stay=!
     if(a==='on'){
       say('busy'); const b=await backend(), q=new URLSearchParams(location.search), code=window.WEB&&q.get('mode')==='resetPassword'?q.get('oobCode'):'';
       if(code){ history.replaceState(null,'',location.pathname); try{ info.mail=(await b.checkReset(code)).toLowerCase(); resetCode=code; return say('reset'); }catch(e){ info.phase='forgot'; return say('forgot',why(e)); } }
+      if(q.get('reinit')){ history.replaceState(null,'',location.pathname); asked.set(true); }
       say('login'); watchUser();
     }
     else if(a==='login'){ info.forgot=false; if(window.WEB||!B.loginWith) await B.login(); else await loginPc(); }
@@ -5192,10 +5207,11 @@ window.cloudAct=async(a,p1,p2,keep,again2,rescue)=>{ if(keep!==undefined) stay=!
     else if(a==='send'){
       const m=(p1||'').trim().toLowerCase(); info.mail=m; if(!/^\S+@\S+\.\S+$/.test(m)) return say('forgot','E-mail invalide.');
       try{ await B.sendReset(m); }catch(e){ if(e&&e.code!=='auth/user-not-found') return say('forgot',why(e)); }
-      say('forgot','E-mail envoyé si ce compte existe. Ouvrez le lien reçu (regardez aussi les indésirables).');
+      asked.set(true); if(user){ await B.logout(); user=null; entry=null; } info.create=false; say('login','E-mail envoyé si ce compte existe (regardez aussi les indésirables). Choisissez-y votre mot de passe, puis connectez-vous ici avec cet e-mail.'); watchUser();
     }
     else if(a==='reset'){
       if((p1||'').length<12) return say('reset','12 caractères minimum.'); if(p1!==p2) return say('reset','Les deux mots de passe sont différents.');
+      if(resetting){ say('busy'); try{ await afterReset(p1); }catch(e){ say('reset',why(e)); } return; }
       if(resetCode){ say('busy'); try{ await mailReset(p1); }catch(e){ if(resetCode&&!/action-code/.test(e&&e.code)) return say('reset',why(e)); resetCode=''; say('forgot',why(e)); } return; }
       if(!joinOk()) return; say('busy');
       try{
@@ -5210,10 +5226,10 @@ window.cloudAct=async(a,p1,p2,keep,again2,rescue)=>{ if(keep!==undefined) stay=!
     }
     else if(a==='mode'){ info.create=!info.create; say('login'); }
     else if(a==='mail'){ /* p1 = e-mail, p2 = mot de passe */
-      const m=(p1||'').trim().toLowerCase(), pw=p2||''; info.mail=m; loginRun++;
+      const m=(p1||'').trim().toLowerCase(), pw=p2||''; info.mail=m; loginRun++; resetting=false; saved=null;
       if(!/^\S+@\S+\.\S+$/.test(m)) return say('login','E-mail invalide.'); if(!pw) return say('login','Mot de passe manquant.');
       if(info.create&&pw.length<12) return say('login','12 caractères minimum.'); if(info.create&&pw!==again2) return say('login','Les deux mots de passe sont différents.');
-      say('busy'); const k=await mailKey(m,pw); typedPw=pw; try{ await (info.create?B.mailNew(m,k):B.mailIn(m,k)); info.create=false; }catch(e){ typedPw=''; throw e; }
+      say('busy'); const k=await mailKey(m,pw); typedPw=pw; try{ await (info.create?B.mailNew(m,k):B.mailIn(m,k)); info.create=false; }catch(e){ typedPw=''; if(info.create||!asked.get()||!/invalid-credential|wrong-password/.test(e&&e.code)) throw e; await rawLogin(m,pw); }
     }
     else if(a==='logout'){ started=false; if(stopWatch) stopWatch(); key=null; await recDel(); await B.logout(); user=null; if(window.WEB) location.reload(); else say('off'); }
     else if(a==='wipe'){ started=false; if(stopWatch) stopWatch(); await B.wipe(user.uid); key=null; await recDel(); await B.logout(); user=null; if(window.WEB) location.reload(); else say('off'); }
