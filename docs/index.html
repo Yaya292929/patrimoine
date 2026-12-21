@@ -539,6 +539,8 @@ button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left
 @container (max-width:480px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptile{padding:10px 11px}}
 .lim{flex:none;display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px}.lim input[type=text]{width:96px;min-width:0;height:34px;border-color:var(--border);border-radius:9px;color:var(--text);background:var(--surface)}.lim.pc input[type=text]{width:72px}.bw>div>.lr:first-child{border-top-color:transparent!important}.tdoc input[type=date]{flex:0 0 160px;width:160px;border-color:var(--border)}.tdoc{width:100%;margin-top:8px}.tdoc td{border:0;padding:4px 0}.lr>select.btn{flex:none}
 @container (max-width:480px){.lr{gap:10px}.lim input[type=text]{width:78px}.lim.pc input[type=text]{width:58px}.lr>select.btn{max-width:118px}}
+#syncBtn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;color:var(--warn);background:color-mix(in srgb,currentColor 15%,transparent);border:0;border-radius:99px;cursor:pointer}#syncBtn[hidden]{display:none}#syncBtn.err{color:var(--neg)}#syncBtn::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+@media(max-width:880px){#syncBtn{position:absolute;top:10px;right:14px;z-index:3}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
@@ -571,7 +573,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:') navigator.service
   </div>
 </aside>
 <div class="wrap">
-  <header><h1 id="title">Suivi de patrimoine</h1><button class="head-btn" data-act="hide" id="hideBtn" aria-pressed="false"></button><div class="addbox"><button id="addBtn" aria-expanded="false" aria-controls="addMenu">+ Ajouter</button><div id="addMenu" hidden></div></div></header>
+  <header><h1 id="title">Suivi de patrimoine</h1><button id="syncBtn" type="button" data-act="sync-go" hidden></button><button class="head-btn" data-act="hide" id="hideBtn" aria-pressed="false"></button><div class="addbox"><button id="addBtn" aria-expanded="false" aria-controls="addMenu">+ Ajouter</button><div id="addMenu" hidden></div></div></header>
   <div id="alerts"></div>
   <main id="main"></main>
 </div>
@@ -613,7 +615,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.96', VERSION_DATE='2026-12-21';
+const VERSION='1.97', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -4292,11 +4294,19 @@ function phoneCard(){
   else h+='<p style="margin:0">'+esc(i.email||'')+(i.at?' <span class="muted">· '+new Date(i.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</span>':'')+'</p>'+(WEB?'':'<p style="margin:8px 0 0">Sur le téléphone : <strong>'+PHONE_URL.replace('https://','')+'</strong></p>')+(i.change?'<div class="row">'+pw('cloud1','Nouveau mot de passe (12 caractères minimum)','new-password')+pw('cloud2','Confirmer','new-password')+rs(i.rescue)+b('newpw','Enregistrer','primary')+b('change','Annuler','ghost')+'</div>':'')+'<div class="row">'+(i.change?'':b('change','Changer le mot de passe'))+b('logout',WEB?'Se déconnecter':'Arrêter sur ce PC')+b('wipe','Effacer la copie en ligne','danger')+'</div>';
   return h+msg+'</div>';
 }
-if(!WEB||typeof window!=='undefined') window.cloudPaint=()=>{ if(view==='data'){ const e=document.getElementById('phoneCard'); if(e) e.outerHTML=phoneCard(); const p=document.getElementById('phoneSt'); if(p) p.innerHTML=phoneState(); } };
+if(!WEB||typeof window!=='undefined') window.cloudPaint=()=>{ syncSignal(); if(view==='data'){ const e=document.getElementById('phoneCard'); if(e) e.outerHTML=phoneCard(); const p=document.getElementById('phoneSt'); if(p) p.innerHTML=phoneState(); } };
 /* Réglages : une liste de rubriques avec leur état ; le contenu s'ouvre au clic */
 const setState=(txt,c)=>txt?'<span class="st '+(c==='m'?'tag':'pill'+(c==='w'?' w':c==='n'?' n':''))+'">'+txt+'</span>':'';
+/* état réel : le réseau coupé se voit tout de suite, sans attendre le prochain envoi */
+const cloudPhase=()=>{ const p=(window.cloudInfo||{}).phase||'off'; return p==='ok'&&navigator.onLine===false?'offline':p; };
+/* signal en haut de l'app, seulement quand quelque chose bloque la synchro */
+function syncSignal(){
+  const b=$('#syncBtn'); if(!b) return; const t={offline:['Hors ligne',''],err:['Pas synchronisé','err'],pass:['Reconnexion','err'],login:['Reconnexion','err']}[cloudPhase()], on=!!t&&!sealed&&(view!=='data'||t[0]==='Hors ligne');
+  b.hidden=!on; if(!on) return; b.className=t[1]; b.textContent=t[0]; b.title='Voir la synchronisation dans Réglages';
+}
+['online','offline'].forEach(n=>window.addEventListener(n,()=>window.cloudPaint&&window.cloudPaint()));
 function phoneState(){
-  const p=(window.cloudInfo||{}).phase||'off';
+  const p=cloudPhase();
   return p==='ok'?setState('Synchronisé'):p==='offline'?setState('Hors ligne','w'):p==='err'?setState('Erreur','n'):p==='busy'?setState('…','m'):setState(WEB?'':'Pas activé','m');
 }
 function viewData(){
@@ -4347,6 +4357,7 @@ if(typeof document!=='undefined'&&document.addEventListener) document.addEventLi
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ set(false); btn.focus(); } });
 })();
 function sideButtons(){
+  syncSignal();
   const hb=$('#hideBtn'), lb=$('#lockBtn'), hidden=!!state.prefs.hide;
   hb.innerHTML=icon(hidden?'eyeOff':'eye'); hb.setAttribute('aria-label','Masquer les montants');
   hb.title=hidden?'Afficher les montants':'Masquer les montants'; hb.setAttribute('aria-pressed',hidden?'true':'false');
@@ -5130,6 +5141,7 @@ document.addEventListener('click',e=>{
   else if(a==='fee-open'){ feeOpen=feeOpen===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='chg-open'){ chgOpen=chgOpen===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='ten-open'){ tenOpen=b.dataset.o==='1'?'-'+b.dataset.id:b.dataset.id; render(); }
+  else if(a==='sync-go'){ folds['r-tel']=true; go('data'); window.scrollTo(0,0); }
   else if(a==='perf-env'){ perfEnv=perfEnv===b.dataset.v?'':b.dataset.v; render(); }
   else if(a==='add-go'){ if(b.dataset.f==='incType') incOpen=true; if(b.dataset.f==='opAsset'){ opOpen=true; opMsg=''; } if(b.dataset.f==='loanName'){ loanOpen=true; immoTab='pret'; } go(b.dataset.v); const e=document.getElementById(b.dataset.f); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='theme-accent'){ state.prefs.accent=b.dataset.v; save(); render(); }
