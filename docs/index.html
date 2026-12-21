@@ -535,6 +535,10 @@ button.lr{width:100%;font:inherit;color:inherit;text-align:left;background:none;
 .setl>details>summary>span:first-child{flex:1}
 button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left;background:none;border-width:0 0 1px;cursor:pointer}button.perf:hover .n{color:var(--accent)}
 .flag{flex:none;width:30px;height:20px;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent)}.perf .flag{width:21px;height:14px;margin-right:9px;border-radius:3px;vertical-align:-2px}.perf .pico{display:inline-grid;width:26px;height:26px;margin-right:9px;font-size:9.5px;border-radius:8px;vertical-align:middle}.lr>.flag{width:36px;height:24px}.pico{position:relative}.blogo{position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;background:#fff;border-radius:inherit}.perf .blogo{padding:3px}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:0 0 12px}.ptile{min-width:0;padding:11px 14px;font:inherit;color:inherit;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:13px;cursor:pointer}.ptile:hover{background:var(--hover)}.ptile[aria-pressed="true"]{border-color:var(--accent)}.ptile span{display:block;font-size:12.5px;color:var(--muted)}.ptile i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px}.ptile b{display:block;font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.ptile small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@container (max-width:480px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptile{padding:10px 11px}}
+.lim{flex:none;display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px}.lim input[type=text]{width:96px;min-width:0;height:34px;border-color:var(--border);border-radius:9px;color:var(--text);background:var(--surface)}.lim.pc input[type=text]{width:72px}.bw>div>.lr:first-child{border-top-color:transparent!important}.tdoc input[type=date]{flex:0 0 160px;width:160px;border-color:var(--border)}.tdoc{width:100%;margin-top:8px}.tdoc td{border:0;padding:4px 0}.lr>select.btn{flex:none}
+@container (max-width:480px){.lr{gap:10px}.lim input[type=text]{width:78px}.lim.pc input[type=text]{width:58px}.lr>select.btn{max-width:118px}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
@@ -609,7 +613,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.95', VERSION_DATE='2026-12-21';
+const VERSION='1.96', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1527,9 +1531,7 @@ function stockBar(){
   }
   h+='<div class="row" style="margin:0 0 10px"><label class="field" style="flex:0 0 320px">Ajouter un ETF ou une action (nom ou ISIN)<input type="text" id="bourseQuery" value="'+esc(bourseQuery)+'" placeholder="ex. MSCI World, un nom d’action ou un code ISIN" autocomplete="off"></label><button class="btn small primary" data-act="bourse-search">Chercher</button><button class="btn small" data-act="bourse-refresh">Actualiser les cours</button><span class="tag" id="bourseStatus">'+esc(bourseStatus)+'</span></div>';
   if(bourseSearch&&bourseSearch.length){
-    h+='<div class="tw" style="margin-bottom:10px"><table><thead><tr><th>Cotation</th><th>Nom</th><th>Marché</th><th>Type</th><th></th></tr></thead><tbody>'
-      +bourseSearch.map(r=>'<tr><td>'+esc(r.symbole)+'</td><td>'+esc(r.nom)+'</td><td>'+esc(r.marche)+'</td><td>'+esc(r.type)+'</td><td><button class="btn small primary" data-act="bourse-add" data-sym="'+esc(r.symbole)+'" data-name="'+esc(r.nom)+'" data-isin="'+esc(ISIN_RE.test(bourseQuery.toUpperCase())?bourseQuery.toUpperCase():'')+'">Ajouter</button></td></tr>').join('')
-      +'</tbody></table></div>';
+    h+='<div style="margin-bottom:12px">'+bourseSearch.map(x=>'<div class="lr">'+brandTile(x.nom,'var(--c-bourse)')+'<span class="mid"><b>'+esc(x.nom)+'</b><small>'+esc([x.symbole,x.marche,x.type].filter(Boolean).join(' · '))+'</small></span><button class="btn small primary" data-act="bourse-add" data-sym="'+esc(x.symbole)+'" data-name="'+esc(x.nom)+'" data-isin="'+esc(ISIN_RE.test(bourseQuery.toUpperCase())?bourseQuery.toUpperCase():'')+'">Ajouter</button></div>').join('')+'</div>';
   }
   return h;
 }
@@ -1889,7 +1891,7 @@ const BRANDS=[['apple','#8e8e93','apple.com'],
 const brandOf=n=>BRANDS.find(b=>b[0].test(String(n||'')));
 const initialsOf=n=>{ const w=String(n).replace(/[.,'’&]/g,' ').split(/\s+/).filter(x=>/[A-Za-zÀ-ÿ0-9]/.test(x)&&!/^(inc|corp|co|the|sa|se|ag|nv|plc|ltd|class|cl)$/i.test(x)); return esc((w.length>1&&w[1].length>2?w[0][0]+w[1][0]:(w[0]||n).slice(0,2)).toUpperCase()); };
 /* le logo recouvre les initiales ; s'il ne vient pas, les initiales restent */
-const brandLogo=b=>b&&state.prefs.logos?'<img class="blogo" src="https://www.google.com/s2/favicons?domain='+b[2]+'&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+const brandLogo=b=>b&&state.prefs.logos?'<img class="blogo" src="https://www.google.com/s2/favicons?domain='+b[2]+'&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" style="opacity:0" onload="this.style.opacity=1" onerror="this.remove()">':'';
 const brandTile=(n,c,txt)=>{ const b=brandOf(n); return '<span class="pico" aria-hidden="true" style="--c:'+(b?b[1]:c)+'">'+(txt||initialsOf(n))+brandLogo(b)+'</span>'; };
 /* ---------- évolution dans le temps : entreprises, secteurs, pays ----------
    state.pos   : un point par jour, { d, l:{ ligne : [quantité, valeur] } }
@@ -2059,29 +2061,21 @@ function capRows(){
   return rows;
 }
 function capsCard(){
-  const rows=capRows(); if(!rows.length) return '';
-  const c=capsByYear(), field=(k,v)=>'<input type="text" inputmode="decimal" class="n amt" data-cap="'+k+'" value="'+esc(v==null||v===''?'':fmtIn(num(v)))+'" style="max-width:120px">';
-  return '<div class="card"><h2>Plafonds</h2><div class="tw"><table><thead><tr><th>Compte</th><th>Type</th><th class="r">Versé ou solde</th><th class="r">Plafond</th><th class="r">Reste</th><th>Rempli</th></tr></thead><tbody>'
-    +rows.map(r=>{ const sh=r.cap>0?r.used/r.cap:0, level=sh>=1?'neg':sh>=.9?'warn':'';
-      return '<tr><td class="name">'+esc(r.name)+'</td><td>'+esc(r.kind)+'</td><td class="r">'+(r.edit?field(r.edit,c[r.edit]!=null&&c[r.edit]!==''?c[r.edit]:Math.round(r.used)):'<span class="amt">'+eur(r.used)+'</span>')+'</td>'
-        +'<td class="r">'+(r.capEdit?field(r.capEdit,c[r.capEdit]):'<span class="amt">'+eur(r.cap)+'</span>')+'</td><td class="r amt">'+(r.cap>0?eur(Math.max(0,r.cap-r.used)):'—')+'</td>'
-        +'<td>'+(r.cap>0?'<span class="capbar '+level+'"><i style="width:'+Math.min(100,sh*100).toFixed(1)+'%"></i></span> '+Math.round(sh*100)+' %':'—')+'</td></tr>'; }).join('')
-    +'</tbody></table></div></div>';
+  const c=capsByYear(), rows=capRows().filter(r=>r.edit); if(!rows.length) return '<div class="card"><p class="muted" style="margin:0">Aucun PEA ni PER.</p></div>';
+  const f=(l,k,v)=>'<label class="field">'+l+'<input type="text" inputmode="decimal" class="n amt" data-cap="'+k+'" value="'+esc(v==null||v===''?'':fmtIn(num(v)))+'"></label>';
+  return '<div class="card"><h2>Versements</h2><div class="form">'+rows.map(r=>f(r.name+' : versé'+(r.capEdit?' cette année':' depuis l’ouverture')+' (€)',r.edit,c[r.edit]!=null&&c[r.edit]!==''?c[r.edit]:Math.round(r.used))+(r.capEdit?f(r.name+' : plafond de l’année (€)',r.capEdit,c[r.capEdit]):'')).join('')+'</div></div>';
 }
 
 /* ---------- répartition cible ---------- */
 function targetCard(){
-  const t=totals(), tg=state.prefs.target||{}, keys=ASSET_KEYS.filter(k=>t.byCat[k]>0.5||num(tg[k])>0);
-  if(!keys.length) return '';
+  const t=totals(), tg=state.prefs.target||{}, keys=ASSET_KEYS.filter(k=>t.byCat[k]>0.5||num(tg[k])>0); if(!keys.length) return '';
   /* une case vide : catégorie hors calcul ; les cibles se partagent le total des catégories ciblées */
   const set=k=>tg[k]!=null&&tg[k]!=='', on=keys.filter(set), sum=on.reduce((a,k)=>a+num(tg[k]),0), T=on.reduce((a,k)=>a+t.byCat[k],0);
   let end=T; if(sum>0) on.forEach(k=>{ const w=num(tg[k])/sum; if(w>0) end=Math.max(end,t.byCat[k]/w); });
   const need=end-T;
-  let h='<div class="card"><h2>Répartition cible</h2><div class="tw"><table><thead><tr><th>Catégorie</th><th class="r">Actuel</th><th class="r">Cible (%)</th><th class="r">Écart</th><th class="r">À ajouter sans vendre</th></tr></thead><tbody>';
-  keys.forEach(k=>{ const ok=set(k)&&sum>0, cur=t.assets>0?t.byCat[k]/t.assets:0, w=ok?num(tg[k])/sum:0, gap=w*T-t.byCat[k], add=Math.max(0,w*end-t.byCat[k]);
-    h+='<tr><td class="name">'+CATS[k].label+'</td><td class="r">'+(cur*100).toFixed(1).replace('.',',')+' %</td><td class="r"><input type="text" inputmode="decimal" class="n" data-target="'+k+'" value="'+(set(k)?fmtIn(num(tg[k])):'')+'" style="max-width:80px"></td>'
-      +'<td class="r amt '+(ok&&Math.abs(gap)>.5?cls(gap):'')+'">'+(ok?sgn(gap):'—')+'</td><td class="r amt">'+(ok&&add>.5?eur(add):'—')+'</td></tr>'; });
-  h+='</tbody><tfoot><tr><td>Total</td><td class="r">100 %</td><td class="r">'+(sum>0?fmtIn(sum)+' %':'—')+'</td><td></td><td class="r amt">'+(sum>0&&need>.5?eur(need):'—')+'</td></tr></tfoot></table></div>';
+  let h='<div class="card"><h2>Répartition cible</h2><p class="tag" style="margin:0 0 6px">Indiquez le pourcentage voulu ; laissez vide pour ne pas suivre une catégorie.</p>'+keys.slice().sort((a,b)=>t.byCat[b]-t.byCat[a]).map(k=>{ const ok=set(k)&&sum>0, cur=t.assets>0?t.byCat[k]/t.assets:0, w=ok?num(tg[k])/sum:0, gap=w*T-t.byCat[k], add=Math.max(0,w*end-t.byCat[k]), col='var('+CATS[k].color+')';
+    return '<div class="lr">'+lsq(col)+'<span class="mid"><b>'+CATS[k].label+'</b><small>'+(cur*100).toFixed(1).replace('.',',')+' % aujourd’hui'+(ok&&Math.abs(gap)>.5?' · écart '+ams(gap):'')+(ok&&add>.5?' · à ajouter sans vendre '+am(add):'')+'</small>'+lbar(cur,col)+'</span><label class="lim pc"><input type="text" inputmode="decimal" class="n" data-target="'+k+'" value="'+(set(k)?fmtIn(num(tg[k])):'')+'" placeholder="cible" aria-label="Cible en % : '+CATS[k].label+'"> %</label></div>'; }).join('');
+  if(sum>0) h+=lrow('','Total des cibles',need>.5?am(need)+' à ajouter pour tout atteindre sans vendre':'',fmtIn(sum)+' %','');
   if(sum>0&&Math.abs(sum-100)>.01) h+=statusLine('Total des cibles : '+fmtIn(sum)+' % (ramené à 100 %)',true);
   if(sum>0) h+=placeBlock(t,on,tg,sum);
   return h+'</div>';
@@ -2104,37 +2098,24 @@ function overlapCard(){
   const lines=repLines().filter(i=>divRep&&divRep[repKey(i)]&&!divRep[repKey(i)].action&&(divRep[repKey(i)].lignes||[]).length);
   if(lines.length<2) return '';
   /* groupes de fonds aux positions principales presque identiques */
-  const parent=lines.map((_,k)=>k), find=k=>parent[k]===k?k:(parent[k]=find(parent[k])), pairs=[];
-  for(let a=0;a<lines.length;a++) for(let b=a+1;b<lines.length;b++){ const o=overlapOf(divRep[repKey(lines[a])],divRep[repKey(lines[b])]); if(o>=.9){ parent[find(a)]=find(b); } if(o>=.3) pairs.push([a,b,o]); }
+  const parent=lines.map((_,k)=>k), find=k=>parent[k]===k?k:(parent[k]=find(parent[k]));
+  for(let a=0;a<lines.length;a++) for(let b=a+1;b<lines.length;b++) if(overlapOf(divRep[repKey(lines[a])],divRep[repKey(lines[b])])>=.9) parent[find(a)]=find(b);
   const groups={}; lines.forEach((_,k)=>{ (groups[find(k)]=groups[find(k)]||[]).push(k); });
-  const same=Object.values(groups).filter(g=>g.length>1);
-  let h='<div class="card"><h2>Positions communes</h2>';
-  if(same.length) h+=same.map(g=>{ const v=g.reduce((t,k)=>t+itemValue(lines[k]),0);
-    return '<div class="overlap"><strong>'+g.map(k=>esc(lines[k].name.replace(/^[^–-]*[–-]\s*/,''))).join(' · ')+'</strong><span class="muted"> · mêmes positions principales · <span class="amt">'+eur(v)+'</span></span></div>'; }).join('');
-  /* positions détenues par plusieurs lignes */
-  const held={};
-  repLines().forEach(i=>{ const r=divRep&&divRep[repKey(i)]; if(!r) return; const v=itemValue(i);
-    if(r.action){ const n=i.name.replace(/^[^–-]*[–-]\s*/,''); (held[n.toLowerCase()]=held[n.toLowerCase()]||{n:n,v:0,from:new Set()}); held[n.toLowerCase()].v+=v; held[n.toLowerCase()].from.add(i.name); }
-    else (r.lignes||[]).forEach(([n,w])=>{ const k=n.toLowerCase(); (held[k]=held[k]||{n:n,v:0,from:new Set()}); held[k].v+=v*w; held[k].from.add(i.name); }); });
-  const multi=Object.values(held).filter(x=>x.from.size>1).sort((a,b)=>b.v-a.v).slice(0,10);
-  const tot=repLines().reduce((t,i)=>t+itemValue(i),0);
-  if(multi.length) h+='<div class="tw" style="margin-top:10px"><table><thead><tr><th>Position</th><th class="r">Lignes</th><th class="r">Part</th><th class="r">Montant</th></tr></thead><tbody>'
-    +multi.map(x=>'<tr><td class="name" title="'+esc([...x.from].join(', '))+'">'+esc(x.n)+'</td><td class="r">'+x.from.size+'</td><td class="r">'+(tot>0?(x.v/tot*100).toFixed(1).replace('.',','):'0')+' %</td><td class="r amt">'+eur(x.v)+'</td></tr>').join('')+'</tbody></table></div>';
-  if(!same.length&&!multi.length) h+='<p class="muted">Aucune position commune.</p>';
-  return h+'</div>';
+  const same=Object.values(groups).filter(g=>g.length>1), held={};
+  let h='<div class="card"><h2>Doublons entre fonds</h2>'+same.map(g=>lrow('<span class="pico" aria-hidden="true" style="--c:var(--warn)">=</span>',g.length+' fonds presque identiques',g.map(k=>esc(cleanName(lines[k].name))).join(' · '),am(g.reduce((t,k)=>t+itemValue(lines[k]),0)),'au total')).join('');
+  repLines().forEach(i=>{ const r=divRep&&divRep[repKey(i)]; if(!r) return; const v=itemValue(i), add=(n,x)=>{ const k=n.toLowerCase(); (held[k]=held[k]||{n:n,v:0,from:new Set()}); held[k].v+=x; held[k].from.add(i.name); };
+    if(r.action) add(cleanName(i.name),v); else (r.lignes||[]).forEach(([n,w])=>add(n,v*w)); });
+  const multi=Object.values(held).filter(x=>x.from.size>1).sort((a,b)=>b.v-a.v).slice(0,10), tot=repLines().reduce((t,i)=>t+itemValue(i),0);
+  h+=multi.map(x=>lrow(brandTile(x.n,'var(--series-3)'),esc(x.n),'dans '+x.from.size+' de vos lignes',am(x.v),tot>0?(x.v/tot*100).toFixed(1).replace('.',',')+' %':'','',esc([...x.from].join(', ')))).join('');
+  return h+(same.length||multi.length?'':'<p class="muted">Aucun doublon.</p>')+'</div>';
 }
 function feeCard(){
-  const lines=repLines().filter(i=>{ const r=divRep&&divRep[repKey(i)]; return !(r&&r.action); });
-  if(!lines.length) return '';
-  /* frais du fonds + frais du contrat (PER, assurance-vie), chaque année */
-  const wrapped=lines.some(i=>i.cat==='retraite');
-  let tot=0, base=0;
-  const rows=lines.slice().sort((a,b)=>itemValue(b)-itemValue(a)).map(i=>{ const r=divRep&&divRep[repKey(i)], auto=r&&r.frais!=null?r.frais:null, own=i.fee!=null&&i.fee!=='', f=own?num(i.fee)/100:auto, w=i.cat==='retraite'?num(i.wrapFee)/100:0, v=itemValue(i), all=f!=null||w>0?(f||0)+w:null;
-    if(all!=null){ tot+=v*all; base+=v; }
-    return '<tr><td class="name">'+esc(i.name)+(r&&r.via&&!own?' <span class="badge">ETF détenu</span>':'')+'</td><td class="r">'+inp(Object.assign({},i,{fee:own?i.fee:(auto!=null?+(auto*100).toFixed(3):undefined)}),'fee','n')+'</td>'
-      +(wrapped?'<td class="r">'+(i.cat==='retraite'?inp(i,'wrapFee','n'):'—')+'</td>':'')+'<td class="r amt">'+(all!=null?eur(v*all):'—')+'</td></tr>'; });
-  return '<div class="card"><h2>Frais des fonds <small>'+(base>0?(tot/base*100).toFixed(2).replace('.',',')+' % en moyenne':'')+'</small></h2><div class="tw"><table class="fees"><thead><tr><th>Ligne</th><th class="r">Frais du fonds (%)</th>'+(wrapped?'<th class="r">Frais du contrat (%)</th>':'')+'<th class="r">Coût par an</th></tr></thead><tbody>'+rows.join('')
-    +'</tbody><tfoot><tr><td>Total</td><td></td>'+(wrapped?'<td></td>':'')+'<td class="r amt">'+eur(tot)+'</td></tr></tfoot></table></div></div>';
+  const lines=repLines().filter(i=>{ const r=divRep&&divRep[repKey(i)]; return !(r&&r.action); }); if(!lines.length) return '';
+  const T=feeTotals(), data=lines.map(i=>{ const r=divRep&&divRep[repKey(i)], auto=r&&r.frais!=null?r.frais:null, own=i.fee!=null&&i.fee!=='', f=own?num(i.fee)/100:auto, w=i.cat==='retraite'?num(i.wrapFee)/100:0; return {i:i,r:r,auto:auto,own:own,f:f,w:w,all:f!=null||w>0?(f||0)+w:null,v:itemValue(i)}; }).sort((a,b)=>(b.all||0)*b.v-(a.all||0)*a.v);
+  const pc2=v=>(v*100).toFixed(2).replace('.',',')+' %';
+  return '<div class="card"><h2>Coût des fonds</h2><div class="big3 amt">'+eur(T.year)+'</div><p class="tag" style="margin:0 0 6px">par an'+(T.avg!=null?' · '+pc2(T.avg)+' en moyenne':'')+'</p>'+data.map(x=>{ const i=x.i, open=feeOpen===i.id;
+    return '<button class="lr'+(open?' open':'')+'" data-act="fee-open" data-id="'+i.id+'" aria-expanded="'+open+'">'+brandTile(i.name,'var(--c-bourse)')+'<span class="mid"><b>'+esc(i.name)+'</b><small>'+(x.f!=null?'fonds '+pc2(x.f):'<span class="neg">frais à indiquer</span>')+(x.w>0?' · contrat '+pc2(x.w):'')+(x.r&&x.r.via&&!x.own?' · ETF détenu':'')+'</small></span><span class="v"><b class="amt">'+(x.all!=null?eur(x.v*x.all):'—')+'</b><small>par an</small></span><span class="chev" aria-hidden="true">›</span></button>'
+      +(open?'<div class="ldet"><div class="form"><label class="field">Frais du fonds (% par an)'+inp(Object.assign({},i,{fee:x.own?i.fee:(x.auto!=null?+(x.auto*100).toFixed(3):undefined)}),'fee','n')+'</label>'+(i.cat==='retraite'?'<label class="field">Frais du contrat (% par an)'+inp(i,'wrapFee','n')+'</label>':'')+'</div></div>':''); }).join('')+'</div>';
 }
 
 /* ---------- aide à la déclaration ---------- */
@@ -2165,9 +2146,7 @@ function declCard(){
   const now=+todayStr().slice(0,4), years=[now-1,now,now-2], year=years.includes(+declYear)?+declYear:now-1, rows=declRows(year);
   let h='<div class="card"><h2>Aide à la déclaration <span class="seg">'+years.slice().sort().map(y=>'<button class="btn small'+(y===year?' primary':' ghost')+'" data-act="decl-year" data-y="'+y+'">'+y+'</button>').join(' ')+'</span></h2>';
   if(!rows.length) return h+'<p class="muted">Aucun revenu enregistré pour '+year+'.</p></div>';
-  h+='<div class="tw"><table><thead><tr><th>Revenu '+year+'</th><th>Case</th><th class="r">Montant</th></tr></thead><tbody>'
-    +rows.map(r=>'<tr><td class="name">'+r[0]+'</td><td>'+r[1]+'</td><td class="r amt">'+eur(r[2],2)+'</td></tr>').join('')+'</tbody></table></div>';
-  return h+'<div class="row" style="margin:12px 0 0"><button class="btn small" data-act="decl-csv" data-y="'+year+'">Exporter en CSV</button><button class="btn small" data-act="decl-sim" data-y="'+year+'">Utiliser dans le simulateur</button></div></div>';
+  return h+rows.map(r=>lrow('',r[0],/^\d/.test(r[1])?'case '+r[1]:r[1],am(r[2],2),'')).join('')+'<div class="row" style="margin:12px 0 0"><button class="btn small" data-act="decl-csv" data-y="'+year+'">Exporter en CSV</button><button class="btn small" data-act="decl-sim" data-y="'+year+'">Utiliser dans le simulateur</button></div></div>';
 }
 
 /* ---------- LMNP : micro-BIC ou régime réel ---------- */
@@ -2442,21 +2421,15 @@ function subsCard(list){
 let yearTab='months';
 function yearCard(list){
   const months=[...new Set(list.map(x=>x.d.slice(0,7)))].sort().slice(-12); if(months.length<2) return '';
-  const data=months.map(m=>Object.assign({m:m},realMonth(list,m))), plan=budgetTotals().expense, max=Math.max(1,...data.map(d=>d.out));
-  const tOut=data.reduce((t,d)=>t+d.out,0), tIn=data.reduce((t,d)=>t+d.in,0);
-  let h='<div class="card"><h2>Sur '+months.length+' mois <span class="seg">'+[['months','Par mois'],['cats','Par catégorie']].map(x=>'<button class="btn small'+(yearTab===x[0]?' primary':' ghost')+'" data-act="year-tab" data-t="'+x[0]+'">'+x[1]+'</button>').join(' ')+'</span></h2>';
+  const data=months.map(m=>Object.assign({m:m},realMonth(list,m))), plan=budgetTotals().expense, max=Math.max(1,...data.map(d=>Math.max(d.out,d.in))), tOut=data.reduce((t,d)=>t+d.out,0), tIn=data.reduce((t,d)=>t+d.in,0), n=months.length;
+  let h='<div class="card"><h2>Sur '+n+' mois <span class="seg">'+[['months','Par mois'],['cats','Par catégorie']].map(x=>'<button class="btn small'+(yearTab===x[0]?' primary':' ghost')+'" data-act="year-tab" data-t="'+x[0]+'">'+x[1]+'</button>').join(' ')+'</span></h2>';
   if(yearTab==='cats'){
     const by={}; data.forEach(d=>Object.keys(d.spend).forEach(c=>{ by[c]=(by[c]||0)+d.spend[c]; }));
     const cats=Object.keys(by).filter(c=>Math.abs(by[c])>=.5).sort((a,b)=>by[b]-by[a]), cmax=Math.max(1,...cats.map(c=>by[c]));
-    h+='<div class="tw"><table><thead><tr><th>Catégorie</th><th></th><th class="r">Total</th><th class="r">Par mois</th><th class="r">Part</th></tr></thead><tbody>'
-      +cats.map(c=>'<tr><td class="name">'+TXCATS[c][0]+'</td><td><span class="capbar"><i style="width:'+(Math.max(0,by[c])/cmax*100).toFixed(1)+'%"></i></span></td><td class="r amt">'+eur(by[c])+'</td><td class="r amt">'+eur(by[c]/months.length)+'</td><td class="r">'+(tOut>0?(by[c]/tOut*100).toFixed(1).replace('.',','):'0')+' %</td></tr>').join('')
-      +'</tbody></table></div>';
-  }else{
-    h+='<div class="tw"><table><thead><tr><th>Mois</th><th></th><th class="r">Dépensé</th><th class="r">Reçu</th><th class="r">Différence</th>'+(plan>0?'<th class="r">Écart au budget</th>':'')+'</tr></thead><tbody>'
-      +data.slice().reverse().map(d=>'<tr><td class="name month">'+monthName(d.m)+'</td><td><span class="capbar'+(plan>0&&d.out>plan?' warn':'')+'"><i style="width:'+(d.out/max*100).toFixed(1)+'%"></i></span></td><td class="r amt">'+eur(d.out)+'</td><td class="r amt">'+eur(d.in)+'</td><td class="r amt '+cls(d.in-d.out)+'">'+sgn(d.in-d.out)+'</td>'+(plan>0?'<td class="r amt '+cls(plan-d.out)+'">'+sgn(plan-d.out)+'</td>':'')+'</tr>').join('')
-      +'</tbody><tfoot><tr><td>Moyenne</td><td></td><td class="r amt">'+eur(tOut/months.length)+'</td><td class="r amt">'+eur(tIn/months.length)+'</td><td class="r amt '+cls(tIn-tOut)+'">'+sgn((tIn-tOut)/months.length)+'</td>'+(plan>0?'<td class="r amt '+cls(plan-tOut/months.length)+'">'+sgn(plan-tOut/months.length)+'</td>':'')+'</tr></tfoot></table></div>';
+    return h+twoCols(cats.map(c=>lrow(lsq(txColor(c)),TXCATS[c][0],am(by[c]/n)+' par mois',am(by[c]),tOut>0?(by[c]/tOut*100).toFixed(1).replace('.',',')+' %':'',lbar(by[c]/cmax,txColor(c)))))+'</div>';
   }
-  return h+'</div>';
+  h+=twoCols(data.slice().reverse().map(d=>lrow('',monthName(d.m),'reçu '+am(d.in)+' · dépensé '+am(d.out),ams(d.in-d.out),plan>0?'budget '+ams(plan-d.out):'',lbar(d.in/max,'var(--pos)')+lbar(d.out/max,'var(--neg)'))));
+  return h+lrow('','Moyenne par mois','reçu '+am(tIn/n)+' · dépensé '+am(tOut/n),ams((tIn-tOut)/n),'')+'</div>';
 }
 
 /* ---------- sauvegarde hors du PC ---------- */
@@ -2782,9 +2755,7 @@ const ENVS={bourse:[['cto','Compte-titres'],['pea','PEA'],['peapme','PEA-PME']],
 const envGuess=i=>i.cat==='bourse'?(/\bPEA.?PME\b/i.test(i.name||'')?'peapme':/\bPEA\b/i.test(i.name||'')?'pea':'cto'):(/\bPER\b|retraite/i.test(i.name||'')?'per':/assurance|\bAV\b|vie/i.test(i.name||'')?'av':'autre');
 function envCard(){
   const lines=state.items.filter(i=>i.cat==='bourse'||i.cat==='retraite'); if(!lines.length) return '';
-  return '<div class="card"><h2>Enveloppe de chaque placement</h2><div class="tw"><table><thead><tr><th>Ligne</th><th>Enveloppe</th></tr></thead><tbody>'
-    +lines.map(i=>{ const cur=i.env||envGuess(i); return '<tr><td class="name">'+esc(i.name)+'</td><td><select class="btn small" data-env="'+i.id+'">'+ENVS[i.cat].map(([k,l])=>'<option value="'+k+'"'+(cur===k?' selected':'')+'>'+l+'</option>').join('')+'</select>'+(i.env?'':' <span class="badge">deviné</span>')+'</td></tr>'; }).join('')
-    +'</tbody></table></div></div>';
+  return '<div class="card"><h2>Enveloppe</h2>'+lines.map(i=>{ const cur=i.env||envGuess(i); return '<div class="lr">'+brandTile(i.name,i.cat==='bourse'?'var(--c-bourse)':'var(--c-retraite)')+'<span class="mid"><b>'+esc(i.name)+'</b>'+(i.env?'':'<small>deviné d’après le nom</small>')+'</span><select class="btn small" data-env="'+i.id+'" aria-label="Enveloppe de '+esc(i.name)+'">'+ENVS[i.cat].map(([k,l])=>'<option value="'+k+'"'+(cur===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'; }).join('')+'</div>';
 }
 const leaseOf=i=>i.lease==='nu'?'nu':'meuble';
 const rentYearBy=kind=>state.items.filter(i=>i.cat==='immo'&&num(i.rent)>0&&leaseOf(i)===kind).reduce((x,i)=>x+num(i.rent)*12,0);
@@ -2811,11 +2782,9 @@ function viewDivers(){
   return h+(tab==='pays'?mapCard(only):'')+diversCard()+(tab==='lignes'?overlapCard():'')+linesCard(lines);
 }
 function linesCard(lines){
-  const total=lines.reduce((s,i)=>s+itemValue(i),0), top=a=>a&&a.length?a.filter(x=>x[0]!=='Autre').sort((x,y)=>y[1]-x[1])[0]:null, cell=x=>x?esc(x[0])+' <span class="muted">'+(x[1]*100).toFixed(0)+' %</span>':'—';
-  return fold('divlines','Lignes analysées ('+lines.length+')','<div class="tw"><table><thead><tr><th>Ligne</th><th>Type</th><th>1er pays</th><th>1er secteur</th><th class="r">Part</th><th class="r">Valeur</th></tr></thead><tbody>'
-    +lines.slice().sort((a,b)=>itemValue(b)-itemValue(a)).map(i=>{ const r=divRep&&divRep[repKey(i)], wait=!divRep||!(repKey(i) in divRep);
-      return '<tr><td class="name">'+esc(i.name)+'</td><td>'+(i.cat==='retraite'?'PER / AV':r&&r.action?'Action':'ETF')+'</td><td>'+(wait?'…':r?cell(top(r.pays)):'<span class="muted">introuvable</span>')+'</td><td>'+(wait?'…':r?cell(top(r.secteurs)):'—')+'</td><td class="r">'+(total>0?(itemValue(i)/total*100).toFixed(1).replace('.',','):'0')+' %</td><td class="r amt">'+eur(itemValue(i))+'</td></tr>'; }).join('')
-    +'</tbody></table></div>');
+  const total=lines.reduce((s,i)=>s+itemValue(i),0), top=a=>a&&a.length?a.filter(x=>x[0]!=='Autre').sort((x,y)=>y[1]-x[1])[0]:null, cell=x=>x?esc(x[0])+' '+(x[1]*100).toFixed(0)+' %':'';
+  return fold('divlines','Lignes analysées ('+lines.length+')','<div class="card"><h2>Lignes</h2>'+lines.slice().sort((a,b)=>itemValue(b)-itemValue(a)).map(i=>{ const r=divRep&&divRep[repKey(i)], wait=!divRep||!(repKey(i) in divRep), v=itemValue(i);
+    return lrow(brandTile(i.name,i.cat==='retraite'?'var(--c-retraite)':'var(--c-bourse)'),esc(i.name),wait?'…':r?[cell(top(r.pays)),cell(top(r.secteurs))].filter(Boolean).join(' · ')||(r.action?'action':''):'composition introuvable',am(v),total>0?(v/total*100).toFixed(1).replace('.',',')+' %':''); }).join('')+'</div>');
 }
 const divMore={};
 document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.more) divMore[d.dataset.more]=d.open; },true);
@@ -3063,8 +3032,7 @@ function viewRevenus(){
     +(incAll?kept:kept.slice(0,8)).map(r=>{ const kind=(INCOME[r.type]||INCOME.other).one, prop=r.item&&props.find(i=>i.id===r.item), name=r.type==='rent'&&prop?'Loyer · '+prop.name.trim():r.auto?niceName(r.source):r.source;
       return '<div class="lr">'+dayTile(r.date)+'<span class="mid" title="'+esc(r.source)+'"><b>'+esc(name)+'</b><small>'+kind+' · '+r.date.slice(0,4)+(r.auto?' · lu tout seul':'')+'</small>'+(r.type==='rent'&&!r.auto&&props.length?'<select class="btn small home" data-incitem="'+esc(r.id)+'" aria-label="Bien loué"><option value="">Bien : à choisir</option>'+props.map(i=>'<option value="'+i.id+'"'+(r.item===i.id?' selected':'')+'>'+esc(i.name.trim())+'</option>').join('')+'</select>':'')+'</span><span class="v"><b class="amt">'+eur(num(r.amount),2)+'</b></span><button class="btn small ghost danger" data-act="inc-del" data-id="'+esc(r.id)+'" aria-label="Retirer ce revenu" title="Retirer">✕</button></div>'; }).join('')
     +(kept.length>8?'<div class="row"><button class="btn small" data-act="inc-all">'+(incAll?'Réduire':'Tout voir ('+kept.length+')')+'</button></div>':'')+'</div>';
-  if(years.length) h+=fold('incan','Par année','<div class="tw"><table><thead><tr><th>Année</th>'+used.map(k=>'<th class="r">'+INCOME[k].many+'</th>').join('')+'<th class="r">Total</th></tr></thead><tbody>'
-    +years.map(y=>'<tr><td class="name month">'+y.year+'</td>'+used.map(k=>'<td class="r amt">'+(y.v[k]?eur(y.v[k],2):'—')+'</td>').join('')+'<td class="r amt"><strong>'+eur(y.total,2)+'</strong></td></tr>').join('')+'</tbody></table></div>');
+  if(years.length){ const top=Math.max(1,...years.map(y=>y.total)); h+=fold('incan','Par année','<div class="card"><h2>Par année</h2>'+years.map(y=>lrow('',y.year,used.filter(k=>y.v[k]).map(k=>INCOME[k].many.toLowerCase().replace('caf','CAF')+' '+am(y.v[k])).join(' · '),am(y.total),'',lbar(y.total/top,'var(--pos)'))).join('')+'</div>'); }
   return h;
 }
 /* barres empilées : douze mois, une couleur par type */
@@ -3428,9 +3396,8 @@ function viewDue(t){
     if(open) h+='<div class="ldet"><div class="form">'+f('Nom',inp(it,'name'),1)+f('Montant',inp(it,'value','n'))+f('Date',inp(it,'due','d'))+f('Répétition','<select '+d+' data-f="repeat" data-t="s">'+REPEATS.map(r=>'<option value="'+r[0]+'"'+((it.repeat||'none')===r[0]?' selected':'')+'>'+r[1]+'</option>').join('')+'</select>')+'</div>'+(it.note?'<p class="note">'+esc(it.note)+'</p>':'')+'<div class="row"><button class="btn primary" data-act="due-open" '+d+'>Terminé</button><button class="btn" data-act="paid" '+d+'>Marquer payée</button><button class="btn danger" data-act="del" '+d+'>Supprimer</button></div></div>';
   });
   h+='</div><div class="card"><h2>Les 12 prochains mois</h2><div class="big3 amt">'+eur(total)+'</div><p class="tag" style="margin:0">à payer · resterait sur les comptes et livrets : <span class="amt '+cls(t.byCat.cash-total)+'">'+eur(t.byCat.cash-total)+'</span></p>'+monthBars(months.map(m=>m.key),[[months.map(tot),'var(--accent)','à payer']],today.slice(0,7))+'</div>';
-  return h+fold('duecal','Détail par mois','<div class="tw"><table><thead><tr><th>Mois</th><th class="r">Prêts</th><th class="r">Dettes</th><th class="r">Prévu</th><th class="r">Total</th></tr></thead><tbody>'
-    +months.map(m=>'<tr><td class="name month">'+monthName(m.key)+'</td><td class="r amt">'+(m.loan?eur(m.loan):'—')+'</td><td class="r amt">'+(m.debt?eur(m.debt):'—')+'</td><td class="r amt">'+(m.expense?eur(m.expense):'—')+'</td><td class="r amt"><strong>'+eur(tot(m))+'</strong></td></tr>').join('')
-    +'</tbody><tfoot><tr><td>Total</td><td class="r amt">'+eur(sum('loan'))+'</td><td class="r amt">'+eur(sum('debt'))+'</td><td class="r amt">'+eur(sum('expense'))+'</td><td class="r amt">'+eur(total)+'</td></tr></tfoot></table></div>');
+  const top=Math.max(1,...months.map(tot));
+  return h+fold('duecal','Détail par mois','<div class="card"><h2>Par mois</h2>'+twoCols(months.map(m=>lrow('',monthName(m.key),[m.loan?'prêts '+am(m.loan):'',m.debt?'dettes '+am(m.debt):'',m.expense?'dépenses prévues '+am(m.expense):''].filter(Boolean).join(' · ')||'rien à payer',am(tot(m)),'',lbar(tot(m)/top))))+'</div>');
 }
 const accountName=key=>{ const it=state.items.find(i=>i.id===(state.bankLinks||{})[key]); return it?fullName(it):''; };
 /* même compte, même sens, libellé sans nom, montant entre 60 % et 160 % de l'opération choisie */
@@ -3493,14 +3460,14 @@ let rentOpen='', rentYearSel='', rentMsg='', costSort='date', costFilter='';
 const tenantsOf=i=>(i.tenants||[]).slice().sort((a,b)=>String(a.start||'').localeCompare(String(b.start||'')));
 const tenantAt=(i,d)=>tenantsOf(i).filter(t=>t.start&&t.start<=d&&(!t.end||t.end>=d)).pop()||tenantsOf(i).filter(t=>t.start&&t.start<=d).pop()||null;
 function tenantBlock(i){
-  const list=tenantsOf(i), f=(t,k,type,w,ph)=>'<input type="'+(type==='d'?'date':'text')+'"'+(type==='n'?' inputmode="decimal" class="n amt"':'')+' data-tenant="'+i.id+'|'+t.id+'|'+k+'" value="'+esc(type==='n'?fmtIn(t[k]):(t[k]||''))+'" placeholder="'+(ph||'')+'" style="min-width:'+w+'px">';
-  const held=list.filter(t=>num(t.deposit)>0&&!t.returned).reduce((s,t)=>s+num(t.deposit),0), ow=state.prefs.owner||{};
-  let h='<details class="sim-table" data-tenantopen="'+i.id+'"'+(tenantOpen[i.id]?' open':'')+' style="margin-top:12px"><summary>Locataires, dépôts de garantie et quittances'+(held>0?' · dépôt détenu : '+eur(held,2):'')+'</summary>';
-  h+='<div class="tw"><table><thead><tr><th>Locataire</th><th>Entrée</th><th>Sortie</th><th class="r">Loyer hors charges</th><th class="r">Charges</th><th class="r">Dépôt de garantie</th><th>Dépôt rendu le</th><th></th></tr></thead><tbody>'
-    +(list.length?list.map(t=>'<tr><td>'+f(t,'name','s',150,'Nom du locataire')+'</td><td>'+f(t,'start','d',130)+'</td><td>'+f(t,'end','d',130)+'</td><td>'+f(t,'rentHC','n',90)+'</td><td>'+f(t,'charges','n',80)+'</td><td>'+f(t,'deposit','n',90)+'</td><td>'+f(t,'returned','d',130)+'</td><td><button class="btn small ghost danger" data-act="tenant-del" data-p="'+i.id+'" data-t="'+t.id+'" aria-label="Retirer ce locataire">✕</button></td></tr>'+(isHome(i)?insRow(i,t):'')+docsRow(i,t)).join(''):'<tr><td colspan="8" class="muted">Aucun locataire enregistré.</td></tr>')
-    +'</tbody></table></div>'+(insMsg?'<p class="note">'+esc(insMsg)+'</p>':'')+'<div class="row"><button class="btn small" data-act="tenant-add" data-p="'+i.id+'">+ Ajouter un locataire</button></div>'
+  const list=tenantsOf(i), f=(t,k,type,l,ph)=>'<label class="field">'+l+'<input type="'+(type==='d'?'date':'text')+'"'+(type==='n'?' inputmode="decimal" class="n amt"':'')+' data-tenant="'+i.id+'|'+t.id+'|'+k+'" value="'+esc(type==='n'?fmtIn(t[k]):(t[k]||''))+'" placeholder="'+(ph||'')+'"></label>';
+  const held=list.filter(t=>num(t.deposit)>0&&!t.returned).reduce((s,t)=>s+num(t.deposit),0), ow=state.prefs.owner||{}, today=todayStr();
+  let h='<details class="sim-table" data-tenantopen="'+i.id+'"'+(tenantOpen[i.id]?' open':'')+' style="margin-top:12px"><summary>Locataires, dépôts de garantie et quittances'+(held>0?' · dépôt détenu : '+am(held,2):'')+'</summary>';
+  h+=list.slice().sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))).map(t=>{ const open=tenOpen===t.id||(!t.name&&tenOpen!=='-'+t.id), gone=t.end&&t.end<today;
+    return '<button class="lr'+(open?' open':'')+'" data-act="ten-open" data-id="'+t.id+'" data-o="'+(open?1:0)+'" aria-expanded="'+open+'"><span class="pico" aria-hidden="true" style="--c:'+(gone?'var(--muted)':'var(--c-immo)')+'">'+(t.name?initialsOf(t.name):'?')+'</span><span class="mid"><b>'+(esc(t.name)||'Nouveau locataire')+'</b><small>'+(t.start?'du '+dateFr(t.start):'')+(t.end?' au '+dateFr(t.end):t.start?' · en place':'')+(num(t.deposit)>0?' · dépôt '+am(num(t.deposit))+(t.returned?' rendu':''):'')+(!gone&&t.name&&isHome(i)&&['none','late'].includes(insState(t))?' · <span class="neg">assurance '+(insState(t)==='late'?'expirée':'à demander')+'</span>':'')+'</small></span><span class="v"><b class="amt">'+(num(t.rentHC)>0||num(t.charges)>0?eur(num(t.rentHC)+num(t.charges)):'—')+'</b><small>par mois</small></span><span class="chev" aria-hidden="true">›</span></button>'
+      +(open?'<div class="ldet"><div class="form">'+f(t,'name','s','Nom','Nom du locataire')+f(t,'start','d','Entrée')+f(t,'end','d','Sortie')+f(t,'rentHC','n','Loyer hors charges (€)')+f(t,'charges','n','Charges (€)')+f(t,'deposit','n','Dépôt de garantie (€)')+f(t,'returned','d','Dépôt rendu le')+'</div><table class="tdoc"><tbody>'+(isHome(i)?insRow(i,t):'')+docsRow(i,t)+'</tbody></table><div class="row"><button class="btn small danger" data-act="tenant-del" data-p="'+i.id+'" data-t="'+t.id+'">Retirer ce locataire</button></div></div>':''); }).join('')||'<p class="muted">Aucun locataire enregistré.</p>';
+  return h+(insMsg?'<p class="note">'+esc(insMsg)+'</p>':'')+'<div class="row"><button class="btn small" data-act="tenant-add" data-p="'+i.id+'">+ Ajouter un locataire</button></div>'
     +'<div class="row" style="align-items:flex-end"><label class="field" style="flex:0 0 220px">Bailleur (pour les quittances)<input type="text" data-owner="name" value="'+esc(ow.name||'')+'" placeholder="Prénom Nom"></label><label class="field wide">Adresse du bailleur<input type="text" data-owner="address" value="'+esc(ow.address||'')+'" placeholder="adresse postale"></label><label class="field wide">Adresse du logement loué<input type="text" data-tenant-addr="'+i.id+'" value="'+esc(i.address||'')+'" placeholder="ex. 12 rue des Lilas, 35000 Rennes"></label></div>'+signBlock(i)+'</details>';
-  return h;
 }
 let tenantOpen={}, insMsg='';
 /* ---------- dossier de chaque locataire : bail, états des lieux, garantie, assurance, quittances ---------- */
@@ -3822,8 +3789,8 @@ function rentTrackBlock(i){
   const rows=r.months.slice(-12).reverse().map(x=>{
     const lateD=x.paidOn?Math.round((Date.parse(x.paidOn)-Date.parse(x.dueDate))/864e5):0, pd=x.paidOn?x.paidOn.slice(8)+'/'+x.paidOn.slice(5,7)+(x.paidOn.slice(0,4)!==x.m.slice(0,4)?'/'+x.paidOn.slice(0,4):''):'';
     const st=!x.due?'<span class="muted">vacant</span>':x.paidOn?'payé le '+pd+(lateD>0?' <span class="muted">('+lateD+' j de retard)</span>':''):!x.counted?'<span class="muted">'+(r.day>=28?'attendu avant la fin du mois':'attendu avant le '+r.day+'/'+x.m.slice(5,7))+'</span>':'<span class="neg">'+(x.left>=x.due-1?'non payé':'manque '+eur(x.left,2))+'</span>';
-    return '<tr><td>'+esc(ofMonth(x.m).replace(/^(d’|de )/,''))+' '+x.m.slice(0,4)+'</td><td class="r amt">'+(x.due?eur(x.due,2):'—')+'</td><td class="r amt">'+(x.got?eur(x.got,2):'—')+'</td><td>'+st+'</td></tr>'; }).join('');
-  return '<details class="sim-table" style="margin-top:12px"'+(late.length?' open':'')+'><summary>'+head+'</summary><div class="row" style="margin:8px 0"><label class="field" style="flex:0 0 200px">Payé au plus tard le<select data-dvf="'+i.id+'|rentDay">'+[[5,'5 du mois'],[10,'10 du mois'],[15,'15 du mois'],[20,'20 du mois'],[31,'fin du mois']].map(([v,l])=>'<option value="'+v+'"'+(r.day===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div><div class="tw"><table><thead><tr><th>Mois</th><th class="r">Attendu</th><th class="r">Reçu</th><th>Payé</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    return lrow('',monthName(x.m),st,x.got?am(x.got,2):'—',x.due&&Math.abs(x.due-x.got)>.5?'attendu '+am(x.due,2):''); });
+  return '<details class="sim-table" style="margin-top:12px"'+(late.length?' open':'')+'><summary>'+head+'</summary><div class="row" style="margin:8px 0"><label class="field" style="flex:0 0 200px">Payé au plus tard le<select data-dvf="'+i.id+'|rentDay">'+[[5,'5 du mois'],[10,'10 du mois'],[15,'15 du mois'],[20,'20 du mois'],[31,'fin du mois']].map(([v,l])=>'<option value="'+v+'"'+(r.day===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div><div>'+twoCols(rows)+'</div>'
     +'<p class="muted" style="font-size:12.5px;margin:6px 0 0">Virements lus jusqu’au '+dateFr(r.upTo)+'. Loyer et charges de chaque locataire, au prorata le mois d’entrée et de sortie.</p></details>';
 }
 function rentalCard(i){
@@ -3848,12 +3815,12 @@ function rentalCard(i){
       +'<div class="row"><button class="btn small primary" data-act="rent-pdf" '+d+' data-y="'+year+'">Bilan '+year+' complet (PDF)</button><button class="btn small" data-act="rent-csv" '+d+' data-y="'+year+'">Exporter '+year+' (tableur)</button></div>'+(/^(Bilan |Création du bilan)/.test(rentMsg)?statusLine(rentMsg,true):'')+'</div>';
   }
   h+='</div><div class="card"><h2>Charges <small><span class="amt">'+eur(charges,2)+'</span> par mois</small></h2>';
-  if(lines.length) h+='<div class="tw"><table><thead><tr><th>Charge</th><th class="r">Montant (€)</th><th>Fréquence</th><th class="r">Par mois</th><th></th></tr></thead><tbody>'
-    +lines.map(c=>{ const a='data-charge="'+i.id+'|'+c.id+'"'; return '<tr><td class="name"><input type="text" '+a+' data-f="label" value="'+esc(c.label)+'" aria-label="Charge"></td><td><input type="text" inputmode="decimal" class="n amt" '+a+' data-f="amount" value="'+esc(fmtIn(c.amount))+'" placeholder="0" aria-label="Montant"></td><td><select class="btn small" '+a+' data-f="every" aria-label="Fréquence">'+Object.keys(EVERY).map(k=>'<option value="'+k+'"'+(c.every===k?' selected':'')+'>'+EVERY[k]+'</option>').join('')+'</select></td><td class="r amt">'+eur(perMonth(c),2)+'</td><td><button class="btn small ghost danger" data-act="chg-del" '+d+' data-c="'+c.id+'" aria-label="Supprimer la charge" title="Supprimer">✕</button></td></tr>'; }).join('')+'</tbody></table></div>';
+  h+=lines.slice().sort((a,b)=>perMonth(b)-perMonth(a)).map(c=>{ const a='data-charge="'+i.id+'|'+c.id+'"', open=chgOpen===c.id; return '<button class="lr'+(open?' open':'')+'" data-act="chg-open" data-id="'+c.id+'" aria-expanded="'+open+'"><span class="mid"><b>'+(esc(c.label)||'Sans nom')+'</b><small>'+am(num(c.amount),2)+' '+EVERY[c.every||'monthly'].toLowerCase()+'</small></span><span class="v"><b class="amt">'+eur(perMonth(c),2)+'</b><small>par mois</small></span><span class="chev" aria-hidden="true">›</span></button>'
+    +(open?'<div class="ldet"><div class="form"><label class="field">Charge<input type="text" '+a+' data-f="label" value="'+esc(c.label)+'"></label><label class="field">Montant (€)<input type="text" inputmode="decimal" class="n amt" '+a+' data-f="amount" value="'+esc(fmtIn(c.amount))+'" placeholder="0"></label><label class="field">Fréquence<select '+a+' data-f="every">'+Object.keys(EVERY).map(k=>'<option value="'+k+'"'+(c.every===k?' selected':'')+'>'+EVERY[k]+'</option>').join('')+'</select></label></div><div class="row"><button class="btn small primary" data-act="chg-open" data-id="'+c.id+'">Terminé</button><button class="btn small danger" data-act="chg-del" '+d+' data-c="'+c.id+'">Supprimer</button></div></div>':''); }).join('');
   h+='<div class="chips" style="margin-top:10px">'+COSTS.map(c=>'<button class="chip" data-act="chg-add" '+d+' data-name="'+c[0]+'" data-every="'+c[1]+'">+ '+c[0]+'</button>').join('')+'</div>';
   return h+'</div>';
 }
-function addCharge(id,label,every){ const i=state.items.find(x=>x.id===id); if(!i) return; const c={id:uid(),label:label,amount:undefined,every:every}; (i.charges||(i.charges=[])).push(c); state.edited=true; save(); render(); const e=document.querySelector('input[data-charge="'+id+'|'+c.id+'"][data-f="amount"]'); if(e) e.focus(); }
+function addCharge(id,label,every){ const i=state.items.find(x=>x.id===id); if(!i) return; const c={id:uid(),label:label,amount:undefined,every:every}; (i.charges||(i.charges=[])).push(c); chgOpen=c.id; state.edited=true; save(); render(); const e=document.querySelector('input[data-charge="'+id+'|'+c.id+'"][data-f="amount"]'); if(e) e.focus(); }
 /* justificatif (facture, avis…) : copié dans le dossier des justificatifs, rangé par bien et par année */
 let justifInfo=null, justifEdit=false, costBusy=false;
 async function loadJustif(){ if(!APP) return; try{ justifInfo=await appGet('/justif'); justifFiles=(await appGet('/justif/liste')).fichiers||[]; }catch(e){ justifInfo={erreur:e.message}; } render(); }
@@ -3974,15 +3941,6 @@ function envLabel(it){
   if(ENVS[it.cat]){ const k=it.env||envGuess(it), e=ENVS[it.cat].find(x=>x[0]===k); return e?e[1]:'Autre'; }
   return CATS[it.cat]?CATS[it.cat].label:'Autre';
 }
-function envPerf(per,rows){
-  const g={}; rows.forEach(r=>{ const k=envLabel(state.items.find(i=>i.id===r.id)); const x=g[k]||(g[k]={eur:0,base:0,n:0}); x.eur+=r.eur; x.base+=r.base; x.n++; });
-  const keys=Object.keys(g); if(keys.length<2) return '';
-  const b=per==='achat'||rows.some(r=>r.since)?null:benchPerf(per);
-  return '<div class="tw" style="margin:0 0 14px"><table><thead><tr><th>Enveloppe</th><th class="r">Gain</th><th class="r">Performance</th>'+(b!=null?'<th class="r">vs '+BENCH_NAME+'</th>':'')+'</tr></thead><tbody>'
-    +keys.sort((x,y)=>g[y].base-g[x].base).map(k=>{ const x=g[k], p=x.base>0?x.eur/x.base:0, gap=b!=null?(p-b)*100:null;
-      return '<tr><td class="name">'+esc(k)+' <span class="muted">'+x.n+' ligne'+(x.n>1?'s':'')+'</span></td><td class="r amt '+cls(x.eur)+'">'+sgn(x.eur)+'</td><td class="r '+cls(p)+'">'+pct(p)+'</td>'+(gap!=null?'<td class="r '+cls(gap)+'">'+(gap>=0?'+':'−')+Math.abs(gap).toFixed(1).replace('.',',')+' pt</td>':'')+'</tr>'; }).join('')
-    +'</tbody></table></div>';
-}
 
 /* ---------- 3. j'ai X € à placer : réparti pour se rapprocher de la cible, sans rien vendre ---------- */
 function placeBlock(t,on,tg,sum){
@@ -4012,9 +3970,9 @@ function savingsRates(){
 }
 function savingsCard(){
   const r=savingsRates(); if(!r||!r.list.length) return '';
-  let h='<div class="card"><h2>Taux d’épargne'+(r.avg!=null?' <small>moyenne : <strong class="'+cls(r.avg)+'">'+rateFr(r.avg)+'</strong></small>':'')+'</h2><div class="tw"><table><thead><tr><th>Mois</th><th></th><th class="r">Revenus</th><th class="r">Dépenses</th><th class="r">Épargné</th><th class="r">Taux</th></tr></thead><tbody>';
-  h+=r.list.slice().reverse().map(x=>'<tr><td class="name month">'+monthName(x.m)+(x.partial?' <span class="muted">en cours</span>':'')+'</td><td><span class="capbar'+(x.rate!=null&&x.rate<0?' warn':'')+'"><i style="width:'+(x.rate!=null?Math.max(0,Math.min(1,x.rate))*100:0).toFixed(1)+'%"></i></span></td><td class="r amt">'+eur(x.in)+'</td><td class="r amt">'+eur(x.out)+'</td><td class="r amt '+cls(x.in-x.out)+'">'+sgn(x.in-x.out)+'</td><td class="r '+(x.rate!=null?cls(x.rate):'')+'">'+rateFr(x.rate)+'</td></tr>').join('');
-  return h+'</tbody></table></div><p class="tag" style="margin:8px 0 0">Part des revenus du mois qui n’a pas été dépensée, d’après les comptes reliés : un revenu versé sur un compte non relié n’est pas compté.</p></div>';
+  return '<div class="card"><h2>Taux d’épargne</h2>'+(r.avg!=null?'<div class="big3 '+cls(r.avg)+'">'+rateFr(r.avg)+'</div><p class="tag" style="margin:0 0 6px">en moyenne</p>':'')
+    +twoCols(r.list.slice().reverse().map(x=>lrow('',monthName(x.m)+(x.partial?' <span class="muted" style="font-weight:400">en cours</span>':''),ams(x.in-x.out)+' sur '+am(x.in)+' reçus','<span class="'+(x.rate!=null?cls(x.rate):'')+'">'+rateFr(x.rate)+'</span>','',lbar(x.rate||0,'var(--pos)'))))
+    +'<p class="tag" style="margin:10px 0 0">Part des revenus du mois qui n’a pas été dépensée, d’après les comptes reliés.</p></div>';
 }
 
 /* ---------- 5. indépendance financière ---------- */
@@ -4045,26 +4003,23 @@ function fiCard(){
 
 /* ---------- 6. revenus passifs des douze prochains mois ---------- */
 function passiveCard(){
-  const first=todayStr().slice(0,7)+'-01', months=[...Array(12)].map((_,k)=>({key:addMonths(first,k).slice(0,7),div:0,rent:0,int:0}));
-  const at=key=>months.find(m=>m.key===key);
+  const first=todayStr().slice(0,7)+'-01', months=[...Array(12)].map((_,k)=>({key:addMonths(first,k).slice(0,7),div:0,rent:0,int:0})), at=key=>months.find(m=>m.key===key);
   upcomingDividends().forEach(d=>{ const m=at(d.date.slice(0,7)); if(m) m.div+=d.amount; });
   const rent=state.items.filter(i=>i.cat==='immo'&&num(i.rent)>0).reduce((x,i)=>x+num(i.rent),0); months.forEach(m=>{ m.rent=rent; });
   const yearInt=state.items.filter(i=>i.cat==='cash').reduce((x,i)=>x+interestOf(i),0), dec=months.find(m=>m.key.slice(5)==='12'); if(dec) dec.int=yearInt; /* livrets : intérêts versés en fin d’année */
   const tot=m=>m.div+m.rent+m.int, all=months.reduce((x,m)=>x+tot(m),0); if(!(all>0)) return '';
   const max=Math.max(1,...months.map(tot));
-  return '<div class="card"><h2>Revenus passifs à venir <small>12 mois · <span class="amt">'+eur(all)+'</span> · <span class="amt">'+eur(all/12)+'</span> par mois en moyenne</small></h2><div class="tw"><table><thead><tr><th>Mois</th><th></th><th class="r">Dividendes</th><th class="r">Loyers</th><th class="r">Intérêts</th><th class="r">Total</th></tr></thead><tbody>'
-    +months.map(m=>'<tr><td class="name month">'+monthName(m.key)+'</td><td><span class="capbar"><i style="width:'+(tot(m)/max*100).toFixed(1)+'%"></i></span></td><td class="r amt">'+(m.div?eur(m.div,2):'—')+'</td><td class="r amt">'+(m.rent?eur(m.rent):'—')+'</td><td class="r amt">'+(m.int?eur(m.int):'—')+'</td><td class="r amt"><strong>'+eur(tot(m))+'</strong></td></tr>').join('')
-    +'</tbody></table></div><p class="tag" style="margin:8px 0 0">Dividendes estimés d’après l’an dernier ; intérêts des livrets au taux actuel, versés en décembre.</p></div>';
+  return '<div class="card"><h2>Revenus passifs</h2><div class="big3 amt">'+eur(all)+'</div><p class="tag" style="margin:0 0 6px">sur 12 mois, soit '+am(all/12)+' par mois</p>'
+    +twoCols(months.map(m=>lrow('',monthName(m.key),[m.rent?'loyers '+am(m.rent):'',m.div?'dividendes '+am(m.div,2):'',m.int?'intérêts '+am(m.int):''].filter(Boolean).join(' · ')||'rien de prévu',am(tot(m)),'',lbar(tot(m)/max))))
+    +'<p class="tag" style="margin:10px 0 0">Dividendes estimés d’après l’an dernier ; intérêts des livrets au taux actuel, versés en décembre.</p></div>';
 }
 
 /* ---------- 7. budget par catégorie et abonnements en hausse ---------- */
 const BUD_CATS=()=>Object.keys(TXCATS).filter(c=>TXCATS[c][1]==='out'&&c!=='loan');
 function catBudgetCard(m){
   const lim=state.prefs.catBud||{}, now=todayStr().slice(0,7), cur=realMonth(categorized(),now);
-  let h='<div class="card"><h2>Budget par catégorie <small>'+monthName(now).toLowerCase()+' · alerte si dépassé</small></h2><div class="tw"><table><thead><tr><th>Catégorie</th><th class="r">Limite par mois (€)</th><th></th><th class="r">Dépensé</th><th class="r">Reste</th></tr></thead><tbody>';
-  h+=BUD_CATS().map(c=>{ const l=num(lim[c]), sp=Math.max(0,cur.spend[c]||0), over=l>0&&sp>l;
-    return '<tr><td class="name">'+TXCATS[c][0]+'</td><td class="r"><input type="text" inputmode="decimal" class="n" data-catbud="'+c+'" value="'+(l>0?esc(fmtIn(l)):'')+'" style="max-width:100px"></td><td>'+(l>0?'<span class="capbar'+(over?' warn':'')+'"><i style="width:'+Math.min(100,sp/l*100).toFixed(1)+'%"></i></span>':'')+'</td><td class="r amt">'+(sp?eur(sp):'—')+'</td><td class="r amt '+(l>0?cls(l-sp):'')+'">'+(l>0?sgn(l-sp):'—')+'</td></tr>'; }).join('');
-  return h+'</tbody></table></div></div>';
+  return '<div class="card"><h2>Limites</h2><p class="tag" style="margin:0 0 6px">'+monthName(now)+' · une alerte s’affiche si une limite est dépassée</p>'+twoCols(BUD_CATS().map(c=>{ const l=num(lim[c]), sp=Math.max(0,cur.spend[c]||0), over=l>0&&sp>l;
+    return '<div class="lr">'+lsq(txColor(c))+'<span class="mid"><b>'+TXCATS[c][0]+'</b><small>dépensé '+am(sp)+(l>0?over?' · <span class="neg">'+am(sp-l)+' de trop</span>':' · reste '+am(l-sp):'')+'</small>'+(l>0?lbar(sp/l,over?'var(--neg)':'var(--pos)'):'')+'</span><label class="lim"><span class="cur"><input type="text" inputmode="decimal" class="n" data-catbud="'+c+'" value="'+(l>0?esc(fmtIn(l)):'')+'" placeholder="limite" aria-label="Limite par mois : '+TXCATS[c][0]+'"></span></label></div>'; }))+'</div>';
 }
 function budgetAlerts(){
   const out=[]; if(!(state.tx||[]).length) return out;
@@ -4720,8 +4675,7 @@ function bankConnCard(){
     h+='<div class="row"><label class="field" style="flex:0 0 300px">Identifiant de l’application (facultatif)<input type="text" id="cfgApp" autocomplete="off"></label><label class="field" style="flex:0 0 420px">Chemin du fichier .pem (facultatif)<input type="text" id="cfgPem" autocomplete="off"></label><button class="btn small primary" data-act="bank-config">Configurer</button></div>';
     if(bankMsg) h+='<p class="note" style="white-space:pre-line">'+esc(bankMsg)+'</p>';
   }else{
-    h+=bankConns.connexions.length?'<div class="tw"><table><thead><tr><th>Banque</th><th class="r">Comptes</th><th class="r">Valable jusqu’au</th><th class="r">Jours restants</th></tr></thead><tbody>'
-      +bankConns.connexions.map(c=>'<tr><td>'+esc(c.banque)+'</td><td class="r">'+c.comptes+'</td><td class="r">'+esc(dateFr(c.valide_jusqu_a))+'</td><td class="r '+(c.jours!=null&&c.jours<14?'neg':'')+'">'+(c.jours==null?'—':c.jours<0?'expirée':c.jours)+'</td></tr>').join('')+'</tbody></table></div>'
+    h+=bankConns.connexions.length?bankConns.connexions.map(c=>lrow(brandTile(c.banque,'var(--c-cash)'),esc(c.banque),c.comptes+' compte'+(c.comptes>1?'s':'')+' · jusqu’au '+esc(dateFr(c.valide_jusqu_a)),'<span class="'+(c.jours!=null&&c.jours<14?'neg':'pos')+'">'+(c.jours==null?'—':c.jours<0?'expirée':c.jours+' jours')+'</span>',c.jours!=null&&c.jours>=0?'restants':'')).join('')
       :'<p class="muted">Aucune banque connectée.</p>';
     /* menu déroulant des banques disponibles ; saisie libre seulement si la liste n’a pas pu être lue */
     const pick=(bankBanks&&bankBanks.length)
@@ -4862,39 +4816,39 @@ function perfList(rows,maxAbs,common){
 }
 /* placements sans mesure sur la période : affichés quand même */
 function perfOthers(per,rows,only,order){
-  const done=new Set(rows.map(r=>r.id));
-  const list=state.items.filter(i=>(i.cat==='bourse'||i.cat==='crypto'||i.cat==='or'||i.cat==='retraite')&&(!only||only==='all'||i.cat===only)&&itemValue(i)>0&&!done.has(i.id))
-    .sort((a,b)=>order==='value'?itemValue(b)-itemValue(a):order==='name'?byText(a.name,b.name):0);
-  if(!list.length) return '';
-  return '<div class="tag" style="margin:14px 0 2px">'+(per==='achat'?'Montant investi non renseigné':'Sans mesure sur cette période')+'</div>'
-    +list.map(i=>'<div class="perf"><span class="n muted" title="'+esc(i.name)+'">'+esc(i.name)+'</span><span class="b" style="background:none"></span><span class="p muted">—</span><span class="e">—</span></div>').join('');
+  const done=new Set(rows.map(r=>r.id)), list=state.items.filter(i=>['bourse','crypto','or','retraite'].includes(i.cat)&&itemValue(i)>0&&!done.has(i.id));
+  return list.length?'<p class="tag" style="margin:14px 0 0"><strong>'+(per==='achat'?'Montant investi non renseigné':'Sans mesure sur cette période')+'</strong> : '+list.map(i=>esc(String(i.name).trim())).join(' · ')+'</p>':'';
 }
 let perfAll=false;
 const catDot=r=>'style="--dot:var('+((CATS[catOfLine(r.id)]||{}).color||'--c-autres')+')"';
+let perfEnv='', feeOpen='', tenOpen='', chgOpen='';
+/* ligne simple : repère, nom et détail à gauche, valeur et complément à droite */
+const lrow=(lead,name,sub,v,vs,bar,title)=>'<div class="lr"'+(title?' title="'+title+'"':'')+'>'+(lead||'')+'<span class="mid"><b>'+name+'</b>'+(sub?'<small>'+sub+'</small>':'')+(bar||'')+'</span><span class="v"><b>'+v+'</b>'+(vs?'<small>'+vs+'</small>':'')+'</span></div>';
+const lbar=(share,color)=>'<div class="trk"><i style="width:'+Math.max(0,Math.min(100,share*100)).toFixed(1)+'%;background:'+(color||'var(--accent)')+'"></i></div>';
+const am=(v,d)=>'<span class="amt">'+eur(v,d)+'</span>', ams=v=>'<span class="amt '+cls(v)+'">'+sgn(v)+'</span>', lsq=c=>'<i class="sq" style="background:'+c+'"></i>';
+/* liste longue : deux colonnes quand la place le permet */
+const twoCols=l=>l.length>5?'<div class="bw"><div>'+l.slice(0,Math.ceil(l.length/2)).join('')+'</div><div>'+l.slice(Math.ceil(l.length/2)).join('')+'</div></div>':l.join('');
 function perfCard(){
-  const per=state.prefs.perf||'1M';
-  let h='<div class="card"><h2>Performances <span class="seg">'+PERIODS.map(p=>'<button class="btn small'+(p[0]===per?' primary':' ghost')+'" data-act="perf-per" data-p="'+p[0]+'">'+(p[0]==='achat'?'Depuis l’achat':p[0])+'</button>').join(' ')+'</span></h2>';
-  const order=choice(PERF_SORTS,'perfSort','best'), only=choice(PERF_CATS,'perfCat','all'), every=perfRows(per);
+  const per=state.prefs.perf||'1M', every=perfRows(per);
+  let h='<div class="card" id="perfCard"><h2>Performances <span class="seg">'+PERIODS.map(p=>'<button class="btn small'+(p[0]===per?' primary':' ghost')+'" data-act="perf-per" data-p="'+p[0]+'">'+(p[0]==='achat'?'Depuis l’achat':p[0])+'</button>').join(' ')+'</span></h2>';
   if(!every.length){
     const quoted=state.items.some(quotedLine);
     return h+'<p class="muted">'+(per==='achat'?'Aucun montant investi renseigné.':quoted?(perfStatus||'Chargement des performances…'):'Aucune performance à afficher.')+'</p></div>';
   }
-  if(!perfAll&&every.length>6){ /* résumé : les trois meilleures et les trois moins bonnes */
-    const l=every.slice().sort((a,b)=>b.pct-a.pct), eu=l.reduce((x,r)=>x+r.eur,0), ba=l.reduce((x,r)=>x+r.base,0);
-    const col=(title,rs)=>'<div><div class="tag">'+title+'</div>'+perfList(rs,0,'').split('<div class="perf"').map((x,k)=>k?'<div class="perf" '+catDot(rs[k-1])+x:x).join('')+'</div>';
-    return h+'<div class="tag" style="margin-bottom:10px"><strong class="amt '+cls(eu)+'">'+sgn(eu)+'</strong> ('+pct(ba>0?eu/ba:0)+')'+benchText(per,ba>0?eu/ba:null,l.some(r=>r.since))+'</div><div class="bw">'+col('Meilleures',l.slice(0,3))+col('Moins bonnes',l.slice(-3).reverse())+'</div><div class="row"><button class="link" style="margin:0" data-act="perf-all">Voir les '+l.length+' lignes</button></div></div>';
-  }
-  if(every.length>6) h+='<div class="row" style="margin:0 0 10px"><button class="link" style="margin:0" data-act="perf-all">Réduire</button></div>';
-  h+='<div class="sorts">'+sortSelect('perfSort','Trier',PERF_SORTS,order)+sortSelect('perfCat','Afficher',PERF_CATS,only)+'</div>';
-  const rows=every.filter(r=>only==='all'||catOfLine(r.id)===only).sort(PERF_SORTS[order][1]);
-  if(!rows.length) return h+'<p class="muted">Aucune performance pour ce choix.</p>'+perfOthers(per,rows,only,order)+'</div>';
-  const label=(PERIODS.find(p=>p[0]===per)||['',''])[1];
-  const tot=rows.reduce((s,r)=>s+r.eur,0), base=rows.reduce((s,r)=>s+r.base,0);
-  const maxAbs=Math.max(...rows.map(r=>Math.abs(r.pct)));
+  const env=r=>envLabel(state.items.find(i=>i.id===r.id)), g={}; every.forEach(r=>{ const k=env(r), x=g[k]||(g[k]={eur:0,base:0,n:0,r:r}); x.eur+=r.eur; x.base+=r.base; x.n++; });
+  const keys=Object.keys(g).sort((x,y)=>g[y].base-g[x].base), full=perfAll||every.length<=6, only=full&&g[perfEnv]?perfEnv:'', order=choice(PERF_SORTS,'perfSort','best');
+  const rows=every.filter(r=>!only||env(r)===only).sort(PERF_SORTS[full?order:'best'][1]), tot=rows.reduce((s,r)=>s+r.eur,0), base=rows.reduce((s,r)=>s+r.base,0), part=rows.some(r=>r.since);
   const common=per!=='achat'&&rows.every(r=>r.since&&r.since===rows[0].since)?rows[0].since:''; /* toutes enregistrées le même jour */
-  h+='<div class="tag" style="margin-bottom:10px">'+(per==='achat'?'Depuis l’achat':label)+(common?' (suivi depuis le '+dateFr(common)+')':'')+' · '+(rows.length>1?'ensemble des '+rows.length+' lignes':'1 ligne')+' : <strong class="'+cls(tot)+' amt">'+sgn(tot)+'</strong> ('+pct(base>0?tot/base:0)+')'+benchText(per,base>0?tot/base:null,rows.some(r=>r.since))+'</div>'+envPerf(per,rows);
-  h+=perfList(rows,maxAbs,common)+perfOthers(per,rows,only,order);
-  return h+'</div>';
+  const list=(rs,c)=>perfList(rs,0,c).split('<div class="perf"').map((x,k)=>k?'<div class="perf" '+catDot(rs[k-1])+x:x).join(''), more=t=>'<div class="row"><button class="link" style="margin:0" data-act="perf-all">'+t+'</button></div>';
+  h+='<div class="tag" style="margin-bottom:12px">'+(only?esc(only)+' : ':'')+'<strong class="amt '+cls(tot)+'">'+sgn(tot)+'</strong> ('+pct(base>0?tot/base:0)+')'+(common?' depuis le '+dateFr(common):'')+benchText(per,base>0?tot/base:null,part)+'</div>';
+  if(!full){ const col=(title,rs)=>'<div><div class="tag">'+title+'</div>'+list(rs,common)+'</div>'; return h+'<div class="bw">'+col('Meilleures',rows.slice(0,3))+col('Moins bonnes',rows.slice(-3).reverse())+'</div>'+more('Voir les '+rows.length+' lignes')+'</div>'; }
+  if(keys.length>1){ const b=per==='achat'||every.some(r=>r.since)?null:benchPerf(per);
+    h+='<div class="ptiles">'+keys.map(k=>{ const x=g[k], p=x.base>0?x.eur/x.base:0, gap=b!=null?(p-b)*100:null;
+      return '<button class="ptile" data-act="perf-env" data-v="'+esc(k)+'" aria-pressed="'+(only===k)+'" title="'+(only===k?'Tout afficher':'Voir seulement '+esc(k))+'"><span><i '+catDot(x.r).replace('--dot','background')+'></i>'+esc(k)+' · '+x.n+' ligne'+(x.n>1?'s':'')+'</span><b class="'+cls(p)+'">'+pct(p)+'</b><small class="amt">'+sgn(x.eur)+'</small>'+(gap!=null?'<small> · '+(gap>=0?'+':'−')+Math.abs(gap).toFixed(1).replace('.',',')+' pt vs MSCI</small>':'')+'</button>'; }).join('')+'</div>'; }
+  const half=Math.ceil(rows.length/2);
+  if(rows.length>3) h+='<div class="sorts" style="justify-content:flex-end;margin:0 0 4px">'+sortSelect('perfSort','Trier',PERF_SORTS,order)+'</div>';
+  h+='<div class="bw">'+(rows.length>3?'<div>'+list(rows.slice(0,half),common)+'</div><div>'+list(rows.slice(half),common)+'</div>':'<div style="grid-column:1/-1">'+list(rows,common)+'</div>')+'</div>'+(only?'':perfOthers(per,rows,'all',order));
+  return h+(every.length>6?more('Réduire'):'')+'</div>';
 }
 async function refreshGold(){
   goldStatus='Actualisation…'; const el=$('#goldStatus'); if(el) el.textContent=goldStatus;
@@ -5172,7 +5126,11 @@ document.addEventListener('click',e=>{
   else if(a==='cloud'){ const v=b.dataset.v; if((v==='wipe'&&!confirm('Effacer la copie en ligne ? Les données de ce '+(WEB?'compte ne seront plus visibles sur le téléphone. Celles du PC restent':'PC restent')+'.'))||(v==='logout'&&!WEB&&!confirm('Arrêter la synchronisation sur ce PC ?'))) return; if(window.cloudAct){ if(v==='mail') window.cloudAct(v,field('cloud0'),field('cloud1'),undefined,field('cloud2')); else window.cloudAct(v,field('cloud1'),field('cloud2'),undefined,undefined,($('#cloud3')||{}).checked); } }
   else if(a==='theme-look'){ state.prefs.look=b.dataset.v; save(); render(); }
   else if(a==='net-per'){ state.prefs.netPer=b.dataset.p; save(); render(); }
-  else if(a==='perf-all'){ perfAll=!perfAll; render(); }
+  else if(a==='perf-all'){ perfAll=!perfAll; perfEnv=''; render(); if(!perfAll){ const e=$('#perfCard'); if(e&&e.getBoundingClientRect().top<0) e.scrollIntoView({block:'start'}); } }
+  else if(a==='fee-open'){ feeOpen=feeOpen===b.dataset.id?'':b.dataset.id; render(); }
+  else if(a==='chg-open'){ chgOpen=chgOpen===b.dataset.id?'':b.dataset.id; render(); }
+  else if(a==='ten-open'){ tenOpen=b.dataset.o==='1'?'-'+b.dataset.id:b.dataset.id; render(); }
+  else if(a==='perf-env'){ perfEnv=perfEnv===b.dataset.v?'':b.dataset.v; render(); }
   else if(a==='add-go'){ if(b.dataset.f==='incType') incOpen=true; if(b.dataset.f==='opAsset'){ opOpen=true; opMsg=''; } if(b.dataset.f==='loanName'){ loanOpen=true; immoTab='pret'; } go(b.dataset.v); const e=document.getElementById(b.dataset.f); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='theme-accent'){ state.prefs.accent=b.dataset.v; save(); render(); }
   else if(a==='theme-mode'){ state.prefs.mode=b.dataset.v; save(); render(); }
