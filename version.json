@@ -1,6 +1,6 @@
 {
-  "version": "1.92",
-  "sha256": "5d1604599624b2f6c1b8b5a14eaa1c282504f59b5419fc2f90197d70f0a4b84f",
-  "signature": "AdyOAh61K0EmK1qyJynj9dXKpdlYxq/PDeKz2AhvM9kEB4iJ+KDMJ9e2h0Q6zMmGsi3c2+qgoiLdu7NRleCNShwr5PvAXXc9mkbzoNYeMTFTTF1EKRe+vUlg9CsSdiennRjuUAxGVOCxpmjlwwSjZQA+nWJD4DBCAAvb48SAG7T2k8A9e6K3R9+2mCj+k/BYTJLv/3B4PdamegWCi9fUrhkGsieLE1t/c116Ef3OMM+2SKZyu78sRTr8iL7TPWWxatLF+jI4yspwyiz10SsJHx3G8QelU+WFztGPdwHPfPwWP8IcBbSerUkesac1gBpJIxE2ExkLBEBRk3dOsex0fZ625dAocSvuxuTAzL0WR9hdStAt7BHCuqE5bgwWtxzVz+qCYcpa25LONIMCZUSlb9LzarBv5WleWXxM4p9KRoowx0lelO/bUDkaonggqsqRjqUe95+Z3FmxqU2iXfTkjOa6u5Ukphlr8rnZYfjpEFIfdIBI/AydYMNA7CNflhym",
-  "notes": "Achats par carte Boursorama : plus de doublon quand l'achat est en attente."
+  "version": "1.93",
+  "sha256": "622bc4b30c0ad8e51499051777b3b9432e946af3f7ed27c1cbcfbf5be4f338d8",
+  "signature": "M/So0xdtR0A5k4xJfM9R0yc+Fy3hhUv36BgSChCmkDZOEWIo2SR6js9Hqe3ug39HRMzCP/r+WFyhUUQyDSZP+bDrnDdGDh1ILCcZVL8PepO/6Dhjb2q34rHUpam5WBPmhIgS01UhLJWSJkDwDSGMHRTpma4YQidSdhnRaP3aRVmM+28nslpfKj5+f/wTdN7w2If8KeiLcdOeICUd5IdFC2jzNpy1x1IZ113twj34m69NGM+qbAFREcKd4An/nK923/dOXLGudTi0ATOKqvdX7W21OqW7+9x6JurKKougBq1A180hppcPZYKPxS+Z50ndSYyzlaeTdAAO0ymCOabBqMikQQduSn+qwW046Hhiswv+WG3AL0wZbdXnHYyXqckVWt7NU40C+glhlbLON1T/kgth0gvIJP2V9124BvpWwaU6kU8VNttH6tSxfJzFwzeevXtqtrFcN9yayY/OxT6w/p8nNz+UCG7SjfFnTkSxRaesbBPHe16CGNmYJ3URZ979",
+  "notes": "Nouveau design de toutes les pages. Budget et Dépenses sont réunis dans Budget."
 }
