@@ -498,15 +498,16 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 <script>
 window.cloudPaint=function(){
   var i=window.cloudInfo, b=document.getElementById('gateBox'); if(!b) return;
-  var m='<p class="msg" role="status"></p>', k='<label class="stay"><input type="checkbox" id="g3" checked> Rester connecté sur ce téléphone</label>', r='<label class="stay"><input type="checkbox" id="g4"> Réinitialisation possible avec Google</label>', p=function(id,l,a){ return '<label>'+l+'<input type="password" id="'+id+'" autocomplete="'+a+'"></label>'; };
+  var m='<p class="msg" role="status"></p>', k='<label class="stay"><input type="checkbox" id="g3" checked> Rester connecté sur ce téléphone</label>', r='<label class="stay"><input type="checkbox" id="g4"> Réinitialisation possible (Google ou e-mail)</label>', p=function(id,l,a){ return '<label>'+l+'<input type="password" id="'+id+'" autocomplete="'+a+'"></label>'; };
   b.innerHTML=i.phase==='login'?'<button class="btn primary" data-g="login">Continuer avec Google</button><div class="ou">ou</div><form><label>E-mail<input type="email" id="g0" autocomplete="username" autocapitalize="none"></label>'+p('g1',i.create?'Mot de passe (12 caractères minimum)':'Mot de passe',i.create?'new-password':'current-password')+(i.create?p('g2','Confirmer','new-password'):'')+k+'<button class="btn">'+(i.create?'Créer mon compte':'Se connecter')+'</button></form>'+m+(i.create?'<p class="tag">Mot de passe oublié = copie en ligne illisible.</p>':'')+'<button class="btn ghost" data-g="mode">'+(i.create?'J’ai déjà un compte':'Créer un compte')+'</button>'
     :i.phase==='pass'?'<form>'+p('g1','Mot de passe Patrimoine','current-password')+k+'<button class="btn primary">Ouvrir</button></form>'+m+'<button class="btn ghost" data-g="logout">Changer de compte</button>'
-    :i.phase==='new'?'<form>'+p('g1','Choisissez un mot de passe (12 caractères minimum)','new-password')+p('g2','Confirmer','new-password')+k+(i.google?r:'')+'<button class="btn primary">Créer</button></form>'+m+'<p class="tag">Sans réinitialisation, mot de passe oublié = copie en ligne illisible.</p><button class="btn ghost" data-g="logout">Changer de compte</button>'
+    :i.phase==='new'?'<form>'+p('g1','Choisissez un mot de passe (12 caractères minimum)','new-password')+p('g2','Confirmer','new-password')+k+r+'<button class="btn primary">Créer</button></form>'+m+'<p class="tag">Sans réinitialisation, mot de passe oublié = copie en ligne illisible.</p><button class="btn ghost" data-g="logout">Changer de compte</button>'
+    :i.phase==='forgot'?'<form><label>E-mail<input type="email" id="g0" autocomplete="username" autocapitalize="none"></label><button class="btn primary">Recevoir un e-mail</button></form>'+m+'<div class="ou">ou</div><button class="btn" data-g="forgot">Continuer avec Google</button><button class="btn ghost" data-g="back">Retour</button>'
     :i.phase==='reset'?'<form>'+p('g1','Nouveau mot de passe (12 caractères minimum)','new-password')+p('g2','Confirmer','new-password')+k+'<button class="btn primary">Enregistrer</button></form>'+m
     :i.phase==='err'?m+'<button class="btn" data-g="retry">Réessayer</button>':'<p class="tag">Ouverture…</p>';
   if((i.phase==='login'&&!i.create)||i.phase==='pass') b.insertAdjacentHTML('beforeend','<button class="btn ghost" data-g="forgot">Mot de passe oublié ?</button>');
   var q=b.querySelector('.msg'); if(q) q.textContent=i.msg||'';
-  var e0=document.getElementById('g0'); if(e0) e0.value=i.mail||''; var f=b.querySelector('form'); if(f){ f.onsubmit=function(e){ e.preventDefault(); var v=function(id){ return (document.getElementById(id)||{}).value||''; }; var s=(document.getElementById('g3')||{}).checked; if(i.phase==='login') window.cloudAct('mail',v('g0'),v('g1'),s,v('g2')); else window.cloudAct(i.phase,v('g1'),v('g2'),s,undefined,(document.getElementById('g4')||{}).checked); }; }
+  var e0=document.getElementById('g0'); if(e0) e0.value=i.mail||''; var f=b.querySelector('form'); if(f){ f.onsubmit=function(e){ e.preventDefault(); var v=function(id){ return (document.getElementById(id)||{}).value||''; }; var s=(document.getElementById('g3')||{}).checked; if(i.phase==='forgot') window.cloudAct('send',v('g0')); else if(i.phase==='login') window.cloudAct('mail',v('g0'),v('g1'),s,v('g2')); else window.cloudAct(i.phase,v('g1'),v('g2'),s,undefined,(document.getElementById('g4')||{}).checked); }; }
   b.querySelectorAll('[data-g]').forEach(function(x){ x.onclick=function(){ x.dataset.g==='retry'?location.reload():window.cloudAct(x.dataset.g); }; });
 };
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js');
@@ -563,7 +564,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.88', VERSION_DATE='2026-12-21';
+const VERSION='1.89', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier et prêts','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Bourse, crypto et or','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -4007,13 +4008,14 @@ async function setAuto(on){
 const PHONE_URL='https://yaya292929.github.io/patrimoine/';
 function phoneCard(){
   if(!APP) return '';
-  const i=window.cloudInfo||{phase:'off'}, msg=i.msg?'<p class="note" role="status">'+esc(i.msg)+'</p>':'', b=(a,l,c)=>'<button class="btn '+(c||'')+'" data-act="cloud" data-v="'+a+'">'+l+'</button>', pw=(id,l,ac)=>'<label class="field" style="flex:0 0 240px">'+l+'<input type="password" id="'+id+'" autocomplete="'+ac+'"></label>', rs=on=>i.google?'<label class="check"><input type="checkbox" id="cloud3"'+(on?' checked':'')+'> Réinitialisation possible avec Google</label>':'', fg=b('forgot','Mot de passe oublié ?','ghost');
+  const i=window.cloudInfo||{phase:'off'}, msg=i.msg?'<p class="note" role="status">'+esc(i.msg)+'</p>':'', b=(a,l,c)=>'<button class="btn '+(c||'')+'" data-act="cloud" data-v="'+a+'">'+l+'</button>', pw=(id,l,ac)=>'<label class="field" style="flex:0 0 240px">'+l+'<input type="password" id="'+id+'" autocomplete="'+ac+'"></label>', rs=on=>'<label class="check"><input type="checkbox" id="cloud3"'+(on?' checked':'')+'> Réinitialisation possible (Google ou e-mail)</label>', fg=b('forgot','Mot de passe oublié ?','ghost');
   let h='<div class="card" id="phoneCard"><h2>'+(WEB?'Compte':'Téléphone')+(['ok','offline','err'].includes(i.phase)&&i.email?' <span class="badge '+(i.phase==='ok'?'ok':'')+'">'+(i.phase==='ok'?'Synchronisé':i.phase==='offline'?'Hors ligne':'Erreur')+'</span>':'')+'</h2>';
   if(i.phase==='off') h+='<div class="row" style="margin:0">'+b('on','Activer sur téléphone','primary')+'</div>';
   else if(i.phase==='busy') h+='<p class="muted">Patientez…</p>';
   else if(i.phase==='login') h+='<div class="row" style="margin:0">'+b('login','Continuer avec Google','primary')+'</div><div class="row"><label class="field" style="flex:0 0 240px">ou e-mail<input type="email" id="cloud0" autocomplete="username" value="'+esc(i.mail||'')+'"></label>'+pw('cloud1',i.create?'Mot de passe (12 caractères minimum)':'Mot de passe',i.create?'new-password':'current-password')+(i.create?pw('cloud2','Confirmer','new-password'):'')+b('mail',i.create?'Créer mon compte':'Se connecter')+b('mode',i.create?'J’ai déjà un compte':'Créer un compte','ghost')+(i.create?'':fg)+'</div>'+(i.create?'<p class="note">Mot de passe oublié = copie en ligne illisible.</p>':'');
   else if(i.phase==='new') h+='<div class="row" style="margin:0">'+pw('cloud1','Mot de passe (12 caractères minimum)','new-password')+pw('cloud2','Confirmer','new-password')+rs(false)+b('new','Créer','primary')+'</div><p class="note">Sans réinitialisation, mot de passe oublié = copie en ligne illisible.</p>';
   else if(i.phase==='pass') h+='<div class="row" style="margin:0">'+pw('cloud1','Mot de passe Patrimoine','current-password')+b('pass','Ouvrir','primary')+fg+'</div>';
+  else if(i.phase==='forgot') h+='<div class="row" style="margin:0"><label class="field" style="flex:0 0 240px">E-mail<input type="email" id="cloud1" autocomplete="username" value="'+esc(i.mail||'')+'"></label>'+b('send','Recevoir un e-mail','primary')+b('forgot','Continuer avec Google')+b('back','Retour','ghost')+'</div>';
   else if(i.phase==='reset') h+='<div class="row" style="margin:0">'+pw('cloud1','Nouveau mot de passe (12 caractères minimum)','new-password')+pw('cloud2','Confirmer','new-password')+b('reset','Enregistrer','primary')+'</div>';
   else h+='<p style="margin:0">'+esc(i.email||'')+(i.at?' <span class="muted">· '+new Date(i.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</span>':'')+'</p>'+(WEB?'':'<p style="margin:8px 0 0">Sur le téléphone : <strong>'+PHONE_URL.replace('https://','')+'</strong></p>')+(i.change?'<div class="row">'+pw('cloud1','Nouveau mot de passe (12 caractères minimum)','new-password')+pw('cloud2','Confirmer','new-password')+rs(i.rescue)+b('newpw','Enregistrer','primary')+b('change','Annuler','ghost')+'</div>':'')+'<div class="row">'+(i.change?'':b('change','Changer le mot de passe'))+b('logout',WEB?'Se déconnecter':'Arrêter sur ce PC')+b('wipe','Effacer la copie en ligne','danger')+'</div>';
   return h+msg+'</div>';
@@ -5018,6 +5020,7 @@ async function backend(){
   const app=A.initializeApp(CFG), auth=U.getAuth(app), db=F.initializeFirestore(app,{}), at=(uid,n)=>F.doc(db,'users',uid,'coffre',n);
   return B={
     onUser:cb=>U.onAuthStateChanged(auth,cb), login:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()), mailIn:(m,p)=>U.signInWithEmailAndPassword(auth,m,p), mailNew:(m,p)=>U.createUserWithEmailAndPassword(auth,m,p), setMail:(m,k)=>{ const u=auth.currentUser; return u.providerData.some(p=>p.providerId==='password')?U.updatePassword(u,k):U.linkWithCredential(u,U.EmailAuthProvider.credential(m,k)); },
+    sendReset:m=>{ auth.languageCode='fr'; return U.sendPasswordResetEmail(auth,m); }, checkReset:c=>U.verifyPasswordResetCode(auth,c), doReset:(c,k)=>U.confirmPasswordReset(auth,c,k),
     viaGoogle:()=>auth.currentUser.providerData.some(p=>p.providerId==='google.com'), loginWith:t=>U.signInWithCredential(auth,U.GoogleAuthProvider.credential(null,t)), logout:()=>U.signOut(auth), token:()=>auth.currentUser.getIdToken(),
     read:uid=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if(!m.exists()) return null; const e=m.data(); let data=''; for(let i=0;i<e.n;i++) data+=(await t.get(at(uid,'p'+i))).data().d; return {...e,data}; }),
     write:(uid,e,rev)=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if((m.exists()?m.data().rev:0)!==rev) return false;
@@ -5045,15 +5048,15 @@ async function setMail(password){
   const m=(user.email||'').toLowerCase(), k=await mailKey(m,password);
   try{ await B.setMail(m,k); }catch(e){ if(!(e&&e.code==='auth/requires-recent-login'&&B.viaGoogle())) throw e; await (window.WEB?B.login():loginPc()); say('busy'); await B.setMail(m,k); }
 }
-/* réinitialisation avec Google (au choix) : la clé des données est gardée en ligne, chiffrée par une clé
-   que le relais ne donne qu'au titulaire du compte, juste après une connexion Google */
+/* réinitialisation (au choix) : la clé des données est gardée en ligne, chiffrée par une clé
+   que le relais ne donne qu'au titulaire du compte, juste après une connexion Google ou par e-mail */
 async function relogin(){
   const id=user.uid, r=await (window.WEB?B.login():loginPc()); if(!r||!r.user) throw new Error('Connexion annulée.');
   if(r.user.uid!==id) throw new Error('Ce n’est pas le même compte Google.');
 }
 async function rescueKey(){
   const get=async()=>aes(un64((await relay('/secours')).cle));
-  try{ return await get(); }catch(e){ if(e.code!==403) throw e; await relogin(); say('busy'); return get(); }
+  try{ return await get(); }catch(e){ if(e.code!==403) throw e; if(!B.viaGoogle()) throw {code:'auth/requires-recent-login'}; await relogin(); say('busy'); return get(); }
 }
 const saveRescue=async(rk,raw,s)=>{ await B.setRec(user.uid,rk?{salt:s,...await lock(rk,user.uid+':secours',{k:b64(raw)})}:null); info.rescue=!!rk; };
 /* rechiffre la copie en ligne et l'accès bancaire avec un nouveau mot de passe */
@@ -5069,6 +5072,16 @@ async function recover(){
   say('busy'); const box=await B.getRec(user.uid); if(!entry.e||!box||box.salt!==entry.e.salt) return say('pass','Réinitialisation non activée sur ce compte : changez le mot de passe sur un appareil où Patrimoine est ouvert.');
   const rk=await rescueKey(), old=await aes(un64((await open(rk,user.uid+':secours',box)).k)); saved={rk,old,data:await open(old,kind(),entry.e)}; say('reset');
 }
+/* lien reçu par e-mail : il ouvre la version téléphone avec un code à usage unique */
+let resetCode='', note='', watched=false;
+async function mailReset(password){
+  const m=info.mail, k=await mailKey(m,password); await B.doReset(resetCode,k); resetCode=''; user=(await B.mailIn(m,k)).user; note='';
+  const e=await B.read(user.uid); let ok=!e;
+  if(e){ entry={e,rec:null}; try{ await recover(); note=info.msg; }catch(x){ note=why(x); }
+    if(saved){ say('busy'); try{ const n=await rekey(saved.old,password,saved.data,e.rev,saved.rk); await n.end().catch(()=>{}); ok=true; }catch(x){ note=why(x); } saved=null; } }
+  await recDel(); entry=null; user=null; say('busy'); if(ok){ note=''; typedPw=password; } watchUser();
+}
+const watchUser=()=>{ if(watched) return; watched=true; return B.onUser(u=>userReady(u).then(()=>{ if(note&&info.phase==='pass') say('pass',note); note=''; }).catch(e=>say('err',why(e)))); };
 async function newPassword(password,rescue){
   await cycle(); while(busy) await new Promise(r=>setTimeout(r,200));
   if(info.phase!=='ok'||seen!==base.rev) throw new Error('Synchronisation impossible, réessayez.');
@@ -5080,7 +5093,7 @@ async function newPassword(password,rescue){
   }finally{ busy=false; }
 }
 let typedPw='';
-const FR={'auth/requires-recent-login':'Par sécurité, reconnectez-vous à ce compte puis réessayez.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/invalid-email':'E-mail invalide.','auth/email-already-in-use':'Un compte existe déjà avec cet e-mail : connectez-vous, ou utilisez Google.','auth/too-many-requests':'Trop d’essais : réessayez plus tard.','auth/operation-not-allowed':'Connexion par e-mail indisponible.','auth/popup-closed-by-user':'Connexion annulée.','auth/cancelled-popup-request':'Connexion annulée.','auth/popup-blocked':'Fenêtre Google bloquée : autorisez-la puis réessayez.','auth/network-request-failed':'Pas de connexion internet.','auth/unauthorized-domain':'Connexion non autorisée sur cette adresse.'};
+const FR={'auth/expired-action-code':'Lien expiré : demandez un nouvel e-mail.','auth/invalid-action-code':'Lien expiré ou déjà utilisé : demandez un nouvel e-mail.','auth/missing-email':'E-mail invalide.','auth/requires-recent-login':'Par sécurité, reconnectez-vous à ce compte puis réessayez.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/invalid-email':'E-mail invalide.','auth/email-already-in-use':'Un compte existe déjà avec cet e-mail : connectez-vous, ou utilisez Google.','auth/too-many-requests':'Trop d’essais : réessayez plus tard.','auth/operation-not-allowed':'Connexion par e-mail indisponible.','auth/popup-closed-by-user':'Connexion annulée.','auth/cancelled-popup-request':'Connexion annulée.','auth/popup-blocked':'Fenêtre Google bloquée : autorisez-la puis réessayez.','auth/network-request-failed':'Pas de connexion internet.','auth/unauthorized-domain':'Connexion non autorisée sur cette adresse.'};
 const why=e=>FR[e&&e.code]||(e&&(e.code||e.message))||'erreur';
 
 /* ---------- moteur ---------- */
@@ -5163,15 +5176,27 @@ async function enter(k,src){ /* k ouvre src : la copie en ligne, ou celle de l'a
 const joinOk=()=>window.WEB||!state.items.length||confirm('Des données existent déjà en ligne pour ce compte. Les réunir avec celles de ce PC ?');
 window.cloudAct=async(a,p1,p2,keep,again2,rescue)=>{ if(keep!==undefined) stay=!!keep;
   try{
-    if(a==='on'){ say('busy'); const b=await backend(); say('login'); b.onUser(u=>userReady(u).catch(e=>say('err',why(e)))); }
+    if(a==='on'){
+      say('busy'); const b=await backend(), q=new URLSearchParams(location.search), code=window.WEB&&q.get('mode')==='resetPassword'?q.get('oobCode'):'';
+      if(code){ history.replaceState(null,'',location.pathname); try{ info.mail=(await b.checkReset(code)).toLowerCase(); resetCode=code; return say('reset'); }catch(e){ info.phase='forgot'; return say('forgot',why(e)); } }
+      say('login'); watchUser();
+    }
     else if(a==='login'){ info.forgot=false; if(window.WEB||!B.loginWith) await B.login(); else await loginPc(); }
     else if(a==='change'){ info.change=!info.change; say(info.phase); }
     else if(a==='forgot'){
-      if(info.phase==='pass') try{ await recover(); }catch(e){ say('pass',why(e)); }
-      else{ info.forgot=true; if(window.WEB) await B.login(); else await loginPc(); }
+      if(info.phase!=='forgot'){ info.back=info.phase; if(user&&user.email) info.mail=user.email; return say('forgot'); }
+      if(user&&entry) try{ await recover(); }catch(e){ say('pass',why(e)); }
+      else{ info.forgot=true; if(watched) say('login'); else setTimeout(watchUser,0); if(window.WEB) await B.login(); else await loginPc(); }
+    }
+    else if(a==='back'){ if(info.back) say(info.back); else{ say('login'); watchUser(); } }
+    else if(a==='send'){
+      const m=(p1||'').trim().toLowerCase(); info.mail=m; if(!/^\S+@\S+\.\S+$/.test(m)) return say('forgot','E-mail invalide.');
+      try{ await B.sendReset(m); }catch(e){ if(e&&e.code!=='auth/user-not-found') return say('forgot',why(e)); }
+      say('forgot','E-mail envoyé si ce compte existe. Ouvrez le lien reçu (regardez aussi les indésirables).');
     }
     else if(a==='reset'){
       if((p1||'').length<12) return say('reset','12 caractères minimum.'); if(p1!==p2) return say('reset','Les deux mots de passe sont différents.');
+      if(resetCode){ say('busy'); try{ await mailReset(p1); }catch(e){ if(resetCode&&!/action-code/.test(e&&e.code)) return say('reset',why(e)); resetCode=''; say('forgot',why(e)); } return; }
       if(!joinOk()) return; say('busy');
       try{
         const rec=entry.rec, old=saved.old, local=rec&&await open(old,kind(),rec.local), common=rec&&rec.base?await open(old,kind(),rec.base):undefined;
