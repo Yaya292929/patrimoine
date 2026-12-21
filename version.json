@@ -1,6 +1,6 @@
 {
-  "version": "1.87",
-  "sha256": "c770512cc583e1142e3dad046134b6e087af51af6aa187362f58f59b36a98e24",
-  "signature": "YDu6ILfgYw2iVy6iG49D/ycQsZ1mdvhJCheHN9I4kdr377uEFybuXwz8H3CsV//IoxIr82jcKz9RPl95FY5eZUTl7Gsrk3xRoTZxX9+nF7CYYcEqtDY7IsMFkDqwCjoUr1ozLc/zeJj58YhXqRgcTDSj2CsZm6vWJ6fQ7EsZ3P7++dbG2zU4dX1rW+egYbqIcRcyT0TKcia7CNO7zHXkb+9D01O0R+1yMXwpiZvtZtc20xCTYXfcXa4sxlsDwpcMJbAo8VmobdeXOI+A7nBNmq9mIZIaBFrSSNcmgoq7595koMFja34Up+mrE+1Mz9IJzomZjO6kl5F5pLE2FvteEm3UullUckTanRBNfcu8y7jcQmk9ZmV/6Jr2xjM9We9vujewiasR8QTOcpGt7VfYPE1L8BDM8ih1KMnVAATO8NVgizqwQYHybsgGRFIKjXSgzHzTW5alBM9gTiQjPXV6qkCMF14EZL2gdbtq9C488m/COM3BQXdWjAvdSRKSmN10",
-  "notes": "Créer ou changer le mot de passe du téléphone depuis le PC"
+  "version": "1.88",
+  "sha256": "f0eb9903e611a477159251c852eedb39e819054275ece02e2f4b8a7ccab7fb4f",
+  "signature": "eqk84J6DUlPebYm8W8PMyMYfJzFqvJXC/aNdMGjehFoyXTWCK0KUvUb7wt6WVm0eWMrFX7zoL24SHpKBkwGiDJoZPKVN/4WjGp2+tUDhrh0HPO7E0J15T4JrsyyPHakI6N3cOHhFVA1l2pLl7MRziWYBFqMLtX/tuRd5kwTI5TUvwtAoM4ZAA3h4bSHdEtEmSaONEUbSDeSm7pkcAFykKrlOd6N5rtzWWFQEAThKAVSU6c8xswbW1pVwbpiinwXgshJSOl+CFpFfYXKupz0z/Q3Onv9eoCGV+l0q2kgUG0cs1xagE5zkx9TwfRTiTTjU3SpkiJ9FIcFb14/J92o5LUaFXtaMpftRCpXy4V2hBQ8ry3x4HEPXHxFoDBTcYc+25mT4o9hTxWspBJVDKiQ9rHkC6F9suWcwR6ntnHzjsaI1gbgM7WMJJhKAjS6RylEDbbkqz3riLIUIVlD6vXG276KcTaG+YwB270XLAsT01nquGPkpHEl5Tx/gPkTZEnMi",
+  "notes": "Téléphone : mot de passe oublié, réinitialisation avec Google (à activer dans Réglages > Téléphone)."
 }
