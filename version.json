@@ -1,6 +1,6 @@
 {
-  "version": "1.90",
-  "sha256": "733d5cc19215fd4dac9627d6dbb3617141e8ea92ce451253907ab135bd6ba51b",
-  "signature": "jhmJ1nq77XklLmhZFEGj07onYBO2YKozEDcLkC11fVrx739NER0y36wPmUh9xgzd+yzp8P3Uy4GadvHHkJn72j3kcPqAqi++rIwkI2O5+HE7au19EYGT8c3ryXQ9RjvBJhYRtMtnwBTANY21u9gV9hvO5sUjWbvKhCZHK2FJEuZo16PRlHPE6o+ddbZR0qEqNUVOgMRNNXrHegUjrMgwWO05WzZU8zIDyuGTZXCIT3Uk220fNxpnx0F2yfPDr3b03jhhAD+dCo8/VbGDnwu++u0Z8rfneGj+CCReLXlb4NN9nOGd21PUYxdy1zhh3+bwXEBaAWGAS6qVp9XkFu2b6znOaTxWElIeoThHFENMAgJWpfC+Js6/vkulXknoqCUYr6vHofhwNdTZke8oR2SIdRix4QFIwqls6XPih8a6+fZAxkTR0kZeHalkFnSaMfTL3Z7JoLbCzoX/Jou0qTLGQcgoxEUJbOXuzskfT2ChNIthnmtP4ErIPzGe//zrGwn2",
-  "notes": "Téléphone : réinitialisation du mot de passe par e-mail."
+  "version": "1.91",
+  "sha256": "53d0ba135c77051713e6feb5cfff41dbdb283e20a0f4bcfac42b705fa53b4e71",
+  "signature": "NYao9AAptJf2znWK3Y1pCht2vL1aTYciEbo4WrSb0NRSx+rXvPAWAT/zyLJ/9Jy4qeGLaDqnoZyPYn4yHdI1qlDEYsJaaEBGf2VXQWfPR589lhuf5YseeD2tbj9MaV+vPivu+ZswPklBrXBaPqycDpRocmIETeNJ1Ef2mfBAqlBtg6i6RO4hcqxUpfc1xXnnmDI2rA0nBCzx0SF5+JDirOcMUNnisd/0wlxk5ltDgkjic1uh57RT1n1YAH3OiVxX/hePOjFLrwEceirJgEKGlMZDdOe17E9O+XNHUm86zRi1qqZK8KP8XsmWRLi4+H0VZNJykOxaNSGKyCKnjWUV8IePkQumVvWxuDDrGzq+TQwDJ+uU4yclD1uAEmjE3FTRhHvQIFoUq7ciHnp4PCYKNPk3MdYyw503A/Cp7IBTd358fZRxTHoDLUi4wKvxvPvSOVINN/QflrX1SQ4ZcRB0u8AfgsFs/yVA74UIym9K/6b6JRBSYk0IH2FZo6Gnqld9",
+  "notes": "Placements et Immobilier plus clairs : des onglets, une fiche par bien, le détail au clic."
 }
