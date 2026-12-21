@@ -1,6 +1,6 @@
 {
-  "version": "1.82",
-  "sha256": "0080e95513067e06fe556a7263aaf007824528f2c10f3284f84cf09069cabecc",
-  "signature": "gsIdBNijg1fHotbnTFU/IaJbUUf5dQo+aAu43nmn43MlWk/vWFfe5Zi2glKzEXVK7e6lKCIoPsbhoeJRDZF2UzGgTuIFCNPrWEIWchyBL74oFzfZP96OBGVt0HPxUyd2STLJTJrQCeoX3OqtgsREeEXDX1xdJ+gRlzbF8WsWD38lnxlvonOcKuiA76cOrq+2x/vCwui6k4Pr+W8sY7ilN+ss+BHgi5fqggMPF41aEV0IxWZOopMGDyfOtSwiY/wWY+sXW0/2ZVnGzXjSLYA9UDyOC1rupfvfxIQD4zqrLz2sGRI9m57NrOMwi8JVdzLcQCNwQua/dcDTwMFX6qpA61oBHFmElwtVQxZMBnyhZNYBTNe7Tw+/imbUOueN4K7zn1fQcIVmY9HuCLjM9YINE+CObf4ZCgbDqn9OuYgnNl9njoG893dzPMd6Qn+BasK44x07bCNj3MNMh7Rt9V21fozhiJAcqrsEImKS5ReBFClbZuy1M+dEt6TDU9+ag84B",
-  "notes": "Bilan PDF : création plus fiable (attend que le PDF soit écrit) et message affiché sous le bouton."
+  "version": "1.83",
+  "sha256": "04b3a3b7e0d89821c5f5169ed662122879c83529b8c042cbc3af0f8fb4e31992",
+  "signature": "Ch0DIG9LMidxjNwrvPDmOp9bygRzYC+xROy7f7Hjjk3p21qQsbx20QXr9O5EsV3PXdPR3zfDiHXWrVIlxrlyyJJO/kL9VWIrDtGs6Z+9+2oZkZNs04mx2HH2Qf1VHzTfL6M9Tq0zEoUut2beqP0gDX+fmq0CPn15jkG3fHH+a9m4TUYk41mg4jjd3s4OhqcwxUOxj7XNRPlBu+9/VhTMZH+AmLOwAcE64l+lAkCHeMmqQ655QZq9En/EhsJwYBhCqIaSSQUN/SkBJbEXljOjxGpoHBatplXOMJgwlCrWZ0hgBQoTjFBIyPgFuS3ptlqgvn4/CN7GY4v+SL1Uq38Mf8xJZsVhuELY709O05INJQ6Ylb4UKcPvIj0KCBxw5jbHemK3f6ZCiQYlPG8hByORq3PqYj4qXEC7V4nhYvltfFv2xerdWSopK6bb20fHjOWCv0n3vs4GDa9s7BemlRKIByqX52CARJ7pbKmV/rQkzqeAiSAzZm9JCpvaq44MV9tq",
+  "notes": "Nouvel accueil, 7 ambiances de couleurs dans Réglages et bouton « + Ajouter » sur toutes les pages"
 }
