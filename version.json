@@ -1,6 +1,6 @@
 {
-  "version": "1.94",
-  "sha256": "fe4cbc74fa2d962893d59ab63c56d389d886b999346d0db19037980570e57ba8",
-  "signature": "KcozU1xOAi09fMHqRZ/kasFtmzDPRc7zMsFdsFOdf8ZDnF3eDNF4gpsqlG06ouyFI0Zd/3raswpV+o6Cmknm/zo+KMdqQnAhYt1UuaCQmq/Atv4UWuEVlQcxl4dEHKGUde19twxt11JbvE1rO5jOs3ZE9jTvSWSTxE4RVfsAMNKtTOt/QqWAybSmSiicZ+dcdLTPwpUmbpbLGUVWT2GVPdK2hyjNcb1vwoEMKNz4VqvP7ESl4IcWO1nTJIKMI4ybOhcuiHUEIKWrNy4ZCKP2iNGtRpe+OX+tgB3x14aponWTK5qIpNmgTaKM3+cwctVOjZe2GKVpAy6r2SGR3HiS6wtuAXNwe+deKWN2LIzGzosilO3LBx8+I7f36bsaEB1iw6LZzwr/w9kEl1N3Ga+sBjcYBHphnXXw5bjnjfkBAivu8LJLsHJgsgZ6miog3hbMpzfQSWoSkXejJychhmTU+LeDCLiIs8XlZkgCePqcUM+ZKOnlXp0QDWrcFKY50Kld",
-  "notes": "Évolution de chaque entreprise, secteur et pays : avant, maintenant, part de vos achats et du marché."
+  "version": "1.95",
+  "sha256": "17b6baafd5537b83853008ba0340fee1121a449bb3cade72cc906a3f2c7f88b0",
+  "signature": "G8Aprmxyq+ZhA+VZzzGNrgMAyHtETjAxNfgqwSyj4tx6Xok+pEEp5g1pKaEKI94cuYT+geIyihQJB/aNt3ErPvstE3TjsuWfDTWZzMcR1U/KrTFyzkefqWg5y3JHPSNHErpLWZ7OXCPuILMV8rUaBgDvGgd9N+1ZNOUqKwwS8ahHPnXHnbe93neN28vTLP9cVk5/DOD65FevVSaGDz1u4k5ghgf3tz7Bvyui6CWBHZAjC5bw7n1OjZ77EAd8DxzRyaZTlSW6eLc5Cic9mTd8dCQmMweMm9J7+0NdLkJOlYpki6NQ4hzJa24iN7B0Dm986KXKPF+tLgyYQgm8MEEHG+5odVjeAG/QandiDKX8HdSswZERpXxQXXkcq4/Pk2SY9TjVNTYbuLw8WwyXl7DmXLji+ntVXnO2J3oH1v0HZ9U6H90Nlhd/85IXYl5E82w1NLvxyvOMki9DMfblYBIIIB5EHY/O/fYruLRJCV21eIHQKgJeTZBXMWU6AsAeOuem",
+  "notes": "Drapeaux des pays, pourcentages dans l'évolution, et vrais logos à activer dans Réglages > Apparence."
 }
