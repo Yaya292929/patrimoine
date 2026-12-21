@@ -1,6 +1,6 @@
 {
-  "version": "1.83",
-  "sha256": "04b3a3b7e0d89821c5f5169ed662122879c83529b8c042cbc3af0f8fb4e31992",
-  "signature": "Ch0DIG9LMidxjNwrvPDmOp9bygRzYC+xROy7f7Hjjk3p21qQsbx20QXr9O5EsV3PXdPR3zfDiHXWrVIlxrlyyJJO/kL9VWIrDtGs6Z+9+2oZkZNs04mx2HH2Qf1VHzTfL6M9Tq0zEoUut2beqP0gDX+fmq0CPn15jkG3fHH+a9m4TUYk41mg4jjd3s4OhqcwxUOxj7XNRPlBu+9/VhTMZH+AmLOwAcE64l+lAkCHeMmqQ655QZq9En/EhsJwYBhCqIaSSQUN/SkBJbEXljOjxGpoHBatplXOMJgwlCrWZ0hgBQoTjFBIyPgFuS3ptlqgvn4/CN7GY4v+SL1Uq38Mf8xJZsVhuELY709O05INJQ6Ylb4UKcPvIj0KCBxw5jbHemK3f6ZCiQYlPG8hByORq3PqYj4qXEC7V4nhYvltfFv2xerdWSopK6bb20fHjOWCv0n3vs4GDa9s7BemlRKIByqX52CARJ7pbKmV/rQkzqeAiSAzZm9JCpvaq44MV9tq",
-  "notes": "Nouvel accueil, 7 ambiances de couleurs dans Réglages et bouton « + Ajouter » sur toutes les pages"
+  "version": "1.84",
+  "sha256": "810b2273ef0d886c20dbc0b958e6024f601d3da63ebc05a25190218cf42dacb1",
+  "signature": "nSaVESxe5WpKlCqcjqGr2Y9MUPjITh/qikkYE7eE5fP3Ki/a97jLyB8ufGxGLyxj+EQXBSu6VM6YRe+XcemJviQaJAbC22C48rrQu9omaN7anU3D8Y1Q8YTmXlpJx/W93VdPXWmjoUbp9rBQNk4w5Is7vL5UPa0HRFAxlIP4FMQxjfW7Ej5w9Yeaj1gt4IEMmAMgLw0HPqObmv6UZqAY6kvzUB9bBJCnkLaze9d0B6OnlbT+uOvwktEtHLvYNJ+wL+i2f2JAu59XWxoaFFZ7jIoaJpwFUEp+NI6T1oHkotIOrSBWYvDnnGZDBuc3GDccfAwZF+vwwyqm56mM8bBFdp2PZBvHt9V1fC+sVH3zCZWq9CCBBtq5IOxMD2NWqR0ZCJJhuQWRV84EBHNwEkgz97y0S8m+iV7c5PbgeB+2JPpGI3hoCgLVlFoM5fKxZkCbu3BqFtWUsqieoL1j5wS2BB5XepHRMoJ2RBIIEdfAuMzmYgot+hK23+rWdLpJ4g/L",
+  "notes": "Patrimoine sur téléphone : Réglages → Téléphone (connexion Google, données chiffrées)"
 }
