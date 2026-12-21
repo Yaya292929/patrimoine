@@ -1,6 +1,6 @@
 {
-  "version": "1.96",
-  "sha256": "505e8911c1dc74e6043e5859ec62c374d2c3ce765d24ae22e39ed37709cce3be",
-  "signature": "adFxjjy6VICE7SOVMNmJAzCSjE5kmaZ4gyhyNlkz9xbX4V645fpJxuuvbyK5pvYjzmLQTyzIAWQvTx7x2bajqRo2wjNU/SV2YUd0ebpb4UlkkzQZOO6GROEC80PmxIFP++Xo/a73HYHekibyTqpNfJU2eOnjFYzPlQ8w3sEEEsM2TnqwseTWLLzTeAnkkTBN9kxYu77yN7H68hbSLpGEyij57ElAApcEoyfLcc0xSkLxAYhwY5A5xFfsA6YMAUj6Zo7/j2imH6PiL4mFeMkFq1awEC1hyM1WSd/wnmdhWpYOznQuEBjSof97pLCK81kYr/Zx247IV7R+IYC9jn6hEyfxleWCntOZpa7CJzko+K3isnyU1gtIt+3Wl0gnMi7TeGoMnsR88qp2b6yYHUyk/8pDJ4nwLsV4qlceyfmYurym9XLeZuLMGI8dFom3uQAkh0ry5zfE0Z8FJ04LLddQ5d339yVjPRY3aomWUO/kOyUMG6RBmm4DTfwbddr0gboV",
-  "notes": "Listes complètes plus claires : performances, budget, revenus, immobilier, diversification."
+  "version": "1.97",
+  "sha256": "0bb9369881a595c672911c4fbf435b43222947c3e11cf4cb14963ed78fafd229",
+  "signature": "De5OYbHUcT+YVNKZC2thfwPnXGH4hZzvIkVPoL9LVBI5scTJEsKFoQJOlj6CIZIVvxskWGHNSIsgDS8cLH3C3WncTsMuR/e3UYsJXZ9bEPpptIWG32w8tdP3phMvzxgXWcOoDSt7r2zAcZ09gL44CwHlGkqLMVJ5wm+hgpopb8wyKSiuGgXJjqoaroqFTERZmYVmhEB5lzmXQwxPhfxdqUGsOIs9Ii1VsB++h6bf4Tw/HQ7x9plce1YTWZHpWMZtPkWqw5IPiGwblMePgjnf1NtX/3Ep5snIGYHowNFVWtIYcSIFG5a9gM9hKMJoRW7Kn0a/bBFhzHQmgCKCxwXpQUkpFEFNu7MKFa3zo9ik7irW/Ki3EqdKWV+s+FJn7RQrJLqPRXrxMIyv3HxkfUxMUMVm+NVaRE+m/Q2VdYFVlJOqLiSuKXIcI6nwypgHL4YuS59sDw9SUkCwCpIWNatPkzxBKhrVg+KcHeCx7IiPix0wDqKVYKGY4oEsFLnYToMw",
+  "notes": "Signal en haut de l'app quand la synchronisation est coupée."
 }
