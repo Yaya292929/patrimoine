@@ -1,6 +1,6 @@
 {
-  "version": "1.84",
-  "sha256": "810b2273ef0d886c20dbc0b958e6024f601d3da63ebc05a25190218cf42dacb1",
-  "signature": "nSaVESxe5WpKlCqcjqGr2Y9MUPjITh/qikkYE7eE5fP3Ki/a97jLyB8ufGxGLyxj+EQXBSu6VM6YRe+XcemJviQaJAbC22C48rrQu9omaN7anU3D8Y1Q8YTmXlpJx/W93VdPXWmjoUbp9rBQNk4w5Is7vL5UPa0HRFAxlIP4FMQxjfW7Ej5w9Yeaj1gt4IEMmAMgLw0HPqObmv6UZqAY6kvzUB9bBJCnkLaze9d0B6OnlbT+uOvwktEtHLvYNJ+wL+i2f2JAu59XWxoaFFZ7jIoaJpwFUEp+NI6T1oHkotIOrSBWYvDnnGZDBuc3GDccfAwZF+vwwyqm56mM8bBFdp2PZBvHt9V1fC+sVH3zCZWq9CCBBtq5IOxMD2NWqR0ZCJJhuQWRV84EBHNwEkgz97y0S8m+iV7c5PbgeB+2JPpGI3hoCgLVlFoM5fKxZkCbu3BqFtWUsqieoL1j5wS2BB5XepHRMoJ2RBIIEdfAuMzmYgot+hK23+rWdLpJ4g/L",
-  "notes": "Patrimoine sur téléphone : Réglages → Téléphone (connexion Google, données chiffrées)"
+  "version": "1.85",
+  "sha256": "98a3ad4e0b386c104ba1c5abd0a2e571d386657abb75e98e60ed94e58f6ece6c",
+  "signature": "RdbTyO2Go2oWEEVvIFMs7358wF3jfVJHdRSgUo87VCbTvU/Hws+EG8Wce7/g0oO+pC79wfuAcIJrp6nWyCIPNnXhaHrXtrEuSqU9iW5j6rAIvdEorP9alm2ft80sM7UEOf0YQSzWTf5mOhmZhL+BhfgCUDElW2g0towYRU6ciDEp8Kr0nun3qpIL3C8sk+3UqT+WHbmKAeH2my2dQW6JfjyUspAnDYjIYwwJW2T7EGggfhAXdBJoTYSDTbgE2kRBlLrZZQ1eD2KfE3d8ofemAvYn5khz/nfqJIKuwr1PXcHjSqVs4U6ylrrN6OsgrGGr1bPlO+72x9vJ+rfBD7fah8rgUV33z6Gj8jZtOEgh77MmYRWSrriir7EFDnRqyBv81M2eYjRebFtp+RxkmA5CjGgDB36YUDT2XEHT/NDgyOVcWZPZ5jKZfp//ug9EPHLDceAboJmkUfv6DpKrJEsgBtT/rx6UbC00qX2Gdykr1cD6fVNW/s8xHlqh7YYZxT+m",
+  "notes": "Connexion Google dans votre navigateur habituel, et « Rester connecté » sur téléphone"
 }
