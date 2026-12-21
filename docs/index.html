@@ -591,7 +591,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.91', VERSION_DATE='2026-12-21';
+const VERSION='1.92', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -3027,8 +3027,26 @@ function autoCat(t,ctx){
   return merchantCat(text)||'other';
 }
 /* toutes les opérations avec leur catégorie : correction de l’utilisateur, règle apprise, sinon reconnaissance */
+/* achat par carte encore en attente : la banque le donne sur la carte ET sur le compte courant.
+   On garde celui de la carte (même banque, même montant, même commerçant, cinq jours d'écart au plus). */
+function cardTwins(list){
+  const out={hide:new Set(),of:new Map()}, cards=list.filter(t=>t.y==='CARD'); if(!cards.length) return out;
+  const banks={}, bank=k=>{ if(!(k in banks)){ const it=state.items.find(i=>i.id===(state.bankLinks||{})[k]); banks[k]=it?plain(bankOf(it)):''; } return banks[k]; };
+  const words=t=>plain(txName(t)).split(/[^A-Z]+/).filter(w=>w.length>3&&!GENERIC.test(w)), by={};
+  list.forEach(t=>{ if(t.y!=='CARD'&&!isMoving(t)) (by[t.m.toFixed(2)]=by[t.m.toFixed(2)]||[]).push(t); });
+  cards.forEach(c=>{ const b=bank(c.a), w=words(c); if(!b) return;
+    const t=(by[c.m.toFixed(2)]||[]).filter(x=>!out.hide.has(x.i)&&bank(x.a)===b&&Math.abs(dayGap(x.d,c.d))<=5&&words(x).some(k=>w.includes(k))).sort((x,y)=>Math.abs(dayGap(x.d,c.d))-Math.abs(dayGap(y.d,c.d)))[0];
+    if(t){ out.hide.add(t.i); out.of.set(c.i,t); } });
+  return out;
+}
+/* la catégorie choisie sur l'une des deux lignes est gardée ; « Virement » ne servait qu'à annuler le doublon */
+function mergeTwin(c,t){
+  const ok=u=>u&&u!=='transfer', x=Object.assign({},c), u=ok(c.u)?c.u:ok(t.u)?t.u:c.u==='transfer'&&t.u==='transfer'?'transfer':'';
+  if(u) x.u=u; else delete x.u; if(t.x) x.x=1; return x;
+}
 function categorized(){
-  const list=state.tx||[]; if(!list.length) return [];
+  if(!(state.tx||[]).length) return [];
+  const twins=cardTwins(state.tx), list=state.tx.filter(x=>!twins.hide.has(x.i)).map(x=>twins.of.has(x.i)?mergeTwin(x,twins.of.get(x.i)):x);
   const ctx=txContext(), rules=state.txRules||{};
   const near=state.txRules2||[];
   return list.map(x=>{ let c=x.u; if(!c){ const k=txKey(x); let r=k?rules[k]:null; if(!r&&!k){ const m=near.slice().reverse().find(o=>txNear(x,o)); if(m) r=m.c; } c=(r&&TXCATS[r]&&(x.m>0||TXCATS[r][1]!=='in'))?r:autoCat(x,ctx); } return Object.assign({cat:TXCATS[c]?c:'other'},x); });
