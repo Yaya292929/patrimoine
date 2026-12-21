@@ -99,6 +99,7 @@ header h1{flex:1;min-width:0}
 #gateBox,#gateBox form{display:flex;flex-direction:column;gap:12px;width:min(320px,100%)}
 #gateBox label{display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:left;color:var(--muted)}
 #gateBox input{height:48px;padding:0 14px;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:12px}
+#gateBox label.stay{flex-direction:row;align-items:center;gap:10px;font-size:14px}#gateBox .stay input{width:20px;height:20px;accent-color:var(--accent)}
 #gateBox .btn{min-height:48px;font-size:15.5px;border-radius:12px}
 #gateBox .msg{margin:0;color:var(--neg);font-size:14px}#gateBox .msg:empty{display:none}
 body.gate .app{display:none}
@@ -496,13 +497,13 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 <script>
 window.cloudPaint=function(){
   var i=window.cloudInfo, b=document.getElementById('gateBox'); if(!b) return;
-  var m='<p class="msg" role="status"></p>', p=function(id,l,a){ return '<label>'+l+'<input type="password" id="'+id+'" autocomplete="'+a+'"></label>'; };
+  var m='<p class="msg" role="status"></p>', k='<label class="stay"><input type="checkbox" id="g3" checked> Rester connecté sur ce téléphone</label>', p=function(id,l,a){ return '<label>'+l+'<input type="password" id="'+id+'" autocomplete="'+a+'"></label>'; };
   b.innerHTML=i.phase==='login'?'<button class="btn primary" data-g="login">Continuer avec Google</button>'+m
-    :i.phase==='pass'?'<form>'+p('g1','Mot de passe Patrimoine','current-password')+'<button class="btn primary">Ouvrir</button></form>'+m+'<button class="btn ghost" data-g="logout">Changer de compte</button>'
-    :i.phase==='new'?'<form>'+p('g1','Choisissez un mot de passe (12 caractères minimum)','new-password')+p('g2','Confirmer','new-password')+'<button class="btn primary">Créer</button></form>'+m+'<p class="tag">Mot de passe oublié = copie en ligne illisible.</p><button class="btn ghost" data-g="logout">Changer de compte</button>'
+    :i.phase==='pass'?'<form>'+p('g1','Mot de passe Patrimoine','current-password')+k+'<button class="btn primary">Ouvrir</button></form>'+m+'<button class="btn ghost" data-g="logout">Changer de compte</button>'
+    :i.phase==='new'?'<form>'+p('g1','Choisissez un mot de passe (12 caractères minimum)','new-password')+p('g2','Confirmer','new-password')+k+'<button class="btn primary">Créer</button></form>'+m+'<p class="tag">Mot de passe oublié = copie en ligne illisible.</p><button class="btn ghost" data-g="logout">Changer de compte</button>'
     :i.phase==='err'?m+'<button class="btn" data-g="retry">Réessayer</button>':'<p class="tag">Ouverture…</p>';
   var q=b.querySelector('.msg'); if(q) q.textContent=i.msg||'';
-  var f=b.querySelector('form'); if(f){ f.onsubmit=function(e){ e.preventDefault(); var v=function(id){ return (document.getElementById(id)||{}).value||''; }; window.cloudAct(i.phase,v('g1'),v('g2')); }; }
+  var f=b.querySelector('form'); if(f){ f.onsubmit=function(e){ e.preventDefault(); var v=function(id){ return (document.getElementById(id)||{}).value||''; }; window.cloudAct(i.phase,v('g1'),v('g2'),(document.getElementById('g3')||{}).checked); }; }
   b.querySelectorAll('[data-g]').forEach(function(x){ x.onclick=function(){ x.dataset.g==='retry'?location.reload():window.cloudAct(x.dataset.g); }; });
 };
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js');
@@ -559,7 +560,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.84', VERSION_DATE='2026-12-21';
+const VERSION='1.85', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier et prêts','building'],['epargne','Comptes','Comptes et épargne','bank'],['depenses','Dépenses','Dettes et dépenses','receipt'],['bourse','Placements','Bourse, crypto et or','chart'],['divers','Diversification','Diversification des placements','pie'],['evolution','Évolution','Évolution et objectif','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -5010,7 +5011,7 @@ async function backend(){
   const [A,U,F]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(x=>import(SDK+x)));
   const app=A.initializeApp(CFG), auth=U.getAuth(app), db=F.initializeFirestore(app,{}), at=(uid,n)=>F.doc(db,'users',uid,'coffre',n);
   return B={
-    onUser:cb=>U.onAuthStateChanged(auth,cb), login:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()), logout:()=>U.signOut(auth), token:()=>auth.currentUser.getIdToken(),
+    onUser:cb=>U.onAuthStateChanged(auth,cb), login:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()), loginWith:t=>U.signInWithCredential(auth,U.GoogleAuthProvider.credential(null,t)), logout:()=>U.signOut(auth), token:()=>auth.currentUser.getIdToken(),
     read:uid=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if(!m.exists()) return null; const e=m.data(); let data=''; for(let i=0;i<e.n;i++) data+=(await t.get(at(uid,'p'+i))).data().d; return {...e,data}; }),
     write:(uid,e,rev)=>F.runTransaction(db,async t=>{ const m=await t.get(at(uid,'etat')); if((m.exists()?m.data().rev:0)!==rev) return false;
       const {data,...meta}=e, n=Math.ceil(data.length/PART); for(let i=0;i<n;i++) t.set(at(uid,'p'+i),{d:data.slice(i*PART,(i+1)*PART)}); t.set(at(uid,'etat'),{...meta,n}); return true; }),
@@ -5019,11 +5020,19 @@ async function backend(){
     wipe:async uid=>{ const s=await F.getDocs(F.collection(db,'users',uid,'coffre')), b=F.writeBatch(db); s.forEach(d=>b.delete(d.ref)); await b.commit(); }
   };
 }
+/* PC : la page Google s'ouvre dans le navigateur habituel, où l'on est déjà connecté */
+let loginRun=0;
+async function loginPc(){
+  try{ await appGet('/google/ouvrir'); }catch(e){ return B.login(); } /* ancien programme : petite fenêtre */
+  const run=++loginRun; say('login','Continuez dans votre navigateur…');
+  for(let n=0;n<240&&run===loginRun;n++){ await new Promise(r=>setTimeout(r,1000)); const g=await appGet('/google/jeton'); if(g.refus) return say('login','Connexion annulée.'); if(g.jeton){ say('busy'); return B.loginWith(g.jeton); } }
+  if(run===loginRun) say('login','Délai dépassé, réessayez.');
+}
 const FR={'auth/popup-closed-by-user':'Connexion annulée.','auth/cancelled-popup-request':'Connexion annulée.','auth/popup-blocked':'Fenêtre Google bloquée : autorisez-la puis réessayez.','auth/network-request-failed':'Pas de connexion internet.','auth/unauthorized-domain':'Connexion non autorisée sur cette adresse.'};
 const why=e=>FR[e&&e.code]||(e&&(e.code||e.message))||'erreur';
 
 /* ---------- moteur ---------- */
-let user=null, key=null, salt='', iter=ITER, base={rev:0,data:undefined}, seen=null, busy=false, again=false, timer=null, stopWatch=null, started=false, bankSent='';
+let stay=false, user=null, key=null, salt='', iter=ITER, base={rev:0,data:undefined}, seen=null, busy=false, again=false, timer=null, stopWatch=null, started=false, bankSent='';
 const info=window.cloudInfo={phase:'off',email:'',msg:'',at:0};
 const say=(phase,msg)=>{ info.phase=phase; info.msg=msg||''; info.email=user?user.email||'':''; if(typeof window.cloudPaint==='function') window.cloudPaint(); };
 const kind=()=>user.uid+':etat';
@@ -5031,7 +5040,8 @@ const clean=s=>{ const c=JSON.parse(JSON.stringify(s)); delete c._rev; return c;
 const typing=()=>{ const e=document.activeElement; return !!e&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&!document.hidden; };
 async function remember(local){
   const r={uid:user.uid,salt,iter,rev:base.rev,base:base.data===undefined?null:await lock(key,kind(),base.data)};
-  if(window.WEB) r.local=await lock(key,kind(),local); else r.key=key; /* PC : clé non exportable, pour ne pas redemander le mot de passe */
+  if(window.WEB) r.local=await lock(key,kind(),local);
+  if(!window.WEB||stay) r.key=key; /* clé non exportable, pour ne pas redemander le mot de passe */
   await recSet(r);
 }
 async function cycle(){
@@ -5076,16 +5086,19 @@ async function userReady(u){
   say('busy');
   const r=await recGet(), mineRec=r&&r.uid===u.uid?r:null;
   if(!window.WEB&&mineRec&&mineRec.key){ key=mineRec.key; salt=mineRec.salt; iter=mineRec.iter; base={rev:mineRec.rev,data:mineRec.base?await open(key,kind(),mineRec.base):undefined}; whenOpen(begin); return; }
+  if(window.WEB&&mineRec&&mineRec.key&&mineRec.local){ /* « rester connecté » : ouverture directe, même hors ligne */
+    try{ const l=await open(mineRec.key,kind(),mineRec.local), b=mineRec.base?await open(mineRec.key,kind(),mineRec.base):undefined; key=mineRec.key; salt=mineRec.salt; iter=mineRec.iter; stay=true; base={rev:mineRec.rev,data:b}; return launch(clean(l)); }catch(x){ key=null; }
+  }
   let e=null, offline=false; try{ e=await B.read(u.uid); }catch(x){ offline=true; }
   if(!e&&!(mineRec&&mineRec.local)){ entry=null; return offline?say('err','Pas de connexion internet.'):say('new'); }
   entry={e,rec:mineRec&&mineRec.local&&(!e||e.salt===mineRec.salt)?mineRec:null}; say('pass');
 }
 const whenOpen=f=>{ if(!sealedNow()) f(); else setTimeout(()=>whenOpen(f),1500); };
 const sealedNow=()=>{ try{ return !!sealed; }catch(e){ return false; } };
-window.cloudAct=async(a,p1,p2)=>{
+window.cloudAct=async(a,p1,p2,keep)=>{ if(keep!==undefined) stay=!!keep;
   try{
     if(a==='on'){ say('busy'); const b=await backend(); say('login'); b.onUser(u=>userReady(u).catch(e=>say('err',why(e)))); }
-    else if(a==='login'){ await B.login(); }
+    else if(a==='login'){ if(window.WEB||!B.loginWith) await B.login(); else await loginPc(); }
     else if(a==='logout'){ started=false; if(stopWatch) stopWatch(); key=null; await recDel(); await B.logout(); user=null; if(window.WEB) location.reload(); else say('off'); }
     else if(a==='wipe'){ started=false; if(stopWatch) stopWatch(); await B.wipe(user.uid); key=null; await recDel(); await B.logout(); user=null; if(window.WEB) location.reload(); else say('off'); }
     else if(a==='new'){
