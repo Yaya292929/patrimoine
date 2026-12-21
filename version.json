@@ -1,6 +1,6 @@
 {
-  "version": "1.93",
-  "sha256": "622bc4b30c0ad8e51499051777b3b9432e946af3f7ed27c1cbcfbf5be4f338d8",
-  "signature": "M/So0xdtR0A5k4xJfM9R0yc+Fy3hhUv36BgSChCmkDZOEWIo2SR6js9Hqe3ug39HRMzCP/r+WFyhUUQyDSZP+bDrnDdGDh1ILCcZVL8PepO/6Dhjb2q34rHUpam5WBPmhIgS01UhLJWSJkDwDSGMHRTpma4YQidSdhnRaP3aRVmM+28nslpfKj5+f/wTdN7w2If8KeiLcdOeICUd5IdFC2jzNpy1x1IZ113twj34m69NGM+qbAFREcKd4An/nK923/dOXLGudTi0ATOKqvdX7W21OqW7+9x6JurKKougBq1A180hppcPZYKPxS+Z50ndSYyzlaeTdAAO0ymCOabBqMikQQduSn+qwW046Hhiswv+WG3AL0wZbdXnHYyXqckVWt7NU40C+glhlbLON1T/kgth0gvIJP2V9124BvpWwaU6kU8VNttH6tSxfJzFwzeevXtqtrFcN9yayY/OxT6w/p8nNz+UCG7SjfFnTkSxRaesbBPHe16CGNmYJ3URZ979",
-  "notes": "Nouveau design de toutes les pages. Budget et Dépenses sont réunis dans Budget."
+  "version": "1.94",
+  "sha256": "fe4cbc74fa2d962893d59ab63c56d389d886b999346d0db19037980570e57ba8",
+  "signature": "KcozU1xOAi09fMHqRZ/kasFtmzDPRc7zMsFdsFOdf8ZDnF3eDNF4gpsqlG06ouyFI0Zd/3raswpV+o6Cmknm/zo+KMdqQnAhYt1UuaCQmq/Atv4UWuEVlQcxl4dEHKGUde19twxt11JbvE1rO5jOs3ZE9jTvSWSTxE4RVfsAMNKtTOt/QqWAybSmSiicZ+dcdLTPwpUmbpbLGUVWT2GVPdK2hyjNcb1vwoEMKNz4VqvP7ESl4IcWO1nTJIKMI4ybOhcuiHUEIKWrNy4ZCKP2iNGtRpe+OX+tgB3x14aponWTK5qIpNmgTaKM3+cwctVOjZe2GKVpAy6r2SGR3HiS6wtuAXNwe+deKWN2LIzGzosilO3LBx8+I7f36bsaEB1iw6LZzwr/w9kEl1N3Ga+sBjcYBHphnXXw5bjnjfkBAivu8LJLsHJgsgZ6miog3hbMpzfQSWoSkXejJychhmTU+LeDCLiIs8XlZkgCePqcUM+ZKOnlXp0QDWrcFKY50Kld",
+  "notes": "Évolution de chaque entreprise, secteur et pays : avant, maintenant, part de vos achats et du marché."
 }
