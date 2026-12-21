@@ -541,6 +541,8 @@ button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left
 @container (max-width:480px){.lr{gap:10px}.lim input[type=text]{width:78px}.lim.pc input[type=text]{width:58px}.lr>select.btn{max-width:118px}}
 #syncBtn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;color:var(--warn);background:color-mix(in srgb,currentColor 15%,transparent);border:0;border-radius:99px;cursor:pointer}#syncBtn[hidden]{display:none}#syncBtn.err{color:var(--neg)}#syncBtn::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
 @media(max-width:880px){#syncBtn{position:absolute;top:10px;right:14px;z-index:3}}
+.tag{overflow-wrap:anywhere}.dbtn{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+@container (max-width:560px){.lr.doc{flex-wrap:wrap}.lr.doc .mid{flex:1 1 60%}.lr.doc .dbtn{flex:1 1 100%;justify-content:flex-start;padding-left:46px}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
@@ -615,7 +617,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.98', VERSION_DATE='2026-12-21';
+const VERSION='1.99', VERSION_DATE='2026-12-21';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1143,9 +1145,10 @@ function viewImmo(t){
   if(!i) return h+'<div class="card"><h2>Biens immobiliers</h2><p class="muted">Aucun bien.</p><div class="row">'+addBtn('immo','Ajouter un bien')+'</div></div>'+loansSection(null);
   h+='<div class="prop">'+props.map(x=>{ const f=propFlow(x); return '<button data-act="immo-sel" data-id="'+x.id+'" aria-pressed="'+(x===i)+'"><span class="pico" style="--c:var(--c-immo)">'+(isPark(x)?'P':icon('building'))+'</span><span class="mid"><b>'+(esc(String(x.name||'').trim())||'Sans nom')+'</b><small><span class="amt">'+eur(num(x.value))+'</span>'+(f.rent>0?' · loyer <span class="amt">'+eur(f.rent)+'</span>':'')+'</small></span>'
     +(f.rent>0||f.ch>0||f.pay>0?'<span class="num"><b class="amt '+cls(f.flow)+'">'+sgn(f.flow)+'</b><small>par mois</small></span>':'')+'</button>'; }).join('')+'</div>';
-  const tabs=[['resume','Résumé'],['loyers','Loyers']].concat(num(i.rent)>0?[['impots','Impôts']]:[],[['pret','Prêt']]), cur=tabs.some(x=>x[0]===immoTab)?immoTab:'resume';
+  const tabs=[['resume','Résumé'],['loyers','Loyers'],['bilan','Bilan']].concat(num(i.rent)>0?[['impots','Impôts']]:[],[['pret','Prêt']]), cur=tabs.some(x=>x[0]===immoTab)?immoTab:'resume';
   h+=pageTabs('immo-tab',tabs,cur);
   if(cur==='loyers') return h+rentalCard(i);
+  if(cur==='bilan') return h+bilanCard(i);
   if(cur==='impots') return h+'<div class="card"><label class="field" style="max-width:260px">Type de location<select data-lease="'+i.id+'"><option value="meuble"'+(leaseOf(i)==='meuble'?' selected':'')+'>Meublée (LMNP)</option><option value="nu"'+(leaseOf(i)==='nu'?' selected':'')+'>Nue</option></select></label></div>'+lmnpCard(i)+fonCard(i);
   if(cur==='pret') return h+loansSection(i);
   return h+propSummary(i)+'<div class="row" style="margin:0 0 16px">'+addBtn('immo','Ajouter un bien')+'</div>';
@@ -3700,11 +3703,48 @@ async function makeReceipt(i,r){
   }catch(e){ receiptMsg='Quittance non créée : '+e.message; }
   receiptBusy=''; render();
 }
+let costOpen='', costForm=false, costAll=false, recAll=false;
+const propYears=i=>[...new Set([todayStr().slice(0,4)].concat((state.propCosts||[]).filter(c=>c.prop===i.id).map(c=>c.d.slice(0,4)),receivedIncomes().filter(r=>r.type==='rent').map(r=>r.date.slice(0,4))))].sort().reverse();
+const propYear=i=>{ const l=propYears(i); return l.includes(rentYearSel)?rentYearSel:l[0]; };
+const yearSeg=(i,year)=>{ const l=propYears(i); return l.length>1?'<span class="seg">'+l.slice().reverse().map(x=>'<button class="btn small'+(x===year?' primary':' ghost')+'" data-act="rent-year" data-y="'+x+'">'+x+'</button>').join(' ')+'</span>':''; };
+/* bilan d'un bien sur l'année : le résultat, les documents, puis les dépenses */
+function bilanCard(i){
+  rentOpen=i.id;
+  const year=propYear(i), y=rentalYear(i,year), d='data-id="'+i.id+'"', cap=y.rows.reduce((t,r)=>t+r[1],0), cash=y.result-cap-y.works-y.furn, won=cash+cap+y.works+y.furn, loan=y.interest+y.insurance, now=todayStr().slice(0,4), lm=leaseOf(i)==='meuble'&&num(i.rent)>0;
+  const cell=(l,v,c)=>'<div><span>'+l+'</span><b class="amt '+(c||'')+'">'+v+'</b></div>', msg=/^(Bilan |Création |Dossier )/.test(rentMsg);
+  let h='<div class="card hero flat"><div class="hero-line"><span class="muted">Patrimoine gagné en '+year+'</span>'+yearSeg(i,year)+'</div><div class="hero-val amt '+cls(won)+'">'+sgn(won)+'</div><span class="tag" style="margin:0">'+(year===now?'depuis janvier · ':'')+'argent resté'+(cap>0?' + prêt remboursé':'')+(y.works||y.furn?' + travaux et meubles':'')+'</span>'
+    +'<div class="hero-strip">'+cell('Loyers reçus',eur(y.got))+cell('Dépenses',y.spent+y.works+y.furn>0?'− '+eur(y.spent+y.works+y.furn):'0 €')+cell('Prêt payé',cap+loan>0?'− '+eur(cap+loan):'aucun')+cell('Argent resté',sgn(cash),cls(cash))+'</div></div>';
+  /* documents */
+  const doc=(ico,name,sub,btns)=>'<div class="lr doc"><span class="pico" aria-hidden="true" style="--c:var(--accent)">'+ico+'</span><span class="mid"><b>'+name+'</b><small>'+sub+'</small></span><span class="dbtn">'+btns+'</span></div>', b=(act,l,x,c)=>'<button class="btn small'+(c||'')+'" data-act="'+act+'" '+x+'>'+l+'</button>', pc='<span class="tag" style="margin:0">PDF sur le PC</span>';
+  h+='<div class="card"><h2>Documents '+year+'</h2>'+doc('PDF','Bilan complet','loyers, charges, prêt et résultat, mois par mois',(WEB?pc:b('rent-pdf','Télécharger le PDF',d+' data-y="'+year+'"',' primary'))+b('rent-csv','Tableur',d+' data-y="'+year+'"'))
+    +(lm&&year<=now?doc('PDF','Dossier pour la liasse LMNP','recettes, charges, amortissements et résultat',(WEB?pc:b('lmnp-dossier','Télécharger le PDF','data-p="'+i.id+'" data-y="'+year+'" data-f="pdf"',' primary'))+b('lmnp-dossier','Tableur','data-p="'+i.id+'" data-y="'+year+'" data-f="csv"')):'')
+    +(msg?statusLine(rentMsg,/non créé|impossible/.test(rentMsg)):'')+'</div>';
+  h+=bankCostBlock(i,year);
+  /* dépenses */
+  const kinds=Object.keys(COST_KINDS).filter(k=>y.costs.some(c=>costKind(c)===k)), miss=y.costs.filter(c=>!c.f).length, flt=[['','Tout']].concat(kinds.length>1?kinds.map(k=>[k,COST_KINDS[k]]):[],miss?[['nofile','Sans justificatif ('+miss+')']]:[]), f=flt.some(x=>x[0]===costFilter)?costFilter:'';
+  costFilter=f;
+  const all=y.costs.filter(c=>!f||(f==='nofile'?!c.f:costKind(c)===f)), list=sortCosts(all).filter(c=>all.includes(c)), files='.pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*';
+  h+='<div class="card"><h2>Dépenses <small>'+all.length+' · '+am(all.reduce((t,c)=>t+num(c.amount),0),2)+'</small><button class="link" data-act="cost-form" aria-expanded="'+costForm+'">'+(costForm?'Fermer':'+ Ajouter')+'</button></h2>';
+  if(costForm||costBusy) h+='<div class="form" style="margin:0 0 14px"><label class="field wide">Dépense payée<input type="text" id="costLabel" placeholder="ex. taxe foncière, réparation" autocomplete="off"></label><label class="field">Montant (€)<input type="text" inputmode="decimal" id="costAmount" class="amt" autocomplete="off"></label><label class="field">Date<input type="date" id="costDate" max="'+todayStr()+'" value="'+todayStr()+'"></label><label class="field">Type<select id="costKind">'+Object.keys(COST_KINDS).map(k=>'<option value="'+k+'">'+COST_KINDS[k]+'</option>').join('')+'</select></label><label class="field">Justificatif (facultatif)<input type="file" id="costFile" accept="'+files+'"></label><button class="btn primary" data-act="cost-add" '+d+(costBusy?' disabled':'')+'>Ajouter</button></div>';
+  h+=msg?'':statusLine(rentMsg,true);
+  if(y.costs.length>3) h+='<div class="pfil" style="margin:0 0 6px">'+(flt.length>1?flt.map(x=>'<button class="chip" data-act="cost-filter" data-k="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join(''):'')+'<select class="btn small" data-costsort="1" aria-label="Trier les dépenses" style="margin-left:auto">'+[['date','Plus récentes'],['old','Plus anciennes'],['amount','Montant'],['kind','Type'],['label','Nom']].map(([v,l])=>'<option value="'+v+'"'+(costSort===v?' selected':'')+'>'+l+'</option>').join('')+'</select></div>';
+  h+=(costAll?list:list.slice(0,8)).map(c=>{ const open=costOpen===c.id, g=!c.f&&APP&&!WEB?justifGuess(c):null;
+    return '<button class="lr'+(open?' open':'')+'" data-act="cost-open" data-id="'+c.id+'" aria-expanded="'+open+'">'+dayTile(c.d)+'<span class="mid"><b>'+esc(c.label)+'</b><small>'+COST_KINDS[costKind(c)]+' · '+(c.f?'justificatif joint':'<span class="'+(g?'neg':'')+'">'+(g?'justificatif trouvé, à joindre':'sans justificatif')+'</span>')+'</small></span><span class="v"><b class="amt">'+eur(num(c.amount),2)+'</b></span><span class="chev" aria-hidden="true">›</span></button>'
+      +(open?'<div class="ldet"><div class="row" style="margin:0"><select class="btn small" data-costkind="'+c.id+'" aria-label="Type de dépense">'+Object.keys(COST_KINDS).map(k=>'<option value="'+k+'"'+(costKind(c)===k?' selected':'')+'>'+COST_KINDS[k]+'</option>').join('')+'</select>'
+        +(c.f?'<button class="btn small" data-act="justif-open" data-p="'+esc(c.f)+'" title="'+esc(c.f)+'">📎 Voir le justificatif</button>':(g?'<button class="btn small primary" data-act="justif-link" data-c="'+c.id+'" data-p="'+esc(g)+'">📎 Joindre '+esc(g.split('/').pop())+'</button>':'')+'<label class="btn small" style="cursor:pointer">📎 Joindre un fichier<input type="file" data-justif="'+c.id+'" accept="'+files+'" hidden></label>')
+        +'<button class="btn small danger" data-act="cost-del" data-c="'+c.id+'">Supprimer</button></div></div>':''); }).join('')||'<p class="muted" style="margin:0">Aucune dépense enregistrée en '+year+'.</p>';
+  if(list.length>8) h+='<div class="row"><button class="btn small" data-act="cost-all">'+(costAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>';
+  h+=justifRow()+'</div>';
+  return h+fold('bilandet','Détail du calcul','<div class="card"><h2>Calcul</h2>'+kvl('Loyers reçus',eur(y.got,2))+kvl('Charges payées'+(lm&&lmnpReel(i,year)?' (déductibles au réel)':''),'− '+eur(y.spent,2))+kvl('Intérêts du prêt','− '+eur(y.interest,2))+(y.insurance?kvl('Assurance du prêt','− '+eur(y.insurance,2)):'')+kvl('Résultat avant amortissement',sgn(y.result),cls(y.result),1)
+    +kvl('Capital remboursé (dette en moins)','− '+eur(cap,2))+(y.works?kvl('Travaux (amortis, non déduits cette année)','− '+eur(y.works,2)):'')+(y.furn?kvl('Mobilier (amorti, non déduit cette année)','− '+eur(y.furn,2)):'')+kvl('Argent resté sur l’année',sgn(cash),cls(cash),1)+kvl('Patrimoine gagné',sgn(won),cls(won),1)+'</div>');
+}
+/* quittances de l'année, dans l'onglet Loyers */
 function receiptList(i,y){
-  if(!APP||!y.rents.length) return '';
-  const done=state.receipts||{};
-  return '<h3 style="margin:16px 0 6px">Loyers reçus et quittances</h3><ul class="bkps">'+y.rents.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(r=>{ const k=i.id+'|'+r.date+'|'+r.amount, t=tenantAt(i,r.date), ri=y.rents.indexOf(r);
-    return '<li><span>'+dateFr(r.date)+'<small>'+esc(t&&t.name?t.name:(r.source||'Loyer'))+'</small></span><strong class="amt">'+eur(num(r.amount),2)+'</strong>'+(done[k]?'<button class="btn small ghost" data-act="justif-open" data-p="'+esc(done[k])+'">📄 Quittance</button>':'')+'<button class="btn small'+(done[k]?' ghost':'')+'" data-act="receipt" data-p="'+i.id+'" data-y="'+String(r.date).slice(0,4)+'" data-r="'+ri+'"'+(receiptBusy?' disabled':'')+'>'+(receiptBusy===k?'Création…':done[k]?'Refaire':'Créer la quittance')+'</button></li>'; }).join('')+'</ul>'+(receiptMsg?statusLine(receiptMsg,true):'');
+  if(!APP||WEB||!y.rents.length) return '';
+  const done=state.receipts||{}, list=y.rents.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return '<div class="card"><h2>Quittances'+yearSeg(i,propYear(i))+'</h2>'+(recAll?list:list.slice(0,6)).map(r=>{ const k=i.id+'|'+r.date+'|'+r.amount, t=tenantAt(i,r.date), ri=y.rents.indexOf(r), at='data-act="receipt" data-p="'+i.id+'" data-y="'+String(r.date).slice(0,4)+'" data-r="'+ri+'"'+(receiptBusy?' disabled':'');
+    return '<div class="lr doc">'+dayTile(r.date)+'<span class="mid"><b>'+esc(t&&t.name?t.name:'Loyer')+'</b><small>'+am(num(r.amount),2)+(done[k]?' · quittance créée':'')+'</small></span><span class="dbtn">'+(done[k]?'<button class="btn small" data-act="justif-open" data-p="'+esc(done[k])+'">Ouvrir</button><button class="btn small ghost" '+at+'>Refaire</button>':'<button class="btn small" '+at+'>'+(receiptBusy===k?'Création…':'Créer la quittance')+'</button>')+'</span></div>'; }).join('')
+    +(list.length>6?'<div class="row"><button class="btn small" data-act="rec-all">'+(recAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>':'')+(receiptMsg?statusLine(receiptMsg,true):'')+'</div>';
 }
 /* charges d'un bien reconnues dans les opérations bancaires (copropriété, taxe foncière, assurance propriétaire) */
 const BANK_COSTS=[[/\bSDC\b|SYNDIC|COPROPRI/,'Copropriété (appel du syndic)'],[/IMPOT TF|TAXE FONCI/,'Taxe foncière'],[/ASSURANCE HABITATION|\bPNO\b|PROPRIETAIRE NON OCCUP/,'Assurance propriétaire']];
@@ -3738,12 +3778,6 @@ function addBankCost(txId,propId,label){
 function sortCosts(list){
   const by={date:(a,b)=>b.d.localeCompare(a.d),old:(a,b)=>a.d.localeCompare(b.d),amount:(a,b)=>num(b.amount)-num(a.amount),kind:(a,b)=>costKind(a).localeCompare(costKind(b))||b.d.localeCompare(a.d),label:(a,b)=>a.label.localeCompare(b.label,'fr')||b.d.localeCompare(a.d)}[costSort]||((a,b)=>b.d.localeCompare(a.d));
   return list.filter(c=>!costFilter||(costFilter==='nofile'?!c.f:costKind(c)===costFilter)).slice().sort(by);
-}
-function costTools(list){
-  const kinds=Object.keys(COST_KINDS).filter(k=>list.some(c=>costKind(c)===k)), shown=list.filter(c=>!costFilter||(costFilter==='nofile'?!c.f:costKind(c)===costFilter)), tot=shown.reduce((t,c)=>t+num(c.amount),0);
-  return '<div class="row" style="margin:14px 0 0;align-items:center"><select class="btn small" data-costsort="1" aria-label="Trier les dépenses">'+[['date','Plus récentes'],['old','Plus anciennes'],['amount','Montant'],['kind','Type'],['label','Libellé']].map(([v,l])=>'<option value="'+v+'"'+(costSort===v?' selected':'')+'>Tri : '+l+'</option>').join('')+'</select>'
-    +'<span class="seg">'+[['','Tout']].concat(kinds.map(k=>[k,COST_KINDS[k]]),list.some(c=>!c.f)?[['nofile','Sans justificatif ('+list.filter(c=>!c.f).length+')']]:[]).map(([k,l])=>'<button class="btn small'+(costFilter===k?' primary':' ghost')+'" data-act="cost-filter" data-k="'+k+'">'+l+'</button>').join(' ')+'</span>'
-    +'<span class="tag">'+shown.length+' dépense'+(shown.length>1?'s':'')+' · <span class="amt">'+eur(tot,2)+'</span></span></div>';
 }
 /* ---------- suivi des loyers reçus : attendu (locataires du bien) contre virements lus sur les comptes ---------- */
 const RENT_GRACE=10; /* un loyer est en retard après le 10 du mois */
@@ -3799,24 +3833,7 @@ function rentalCard(i){
   const rent=num(i.rent), charges=chargesMonth(i), d='data-id="'+i.id+'"', tr=rentTrack(i), late=tr&&tr.tenants.some(x=>x.miss);
   let h='<div class="card"><h2>Loyers'+(tr?late?' <span class="pill n">En retard</span>':' <span class="pill">À jour</span>':'')+'</h2>'+kvl('Loyer par mois',rent>0?eur(rent,2):'—')+rentTrackBlock(i)+tenantBlock(i);
   const lines=i.charges||[];
-  const open=rentOpen===i.id;
-  h+='<div class="row"><button class="btn small" data-act="rent-open" '+d+'>'+(open?'Fermer le bilan':'Bilan de l’année')+'</button></div>';
-  if(open){
-    const now=todayStr().slice(0,4), years=[...new Set([now].concat((state.propCosts||[]).filter(c=>c.prop===i.id).map(c=>c.d.slice(0,4)),receivedIncomes().filter(r=>r.type==='rent').map(r=>r.date.slice(0,4))))].sort().reverse();
-    const year=years.includes(rentYearSel)?rentYearSel:now, y=rentalYear(i,year);
-    const row=(label,v,strong)=>'<tr><td class="name month">'+label+'</td><td class="r amt">'+(strong?'<strong class="'+cls(v)+'">'+sgn(v)+'</strong>':eur(v,2))+'</td></tr>';
-    h+='<div class="sub-panel"><div class="tabs"><span class="seg">'+years.map(x=>'<button class="btn small'+(x===year?' primary':' ghost')+'" data-act="rent-year" data-y="'+x+'">'+x+'</button>').join('')+'</span></div>'
-      +'<div class="tw"><table><tbody>'+row('Loyers reçus',y.got)+row(leaseOf(i)==='meuble'&&lmnpReel(i,year)?'Charges payées (déductibles au réel)':'Charges payées',y.spent)+row('Intérêts du prêt',y.interest)+(y.insurance?row('Assurance du prêt',y.insurance):'')+row('Résultat avant amortissement',y.result,true)+(y.works?'<tr><td class="name month muted">Travaux (amortis, non déduits cette année)</td><td class="r amt muted">'+eur(y.works,2)+'</td></tr>':'')+(y.furn?'<tr><td class="name month muted">Mobilier (amorti, non déduit cette année)</td><td class="r amt muted">'+eur(y.furn,2)+'</td></tr>':'')
-      +(()=>{ const cap=y.rows.reduce((t,r)=>t+r[1],0), cash=y.result-cap-y.works-y.furn;
-        return '<tr><td class="name month" style="padding-top:14px">Capital remboursé (dette en moins)</td><td class="r amt" style="padding-top:14px">'+eur(cap,2)+'</td></tr>'
-          +row('Cashflow de l’année (tout ce qui est sorti, capital compris)',cash,true)
-          +row('Patrimoine gagné (cashflow + capital remboursé'+(y.works||y.furn?' + travaux et mobilier':'')+')',cash+cap+y.works+y.furn,true); })()+'</tbody></table></div>'
-      +receiptList(i,y)+bankCostBlock(i,year)+'<div class="form" style="margin-top:12px"><label class="field">Date<input type="date" id="costDate" max="'+todayStr()+'" value="'+todayStr()+'"></label><label class="field">Type<select id="costKind">'+Object.keys(COST_KINDS).map(k=>'<option value="'+k+'">'+COST_KINDS[k]+'</option>').join('')+'</select></label><label class="field wide">Dépense payée<input type="text" id="costLabel" placeholder="ex. taxe foncière, réparation" autocomplete="off"></label><label class="field">Montant (€)<input type="text" inputmode="decimal" id="costAmount" class="amt" autocomplete="off"></label><label class="field">Justificatif (facultatif)<input type="file" id="costFile" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*"></label><button class="btn primary" data-act="cost-add" '+d+(costBusy?' disabled':'')+'>Ajouter</button></div>'
-      +(/^(Bilan |Création du bilan)/.test(rentMsg)?'':statusLine(rentMsg,true))+justifRow()
-      +(y.costs.length?costTools(y.costs)+'<ul class="bkps">'+sortCosts(y.costs).map(c=>'<li><span>'+esc(c.label)+'<small>'+dateFr(c.d)+'</small></span><select class="btn small" style="width:140px;flex:0 0 140px" data-costkind="'+c.id+'" aria-label="Type de dépense">'+Object.keys(COST_KINDS).map(k=>'<option value="'+k+'"'+(costKind(c)===k?' selected':'')+'>'+COST_KINDS[k]+'</option>').join('')+'</select><strong class="amt">'+eur(num(c.amount),2)+'</strong>'+(c.f?'<button class="btn small ghost" data-act="justif-open" data-p="'+esc(c.f)+'" title="'+esc(c.f)+'">📎 Voir</button>':(APP?((g=>g?'<button class="btn small" data-act="justif-link" data-c="'+c.id+'" data-p="'+esc(g)+'" title="Joindre ce fichier trouvé dans le dossier des justificatifs">📎 '+esc(g.split('/').pop())+' ?</button>':'')(justifGuess(c)))+'<label class="btn small ghost" style="cursor:pointer" title="Joindre un justificatif">📎 Joindre<input type="file" data-justif="'+c.id+'" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden></label>':''))+'<button class="btn small ghost danger" data-act="cost-del" data-c="'+c.id+'" aria-label="Supprimer la dépense">✕</button></li>').join('')+'</ul>':'')
-      +'<div class="row"><button class="btn small primary" data-act="rent-pdf" '+d+' data-y="'+year+'">Bilan '+year+' complet (PDF)</button><button class="btn small" data-act="rent-csv" '+d+' data-y="'+year+'">Exporter '+year+' (tableur)</button></div>'+(/^(Bilan |Création du bilan)/.test(rentMsg)?statusLine(rentMsg,true):'')+'</div>';
-  }
-  h+='</div><div class="card"><h2>Charges <small><span class="amt">'+eur(charges,2)+'</span> par mois</small></h2>';
+  h+='</div>'+receiptList(i,rentalYear(i,propYear(i)))+'<div class="card"><h2>Charges <small><span class="amt">'+eur(charges,2)+'</span> par mois</small></h2>';
   h+=lines.slice().sort((a,b)=>perMonth(b)-perMonth(a)).map(c=>{ const a='data-charge="'+i.id+'|'+c.id+'"', open=chgOpen===c.id; return '<button class="lr'+(open?' open':'')+'" data-act="chg-open" data-id="'+c.id+'" aria-expanded="'+open+'"><span class="mid"><b>'+(esc(c.label)||'Sans nom')+'</b><small>'+am(num(c.amount),2)+' '+EVERY[c.every||'monthly'].toLowerCase()+'</small></span><span class="v"><b class="amt">'+eur(perMonth(c),2)+'</b><small>par mois</small></span><span class="chev" aria-hidden="true">›</span></button>'
     +(open?'<div class="ldet"><div class="form"><label class="field">Charge<input type="text" '+a+' data-f="label" value="'+esc(c.label)+'"></label><label class="field">Montant (€)<input type="text" inputmode="decimal" class="n amt" '+a+' data-f="amount" value="'+esc(fmtIn(c.amount))+'" placeholder="0"></label><label class="field">Fréquence<select '+a+' data-f="every">'+Object.keys(EVERY).map(k=>'<option value="'+k+'"'+(c.every===k?' selected':'')+'>'+EVERY[k]+'</option>').join('')+'</select></label></div><div class="row"><button class="btn small primary" data-act="chg-open" data-id="'+c.id+'">Terminé</button><button class="btn small danger" data-act="chg-del" '+d+' data-c="'+c.id+'">Supprimer</button></div></div>':''); }).join('');
   h+='<div class="chips" style="margin-top:10px">'+COSTS.map(c=>'<button class="chip" data-act="chg-add" '+d+' data-name="'+c[0]+'" data-every="'+c[1]+'">+ '+c[0]+'</button>').join('')+'</div>';
@@ -5072,8 +5089,11 @@ document.addEventListener('click',e=>{
   else if(a==='tx-all'){ opsAll=!opsAll; render(); }
   else if(a==='chg-add') addCharge(b.dataset.id,b.dataset.name,b.dataset.every);
   else if(a==='chg-del'){ const i=state.items.find(x=>x.id===b.dataset.id); if(i&&confirm('Supprimer cette charge ?')){ i.charges=(i.charges||[]).filter(c=>c.id!==b.dataset.c); state.edited=true; save(); render(); } }
-  else if(a==='rent-open'){ rentOpen=rentOpen===b.dataset.id?'':b.dataset.id; rentMsg=''; render(); }
-  else if(a==='rent-year'){ rentYearSel=b.dataset.y; render(); }
+  else if(a==='cost-open'){ costOpen=costOpen===b.dataset.id?'':b.dataset.id; render(); }
+  else if(a==='cost-form'){ costForm=!costForm; rentMsg=''; render(); const e=$('#costLabel'); if(e) e.focus(); }
+  else if(a==='cost-all'){ costAll=!costAll; render(); }
+  else if(a==='rec-all'){ recAll=!recAll; render(); }
+  else if(a==='rent-year'){ rentYearSel=b.dataset.y; rentMsg=''; costAll=recAll=false; render(); }
   else if(a==='cost-add') addCost(b.dataset.id);
   else if(a==='sign-draw'){ signPad=b.dataset.p; signStrokes=[]; render(); }
   else if(a==='sign-clear'){ signStrokes=[]; signRedraw(); }
@@ -5136,8 +5156,8 @@ document.addEventListener('click',e=>{
   else if(a==='pos-sim'){ state.prefs.sale={id:b.dataset.id}; posTab='simu'; save(); render(); window.scrollTo(0,0); }
   else if(a==='pos-chart'){ chartSel.id=b.dataset.id; posTab='graph'; render(); window.scrollTo(0,0); }
   else if(a==='pos-refresh'){ b.disabled=true; b.textContent='Actualisation…'; Promise.allSettled([liveQuotes(false),refreshCrypto(true),refreshGold()]).then(()=>{ loadPerf(); render(); }); }
-  else if(a==='immo-sel'){ immoSel=b.dataset.id; immoEdit=''; render(); }
-  else if(a==='immo-tab'){ immoTab=b.dataset.v; render(); }
+  else if(a==='immo-sel'){ rentMsg=''; costAll=recAll=false; immoSel=b.dataset.id; immoEdit=''; render(); }
+  else if(a==='immo-tab'){ rentMsg=''; immoTab=b.dataset.v; render(); }
   else if(a==='immo-edit'){ immoEdit=immoEdit===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='loan-new'){ loanOpen=true; render(); const e=$('#loanName'); if(e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
   else if(a==='crypto-add') cryptoAdd();
