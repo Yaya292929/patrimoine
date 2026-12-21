@@ -1,6 +1,6 @@
 {
-  "version": "1.89",
-  "sha256": "74434e85c05eee7ccefbde19ea6b382219e17a097111619b798202c487131b58",
-  "signature": "M5Nl2pFy+mxtlDPPMWCSEwV3HP7O8BvJKReKBJ1L475B5kZhGP5IXMTOV7gAdiFJs0FiJpeCqciceJs0ASU4eF1Xt2b5o8D1VAXi4yUh2A6ktklWbC6oDSQpUjeh84yTck4b1upoGVZpy/vJ5ErajSTQSnI0tVLKOUrv+ek/KkLR8JiQJALVUaSVkS3Cpm36Pc75Mzjxncx6KGUDZdN+Wz7DU//xj2J8bH58mQwQrdtTfL0Vhl2Mm9tF8ddvxctvAr/+6Pa8gfLDBz+b88TOq5KBBck1mHhAwMfimnHwDIeNEj9RDOb/1pmH71AJPuz/LlAQqHSfcpnOJFVM81FhFz+yDN6jPrdPoWDNiP+yp1wJ4k8dCvN6YOEVu6zQ17MyQdoZuft3/lSF2fym14vkl50RshPC5SStLD8+SPW9kgPKTVkYAEMmrn1XVTKxrXArFGolMwzEvxZqfZ4YGBS5SGLqx2NoquZgoclLb9+jEqpNnxyvYg6mW1cSm+1ooauI",
-  "notes": "Téléphone : mot de passe oublié par e-mail, sans Google."
+  "version": "1.90",
+  "sha256": "733d5cc19215fd4dac9627d6dbb3617141e8ea92ce451253907ab135bd6ba51b",
+  "signature": "jhmJ1nq77XklLmhZFEGj07onYBO2YKozEDcLkC11fVrx739NER0y36wPmUh9xgzd+yzp8P3Uy4GadvHHkJn72j3kcPqAqi++rIwkI2O5+HE7au19EYGT8c3ryXQ9RjvBJhYRtMtnwBTANY21u9gV9hvO5sUjWbvKhCZHK2FJEuZo16PRlHPE6o+ddbZR0qEqNUVOgMRNNXrHegUjrMgwWO05WzZU8zIDyuGTZXCIT3Uk220fNxpnx0F2yfPDr3b03jhhAD+dCo8/VbGDnwu++u0Z8rfneGj+CCReLXlb4NN9nOGd21PUYxdy1zhh3+bwXEBaAWGAS6qVp9XkFu2b6znOaTxWElIeoThHFENMAgJWpfC+Js6/vkulXknoqCUYr6vHofhwNdTZke8oR2SIdRix4QFIwqls6XPih8a6+fZAxkTR0kZeHalkFnSaMfTL3Z7JoLbCzoX/Jou0qTLGQcgoxEUJbOXuzskfT2ChNIthnmtP4ErIPzGe//zrGwn2",
+  "notes": "Téléphone : réinitialisation du mot de passe par e-mail."
 }
