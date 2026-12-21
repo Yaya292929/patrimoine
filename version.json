@@ -1,6 +1,6 @@
 {
-  "version": "1.85",
-  "sha256": "98a3ad4e0b386c104ba1c5abd0a2e571d386657abb75e98e60ed94e58f6ece6c",
-  "signature": "RdbTyO2Go2oWEEVvIFMs7358wF3jfVJHdRSgUo87VCbTvU/Hws+EG8Wce7/g0oO+pC79wfuAcIJrp6nWyCIPNnXhaHrXtrEuSqU9iW5j6rAIvdEorP9alm2ft80sM7UEOf0YQSzWTf5mOhmZhL+BhfgCUDElW2g0towYRU6ciDEp8Kr0nun3qpIL3C8sk+3UqT+WHbmKAeH2my2dQW6JfjyUspAnDYjIYwwJW2T7EGggfhAXdBJoTYSDTbgE2kRBlLrZZQ1eD2KfE3d8ofemAvYn5khz/nfqJIKuwr1PXcHjSqVs4U6ylrrN6OsgrGGr1bPlO+72x9vJ+rfBD7fah8rgUV33z6Gj8jZtOEgh77MmYRWSrriir7EFDnRqyBv81M2eYjRebFtp+RxkmA5CjGgDB36YUDT2XEHT/NDgyOVcWZPZ5jKZfp//ug9EPHLDceAboJmkUfv6DpKrJEsgBtT/rx6UbC00qX2Gdykr1cD6fVNW/s8xHlqh7YYZxT+m",
-  "notes": "Connexion Google dans votre navigateur habituel, et « Rester connecté » sur téléphone"
+  "version": "1.86",
+  "sha256": "88d87e30efd3d7b792be268b8533ba53d7335c0c81b8cf2e9734fa8740f94ac0",
+  "signature": "bMo4wbqUwhxImOTu5XKCZireGWV5zUkzg3jJCZtMZxRy98fiEf9I80U92t79jm9moawqh+H92cQlxO7XwUlo3dy41RCh2XuPxWa1OqDz+GhkciSnS7PJlo0hSQhRRB7woYjqItQCEY3oOtQSUv7qVp181xrPrdLZwZfNLSoY/WgeO1+UAVxGJnoRAqTfjGbgZL8AsllDaAKkSDATxKXnZGjvErRQ+YV9dGxZjhc49f3pw7+HkZTgUWzLKRBnDA6xeI+RGErTptM5D8Ylj8HSbwyDZ77x4HzC15RkdWRvYege3YxGFECiuLMyi4jrAUhJaF9a6GwN/AaIp9eZBIHnff6pXunXvv2zYGDUo14JxnZ3449IY0QKkGwvA5O6ddUahh/4gLiNa6/GHxBXpHSjlDhQ7cWKN7mVl+nZU9pd0IzvtSgkrjAaDxim0J2tPsiq/cqxnXrnziES3reSrK5fmDJpII+jrZXiTHi8Vq05jAD1xRgZZMsyEVIL5+C0MNnY",
+  "notes": "Connexion par e-mail et mot de passe, en plus de Google"
 }
