@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.05', VERSION_DATE='2026-12-23';
+const VERSION='2.06', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -3626,13 +3626,6 @@ function insRow(i,t){
   const up=APP?'<label class="btn small ghost" style="cursor:pointer" title="Joindre l’attestation d’assurance du locataire">📎 '+(f0?'Remplacer':'Joindre l’attestation')+'<input type="file" data-tenantins="'+i.id+'|'+t.id+'" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden></label>':'';
   return '<tr><td colspan="8" style="padding-top:0;border-top:0"><div class="row" style="margin:0;align-items:center;gap:8px"><span class="muted" style="font-size:13px">Assurance habitation valable jusqu’au</span><input type="date" data-tenant="'+i.id+'|'+t.id+'|insTo" value="'+esc(t.insTo||'')+'" style="min-width:130px">'+tag+file+up+'</div></td></tr>';
 }
-async function attachIns(ref,file){
-  const [pid,tid]=ref.split('|'), i=state.items.find(x=>x.id===pid), t=i&&(i.tenants||[]).find(x=>x.id===tid); if(!t||!file) return;
-  if(APP&&t.name&&t.start) return attachTenantDoc(ref+'|ass',file); /* rangée dans le dossier du locataire */
-  insMsg='Copie de l’attestation…'; render();
-  try{ t.insFile=await uploadJustif(i,todayStr(),'Attestation assurance locataire '+(t.name||''),file); insMsg=''; state.edited=true; save(); }catch(e){ insMsg=e.message; }
-  render();
-}
 /* ---------- prix du marché avec les ventes réelles (DVF, données publiques) ---------- */
 const isHome=i=>i.cat==='immo'&&!/parking|garage|\bbox\b|\bcave\b|terrain/i.test(i.name||'');
 const isPark=i=>i.cat==='immo'&&/parking|garage|\bbox\b/i.test(i.name||'');
@@ -3936,12 +3929,13 @@ function justifGuess(c){
   const cands=justifFiles.filter(f=>!used.has(f)&&(f.indexOf(ym)>=0||f.indexOf(ym2)>=0)&&!/locataire/i.test(f)&&kind.test(f.split('/').pop())); /* jamais les pièces des locataires */
   if(!cands.length) return null;
   /* deux appels du même mois (appartement et parking) : le fichier « (1) » va à l'appartement, l'autre au parking, comme dans le classeur IMO */
-  const pick=cands.find(f=>parking?!/\(\d\)/.test(f):/\(\d\)/.test(f))||cands[0];
+  const own=cands.filter(f=>parking?!/appartement/i.test(f):!/parking/i.test(f.split('/').pop())), pick=own.find(f=>parking?!/\(\d\)/.test(f):/\(\d\)/.test(f))||own[0]||null;
   return pick;
 }
-async function uploadJustif(prop,d,label,file){
+async function uploadJustif(prop,c,file){
+  const d=c.d, label=c.label.replace(/ *\(appel du syndic\)/i,'')+(/copropri|syndic/i.test(c.label)?(/parking|garage|\bbox\b/i.test(prop.name)?' parking':' appartement'):'');
   if(file.size>25*1024*1024) throw new Error('Fichier trop gros (25 Mo au plus).');
-  const q='bien='+encodeURIComponent(prop.name.trim())+'&annee='+d.slice(0,4)+'&date='+d+'&libelle='+encodeURIComponent(label)+'&nom='+encodeURIComponent(file.name);
+  const q='bien='+encodeURIComponent(prop.name.trim())+'&annee='+d.slice(0,4)+'&date='+d+'&libelle='+encodeURIComponent(label)+'&genre='+costKind(c)+'&montant='+num(c.amount).toFixed(2)+'&nom='+encodeURIComponent(file.name);
   const r=await fetch('/justif/envoyer?'+q,{method:'POST',headers:{'X-App-Token':window.APP_TOKEN,'Content-Type':'application/octet-stream'},body:file});
   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erreur||('erreur '+r.status));
   return j.chemin;
@@ -3952,7 +3946,7 @@ async function addCost(id){
   const prop=state.items.find(i=>i.id===id); if(!prop||costBusy) return;
   const c={id:uid(),prop:id,d:d,label:label,amount:amount}, k=field('costKind'); if(k&&k!=='charge') c.k=k;
   if(file){ costBusy=true; rentMsg='Copie du justificatif…'; render();
-    try{ c.f=await uploadJustif(prop,d,label,file); }catch(e){ costBusy=false; rentMsg=e.message; render(); return; }
+    try{ c.f=await uploadJustif(prop,c,file); }catch(e){ costBusy=false; rentMsg=e.message; render(); return; }
     costBusy=false; }
   state.propCosts.push(c);
   rentMsg=''; rentYearSel=d.slice(0,4); clearFields(['costLabel','costAmount','costFile']); state.edited=true; save(); render();
@@ -3960,7 +3954,7 @@ async function addCost(id){
 async function attachJustif(costId,file){
   const c=(state.propCosts||[]).find(x=>x.id===costId), prop=c&&state.items.find(i=>i.id===c.prop); if(!c||!prop||!file) return;
   rentMsg='Copie du justificatif…'; render();
-  try{ c.f=await uploadJustif(prop,c.d,c.label,file); rentMsg=''; state.edited=true; save(); }catch(e){ rentMsg=e.message; }
+  try{ c.f=await uploadJustif(prop,c,file); rentMsg=''; state.edited=true; save(); }catch(e){ rentMsg=e.message; }
   render();
 }
 function justifRow(){
@@ -5338,7 +5332,7 @@ document.addEventListener('change',e=>{
   if(el.dataset.amyear){ amYear[el.dataset.amyear]=el.value; amOpen[el.dataset.amyear]=true; render(); return; }
   if(el.dataset.signfile){ signFromFile(el.files&&el.files[0]); el.value=''; return; }
   if(el.dataset.justif){ attachJustif(el.dataset.justif,el.files&&el.files[0]); return; }
-  if(el.dataset.tenantins){ attachIns(el.dataset.tenantins,el.files&&el.files[0]); return; }
+  if(el.dataset.tenantins){ attachTenantDoc(el.dataset.tenantins+'|ass',el.files&&el.files[0]); return; }
   if(el.dataset.tdoc){ attachTenantDoc(el.dataset.tdoc,el.files&&el.files[0]); return; }
   if(el.dataset.reel){ const i=state.items.find(x=>x.id===el.dataset.reel); if(i){ if(el.value) i.reelFrom=el.value; else delete i.reelFrom; state.edited=true; save(); render(); } return; }
   if(el.dataset.ploans){ const i=state.items.find(x=>x.id===el.dataset.ploans); if(i){ i.loans=[...document.querySelectorAll('input[data-ploans="'+i.id+'"]:checked')].map(x=>x.value); delete i.loan; state.edited=true; save(); render(); } return; }
