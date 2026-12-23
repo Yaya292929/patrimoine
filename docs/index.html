@@ -543,6 +543,8 @@ button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left
 @media(max-width:880px){#syncBtn{position:absolute;top:10px;right:14px;z-index:3}}
 .tag{overflow-wrap:anywhere}.dbtn{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 @container (max-width:560px){.lr.doc{flex-wrap:wrap}.lr.doc .mid{flex:1 1 60%}.lr.doc .dbtn{flex:1 1 100%;justify-content:flex-start;padding-left:46px}}
+.op-dot{stroke:var(--accent);stroke-width:2;fill:var(--text)}.op-dot.sell{stroke:var(--surface);fill:var(--neg)}
+.dot-key{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px var(--accent);margin:0 8px 0 2px}.dot-key.sell{background:var(--neg);box-shadow:none}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
@@ -617,7 +619,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='1.99', VERSION_DATE='2026-12-21';
+const VERSION='2.00', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1027,6 +1029,7 @@ function plotLines(box,o){
     s+='<path class="plot-line" style="stroke:'+c.color+'" d="'+path(c.values)+'"/>';
     const last=d[d.length-1]; s+=dot(c.color,n(X(x[last])),n(Y(c.values[last])));
   });
+  (o.marks||[]).forEach(m=>{ s+='<circle class="op-dot'+(m.sell?' sell':'')+'" r="'+(W<480?3.5:4.5)+'" cx="'+n(X(x[m.i]))+'" cy="'+n(Y(o.series[0].values[m.i]))+'"/>'; });
   s+='<g class="sim-hover" style="display:none"><line class="sim-cross" y1="'+T+'" y2="'+(H-B)+'"/>'+o.series.map(c=>dot(c.color,0,0)).join('')+'</g></svg><div class="sim-tip" hidden></div>';
   box.innerHTML=s;
   const svg=box.querySelector('svg'), hover=svg.querySelector('.sim-hover'), tip=box.querySelector('.sim-tip');
@@ -1685,13 +1688,15 @@ function opHistory(){
   if(!ops.length&&!histMsg) return '';
   const msg=histMsg?'<p class="note" role="status" style="margin:0 0 8px"><strong class="pos">'+esc(histMsg)+'</strong></p>':'', M=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   let year='', h='<div class="card" id="opHistory"><h2>Achats et ventes</h2>'+msg+(ops.length?'':'<p class="muted">Aucune opération.</p>');
-  ops.forEach(o=>{
+  const LAST=12, more=ops.length>LAST+3;
+  ops.forEach((o,k)=>{
+    if(more&&k===LAST){ year=''; h+='<details class="sim-table" style="margin-top:10px"'+(divMore.ops||ops.slice(LAST).some(x=>x.id===opPending)?' open':'')+' data-more="ops"><summary>Voir les '+(ops.length-LAST)+' plus anciennes</summary>'; }
     const y=o.date.slice(0,4), l=opLatent(o), g=o.gain!=null?{g:o.gain,t:'gain réalisé'}:l; if(y!==year){ year=y; h+='<div class="muted" style="margin:14px 0 6px;font-size:13px">'+y+'</div>'; }
     h+='<div class="phis"><span class="pday">'+o.date.slice(8)+'<small>'+M[+o.date.slice(5,7)-1]+'</small></span><span class="mid"><b>'+esc(o.name)+'</b><small>'+(o.type==='buy'?'Achat':'<strong>Vente</strong>')+' · <span class="amt">'+fmtIn(o.qty,8)+'</span> à <span class="amt">'+px(o.price)+'</span>'+(o.fees?' · frais <span class="amt">'+eur(o.fees,2)+'</span>':'')+'</small></span>'
       +'<span class="num" style="text-align:right"><b class="amt">'+eur(o.qty*o.price+(o.type==='buy'?1:-1)*(o.fees||0),2)+'</b>'+(g?'<small class="'+cls(g.g)+'"><span class="amt">'+sgn(g.g)+'</span>'+(g.p!=null?' · '+pct(g.p):'')+(g.t?' '+g.t:'')+'</small>':'')+'</span>'
       +'<button class="btn small ghost danger" data-act="op-undo" data-id="'+o.id+'" aria-label="Annuler l’opération" title="Annuler cette opération">✕</button></div>'+(opPending===o.id?opPanel(o):'');
   });
-  return h+'</div>';
+  return h+(more?'</details>':'')+'</div>';
 }
 
 /* Placements : lignes, graphique, simulation et historique, chacun dans son onglet */
@@ -2731,6 +2736,16 @@ function chartModel(){
   const pts=d&&d.points?d.points.map(([day,v])=>[day,gold?v/OZ:v]):null;
   return {lines:lines,it:it,d:d,gold:gold,unitTxt:unitTxt,pru:pru,pts:pts};
 }
+/* achats et ventes placés sur la courbe : { i : point le plus proche, ops, sell } ; un seul point quand plusieurs opérations tombent au même endroit */
+function chartOps(m){
+  const day=p=>p[0].slice(0,10), pts=m.pts, first=day(pts[0]), last=day(pts[pts.length-1]), at={};
+  (state.ops||[]).filter(o=>o.itemId===m.it.id&&o.date>=first&&Date.parse(o.date)-Date.parse(last)<=7*864e5).forEach(o=>{
+    let i=pts.findIndex(p=>day(p)>=o.date); if(i<0) i=pts.length-1; /* achat plus récent que le dernier cours */
+    if(i>0&&day(pts[i])>o.date&&Date.parse(o.date)-Date.parse(day(pts[i-1]))<Date.parse(day(pts[i]))-Date.parse(o.date)) i--;
+    const sell=o.type==='sell', k=i+(sell?'v':'a'); (at[k]=at[k]||{i:i,sell:sell,ops:[]}).ops.push(o);
+  });
+  return Object.values(at);
+}
 function priceCard(){
   const m=chartModel(); if(!m) return '';
   if(!m.d) setTimeout(()=>loadChart(chartKey(m.it),chartSel.rng),0);
@@ -2740,7 +2755,9 @@ function priceCard(){
   if(m.d.err||!m.pts||m.pts.length<2) return h+'<p class="muted">'+(chartSel.rng==='1d'||chartSel.rng==='5d'?'Pas de cours dans la journée pour ce placement (un seul cours par jour, comme les fonds) : choisissez 1 mois ou plus.':'Cours indisponible pour ce placement.')+'</p></div>';
   const first=m.pts[0][1], last=m.pts[m.pts.length-1][1], ch=first>0?last/first-1:0;
   h+='<div class="sim-legend"><span><i class="sim-key" style="background:var(--accent)"></i>Cours ('+m.unitTxt+') : <strong>'+px(last)+'</strong> <span class="'+cls(ch)+'">'+pct(ch)+'</span> sur la période</span>'
-    +(m.pru?'<span><i class="sim-key" style="background:var(--muted)"></i>Votre prix de revient : <strong>'+px(m.pru)+'</strong> <span class="'+cls(last-m.pru)+'">'+pct(last/m.pru-1)+'</span></span>':'')+'</div>';
+    +(m.pru?'<span><i class="sim-key" style="background:var(--muted)"></i>Votre prix de revient : <strong>'+px(m.pru)+'</strong> <span class="'+cls(last-m.pru)+'">'+pct(last/m.pru-1)+'</span></span>':'');
+  const marks=chartOps(m), count=sell=>marks.filter(k=>k.sell===sell).reduce((t,k)=>t+k.ops.length,0), buys=count(false), sales=count(true);
+  h+=(buys?'<span><i class="dot-key"></i>'+buys+' achat'+(buys>1?'s':'')+'</span>':'')+(sales?'<span><i class="dot-key sell"></i>'+sales+' vente'+(sales>1?'s':'')+'</span>':'')+'</div>';
   return h+'<div class="sim-plot" id="pricePlot"></div></div>';
 }
 function drawPrice(){
@@ -2751,8 +2768,9 @@ function drawPrice(){
   const series=[{color:'var(--accent)',values:m.pts.map(p=>p[1]),area:true}];
   const short=chartSel.rng==='1d'||chartSel.rng==='5d'; /* dans la journée : le prix de revient écraserait la courbe */
   if(m.pru&&!short) series.push({color:'var(--muted)',values:m.pts.map(()=>m.pru)});
-  plotLines(box,{x:x,series:series,ticks:ticks,free:true,aria:'Cours de '+m.it.name+'.',title:i=>m.pts[i][0].length>10?dateFr(m.pts[i][0].slice(0,10))+' à '+m.pts[i][0].slice(11,16):dateFr(m.pts[i][0]),
-    rows:i=>[['Cours',px(m.pts[i][1]),null]].concat(m.pru?[['Prix de revient',px(m.pru),null]]:[])});
+  const marks=chartOps(m), opRows=i=>marks.filter(k=>k.i===i).flatMap(k=>k.ops.map(o=>[(k.sell?'Vente':'Achat')+' du '+dateFr(o.date),fmtIn(o.qty,8)+' × '+px(o.price),k.sell?'var(--neg)':'var(--text)']));
+  plotLines(box,{x:x,series:series,marks:marks,ticks:ticks,free:true,aria:'Cours de '+m.it.name+'.',title:i=>m.pts[i][0].length>10?dateFr(m.pts[i][0].slice(0,10))+' à '+m.pts[i][0].slice(11,16):dateFr(m.pts[i][0]),
+    rows:i=>[['Cours',px(m.pts[i][1]),null]].concat(m.pru?[['Prix de revient',px(m.pru),null]]:[]).concat(opRows(i))});
 }
 
 /* ---------- enveloppe de chaque placement et type de location ---------- */
