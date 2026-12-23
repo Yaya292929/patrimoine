@@ -1,6 +1,6 @@
 {
-  "version": "2.11",
-  "sha256": "6bc695606761d92691334fa9258c960aaa18e9a4a60dc532a20523f8ed69a64c",
-  "signature": "G49l2gC2oHOApQFneZA4dGq6ZKiXVk1w39IBqQPpgsYpmiyJnuWPSnuSSeIQOfcvIx3FWDBrZlS85V+9byClG9wyIaZ9Ak8ylBi24JEvks4tZmbsaVfGb+5Ez26XtN69uGsp7RK38wGFVLfMmonQAsu5ViDG8MycQaUWOVr9bKgqfDyipeLNPE/4Hn6F3TwBl1bTDp9GcGp0DMlf45v4VCHpb89TWxVW+9OqApks/anDZATjjmLUBK1U46ASgP8eU+6pDOBq8MchBuzbR38oQC9OqSeCAUNOui2mEhvy391KjeMbPrbvrF0/DQlecgw2F5WKIzMrlBKHBhBj5aVIAQLxJRietgyYAY1h9vjGJ5dBIElQFX2mLWNZQT5KCk5w6xgwoA8nlNGex25MjCJX3maQATRwyKwy8WyfU5FVKGkFPSUGNmOmO8jUSD8hK3gMrBLu+fnUgWEo5/aJ4Kt2fdqba93LtH1OdVcXMv9L00p4GhNG1AJj2AmL9N4duza9",
-  "notes": "Actualités de vos placements et notifications sur PC et téléphone."
+  "version": "2.12",
+  "sha256": "fd69a8313ca5b72e914746425d5afc0094887bf1470b2013ea2bfdf93307da05",
+  "signature": "XOSlMENvwpJfLt+WP9YPJo66RJx+aYyYiSyXAgMBqf+mXDAQcpOwCZhKpj/uYTRQlZkx6px8X0fkZf8bBsm/c9iv2+nscvuj82yny14aE3XYymevhgXV0tCIHEo9WuW5eJtxuNEqgwiv0xHOXSvbXuNSKD1CgV8qS5Uq1g6IGAqscTID9fpcjVMl+GNHZsPKWj/sdFQKxcrH2LUq602GqlfRZMpy6kMroXAEu+6LW005AID6n3mq4p8D5rbyIwPRQJo7+Y0tde6gDAzJSZBHkrqFdzj3STrflc5QjYdF7e6B4RxTwHrR9SomhpOY1KcK09IL3GGb3vV9fh2A7lzlVtYhdQ6joQ4gSVnQsA+KGdcREhAOan0YSW5Q2ZJwqLvTFzcPUcIHTUc2LDbxflLVpNHWMvgVz+EH5Kd1AOkCV3XDc/3833jEWD2+bLfqCReBUaQdnSOR/ElRObBKS2Lvg+6Xkr9Zhr2ZFldFMZ3wPeNCysM9rhy/VNfwbpRvDHGq",
+  "notes": "Notifications des nouvelles opérations bancaires sur téléphone, même PC éteint."
 }
