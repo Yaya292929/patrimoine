@@ -1,6 +1,6 @@
 {
-  "version": "2.02",
-  "sha256": "3c9cd243a719d65295c1891968fc9e1eb9e4f29574dbe063feb69b5d2475934b",
-  "signature": "Q0DlXkDLN5kmAI5lcxaNY7y55NmCUow6NKZDyr9VrP/tmSazrW2KW7nfvujo5Rr5fN3E9bJpGQhSBrnlSvTSpGQCr406J58IqRnp1etmEgV5UJC1cOny4rKhzHXeNX5/9kbyL3rTNQRzEoza92HX5lgCEHMIvTDyaq8fv+JEkrpFFmQjKe/UKrUqI36qt8bAMu1mNGluR/5mOoN9urCoj2iBU+5QTY7AxthUejw6ATvxNRlj4jSq1k4BeJskkF7P65tu3Li8j+pXED+8A0+poUAPWnxs7TfyQHcSPZSmCTpzJVhVKxesG6k4N759olClfi6xEm108pJ1En2k2EV4sWBJpa0F3SS2aa6MWO/DmI7Ly49aVf4TzfJKv39kd//lQyJfIKURzsyvHREDUc6b2Ngam5RLvBfT33TjJzOFXxFh4duBjAZZsEmcS8qm3xRSlva1Ldby3eU+4cY3TMrxVYfq+NpaHRDFdhELxYOhplhOY325FtXb/H8uvfq9UF03",
-  "notes": "Logos dans l'historique des achats et ventes"
+  "version": "2.03",
+  "sha256": "48bd8a090545f144328487a1a05bb3df19040e554d0aaa7861a14f2e23c172a3",
+  "signature": "blQ2urulL5pg3pK6gb52usSSDHSl0e3sh7hspXXXTFIHvKTEBJ19MUmG2Z8rWMbXNAc8hBLZqwjaVUlvgkDs0f3mkh3Gk6+e5ZAUrrsiuiTKfqqgk0057Fmhwx+t101uZZtsCDEwu27/qzSK4Lpl2eLhiqyy4MPFmVZZKRFM5agIEVhk03c+aIYEfT8hs1o1zVFakSQORPxxDjiVShveDiz1nw/k9fJABErvobWpgWJAV/V9ChK3TeIMpL8I83+GQa2bA6bjjnQ9QutDWVxojEpXKiZEK0jU7TVwtvx12D/8TCqezc/IWP4zxsUjxhOfKluh5yMddJzgh7/pRsg8WYsVgZkIezEgD0nsCkioM0GI+eEqgRmVIqPXzVHAB52e1gTgPJIB7UGNQWuc8QyqUJYQDPmfkp2tutWz6ywBpveNJIm1IdL3HUd/iMVBAJNeft+/kgXQOAA63la1rGl4zYzpXFrwDSK9cwHQ48uI1hZ1zIJRgUUg+bOjuXnf6KHt",
+  "notes": "Pastilles d'achat plus visibles et montant total acheté sur le graphique"
 }
