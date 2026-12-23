@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.11', VERSION_DATE='2026-12-23';
+const VERSION='2.12', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1872,7 +1872,7 @@ async function notifyOps(before,synced){
   if(!fresh.length) return;
   const line=x=>(cat.get(x.i)==='rent'&&txHomeOf(x)?txHomeOf(x).name.trim():txName(x))+(state.prefs.hide?'':' '+(x.m>0?'+':'−')+eur(Math.abs(x.m),2)), rent=fresh.some(x=>cat.get(x.i)==='rent');
   const t=rent?'Loyer reçu':fresh.length===1?(fresh[0].m>0?'Argent reçu':'Nouvelle dépense'):fresh.length+' nouvelles opérations', l=(rent?fresh.slice().sort((a,b)=>(cat.get(b.i)==='rent')-(cat.get(a.i)==='rent')):fresh).slice(0,4).map(line); if(fresh.length>4) l[3]='et '+(fresh.length-3)+' autres';
-  await Promise.allSettled([toast(t,l),window.cloudNotify?window.cloudNotify(t,l.join('\n')):null]);
+  await Promise.allSettled([toast(t,l),window.cloudNotify&&!nOn('nBank')?window.cloudNotify(t,l.join('\n')):null]);
 }
 let pushSub=null, pushBusy=false, pushMsg='', pushSent='';
 const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
@@ -1884,8 +1884,17 @@ function pushBody(){
 async function pushPost(path,body){ const x=await apiPost(path,body), j=await x.json().catch(()=>({})); if(!x.ok||j.erreur) throw new Error(j.erreur||'relais injoignable'); return j; }
 async function pushSync(){
   if(!WEB||!pushCan()) return;
-  try{ const reg=await navigator.serviceWorker.ready; pushSub=Notification.permission==='granted'?await reg.pushManager.getSubscription():null; if(pushSub){ const b=pushBody(); if(b!==pushSent){ await pushPost('/alertes',b); pushSent=b; } } }catch(e){ pushMsg=e.message; }
+  try{ const reg=await navigator.serviceWorker.ready; pushSub=Notification.permission==='granted'?await reg.pushManager.getSubscription():null; if(pushSub){ const b=pushBody(); if(b!==pushSent){ await pushPost('/alertes',b); pushSent=b; } if(nOn('nBank')){ const k=bankBody(); if(k!==bankSent){ await pushPost('/alertes/banque',k); bankSent=k; } } } }catch(e){ pushMsg=e.message; }
   if(view==='data') render();
+}
+let bankSent='';
+function bankBody(){ return JSON.stringify({cles:linkedKeys(),cacher:!!state.prefs.hide,loyers:state.items.filter(i=>i.cat==='immo'&&num(i.rent)>0).map(i=>({n:i.name.trim(),m:num(i.rent)}))}); }
+/* lecture des banques par le relais, app fermée et PC éteint */
+async function bankAway(on){
+  if(pushBusy) return; if(on&&!confirm('Le relais gardera l’accès en lecture à vos comptes, chiffré. Vous pourrez l’effacer en décochant. Continuer ?')){ render(); return; }
+  pushBusy=true; pushMsg='';
+  try{ const b=on?bankBody():JSON.stringify({fin:true}); await pushPost('/alertes/banque',b); bankSent=on?b:''; state.prefs.nBank=on; if(on) state.prefs.nOps=true; state.edited=true; save(); }catch(e){ pushMsg=e.message; }
+  pushBusy=false; render(); pushSync();
 }
 async function pushSet(on){
   if(pushBusy) return; pushBusy=true; pushMsg='';
@@ -1896,7 +1905,7 @@ async function pushSet(on){
       pushSub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
       NOTIFS.forEach(([p])=>{ if(state.prefs[p]===undefined) state.prefs[p]=true; }); state.edited=true; save();
       const b=pushBody(); await pushPost('/alertes',b); pushSent=b;
-    }else if(pushSub){ await pushPost('/alertes',JSON.stringify({fin:pushSub.endpoint})); await pushSub.unsubscribe(); pushSub=null; pushSent=''; }
+    }else if(pushSub){ if(nOn('nBank')){ await pushPost('/alertes/banque',JSON.stringify({fin:true})); bankSent=''; state.prefs.nBank=false; state.edited=true; save(); } await pushPost('/alertes',JSON.stringify({fin:pushSub.endpoint})); await pushSub.unsubscribe(); pushSub=null; pushSent=''; }
   }catch(e){ pushMsg=e.message; if(on&&pushSub&&!pushSent){ pushSub.unsubscribe().catch(()=>{}); pushSub=null; } }
   pushBusy=false; render();
 }
@@ -1904,7 +1913,7 @@ function notifCard(){
   if(!APP) return '';
   let h='<div class="card"><h2>Notifications'+(WEB?pushSub?' <span class="badge ok">activées</span>':'':' <small>PC et téléphone</small>')+'</h2>';
   if(WEB&&!pushCan()) return h+'<p class="muted">Ce navigateur ne permet pas les notifications.</p></div>';
-  if(!WEB||pushSub) h+=NOTIFS.map(([k,l])=>'<label class="check"><input type="checkbox" data-pref="'+k+'"'+(nOn(k)?' checked':'')+'> '+l+(k==='nVar'?' <select class="btn small" data-nseuil aria-label="Variation sur la journée">'+[2,3,5,10].map(v=>'<option value="'+v+'"'+((num(state.prefs.nSeuil)||3)===v?' selected':'')+'>'+v+' %</option>').join('')+'</select>'+(WEB?'':' <span class="tag">téléphone seulement</span>'):'')+'</label>').join('');
+  if(!WEB||pushSub) h+=NOTIFS.map(([k,l])=>'<label class="check"><input type="checkbox" data-pref="'+k+'"'+(nOn(k)?' checked':'')+'> '+l+(k==='nVar'?' <select class="btn small" data-nseuil aria-label="Variation sur la journée">'+[2,3,5,10].map(v=>'<option value="'+v+'"'+((num(state.prefs.nSeuil)||3)===v?' selected':'')+'>'+v+' %</option>').join('')+'</select>'+(WEB?'':' <span class="tag">téléphone seulement</span>'):'')+'</label>'+(k==='nOps'&&WEB&&linkedKeys().length?'<label class="check" style="margin-left:26px"><input type="checkbox" data-nbank'+(nOn('nBank')?' checked':'')+(pushBusy?' disabled':'')+'> Même PC éteint <span class="tag">8 h, 12 h, 16 h et 20 h</span></label>':'')).join('');
   if(WEB) h+='<div class="row"><button class="btn'+(pushSub?'':' primary')+'" data-act="push" data-v="'+(pushSub?0:1)+'"'+(pushBusy?' disabled':'')+'>'+(pushSub?'Désactiver sur ce téléphone':'Activer sur ce téléphone')+'</button>'+(pushSub?'<button class="btn" data-act="push-test">Envoyer un essai</button>':'')+'</div>'+(pushSub?'':'<p class="tag" style="margin:10px 0 0">Le relais garde le nom de vos placements, sans aucun montant.</p>');
   return h+(pushMsg?'<p class="note" role="status">'+esc(pushMsg)+'</p>':'')+'</div>';
 }
@@ -1918,7 +1927,7 @@ async function loadNews(force){
   try{
     const j=await appGet('/actus?q='+encodeURIComponent(JSON.stringify(topics))), done=new Set(j.lus||[]);
     await translateNews(j.titres||[],old.l||[]);
-    const had=new Set((old.l||[]).map(x=>x.k)), urls=new Set((old.l||[]).map(x=>x.u)), fresh=(j.titres||[]).filter(x=>had.has(x.k)&&!urls.has(x.u)&&x.d>num(old.at)-6*3600e3);
+    const had=new Set((old.l||[]).map(x=>x.k)), urls=new Set((old.l||[]).flatMap(x=>[x.u,plain(x.t)])), fresh=(j.titres||[]).filter(x=>had.has(x.k)&&!urls.has(x.u)&&!urls.has(plain(x.t))&&x.d>num(old.at)-6*3600e3);
     /* un sujet non lu cette fois garde ses titres précédents */
     const keep=(old.l||[]).filter(x=>!done.has(x.k)&&(x.k===WG||topics.some(t=>t.n===x.k)));
     if(done.size){ state.news={at:Date.now(),k:topics.map(t=>t.n).join('|'),l:(j.titres||[]).concat(keep)}; save(); notifyNews(fresh); }
@@ -1937,7 +1946,7 @@ function newsCard(){
   return h+(list.length>12?'<div class="row"><button class="btn small" data-act="news-all">'+(newsAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>':'')+'</div>';
 }
 function openNews(u){
-  if(!/^https:\/\/(news\.google\.com|t\.me)\//.test(u)) return;
+  if(!/^https:\/\//.test(u)) return;
   const here=()=>window.open(u,'_blank','noopener'); if(!APP||WEB) here(); else appGet('/actus/ouvrir?u='+encodeURIComponent(u)).catch(here);
 }
 function viewBourse(t){
@@ -5619,6 +5628,7 @@ document.addEventListener('change',e=>{
   if(el.dataset.pdfPart){ const o=state.prefs.pdf=Object.assign({},state.prefs.pdf); o.parts=Object.assign(pdfParts(),{[el.dataset.pdfPart]:el.checked}); pdfMsg=''; save(); render(); return; }
   if(el.dataset.sort){ state.prefs[el.dataset.sort]=el.value; incAll=false; state.edited=true; save(); render(); return; }
   if(el.dataset.pref){ state.prefs[el.dataset.pref]=el.checked; state.edited=true; save(); render(); pushSync(); return; }
+  if(el.dataset.nbank!==undefined){ bankAway(el.checked); return; }
   if(el.dataset.nseuil!==undefined){ state.prefs.nSeuil=num(el.value); state.edited=true; save(); render(); pushSync(); return; }
   if(el.dataset.bud){ const l=(state.budget||[]).find(x=>x.id===el.dataset.bud); if(!l) return; const f=el.dataset.f; l[f]=f==='amount'?(el.value.trim()===''?undefined:num(el.value)):el.value; state.edited=true; save(); render(); return; }
   if(el.dataset.env){ const it=state.items.find(x=>x.id===el.dataset.env); if(it){ it.env=el.value; state.edited=true; save(); render(); } return; }
@@ -5680,7 +5690,7 @@ if(MAJ) autoUpdate();
 else if(!sealed) startTasks();
 /* application laissée ouverte : au changement de jour, tout est relu */
 let runDay=todayStr();
-if(APP&&!MAJ&&!WEB) setInterval(()=>{ if(!sealed){ loadNews(false); if(nOn('nOps')) loadOperations(false); } },5*60e3);
+if(APP&&!MAJ&&!WEB) setInterval(()=>{ if(!sealed){ loadNews(false); if(nOn('nOps')&&!nOn('nBank')) loadOperations(false); } },5*60e3);
 if(APP&&!MAJ) setInterval(()=>{ if(!sealed&&todayStr()!==runDay){ runDay=todayStr(); startTasks(); } },600000);
 /* Signe de vie : le programme reste ouvert tant qu’une fenêtre l’est ; la fermeture est signalée. */
 const WIN_ID = Math.random().toString(36).slice(2,10);
@@ -6030,9 +6040,10 @@ async function divs(s){
 let bank=null, bankKey=null, bankJwt=null;
 const u64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function bankOpen(){ if(!bank){ const d=await B.getBank(user.uid); if(!d) return null; bank=await open(key,user.uid+':banque',d); } return bank.app_id&&bank.pem?bank:null; }
+function bankDer(){ let der=un64(bank.pem.replace(/-----[^-]+-----|\s/g,'')); if(!/BEGIN PRIVATE KEY/.test(bank.pem)){ const len=n=>n<128?[n]:n<256?[129,n]:[130,n>>8,n&255], tlv=(t,c)=>[t,...len(c.length),...c]; der=new Uint8Array(tlv(48,[2,1,0,48,13,6,9,42,134,72,134,247,13,1,1,1,5,0,...tlv(4,[...der])])); } return der; }
 async function bankGet(path){
   if(!bankJwt||bankJwt.t<Date.now()){
-    if(!bankKey){ let der=un64(bank.pem.replace(/-----[^-]+-----|\s/g,'')); if(!/BEGIN PRIVATE KEY/.test(bank.pem)){ const len=n=>n<128?[n]:n<256?[129,n]:[130,n>>8,n&255], tlv=(t,c)=>[t,...len(c.length),...c]; der=new Uint8Array(tlv(48,[2,1,0,48,13,6,9,42,134,72,134,247,13,1,1,1,5,0,...tlv(4,[...der])])); }
+    if(!bankKey){ const der=bankDer();
       bankKey=await crypto.subtle.importKey('pkcs8',der,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']); }
     const t=Math.floor(Date.now()/1000), h=u64(enc.encode(JSON.stringify({typ:'JWT',alg:'RS256',kid:bank.app_id})))+'.'+u64(enc.encode(JSON.stringify({iss:'enablebanking.com',aud:'api.enablebanking.com',iat:t,exp:t+1800})));
     bankJwt={t:Date.now()+1500e3,v:h+'.'+u64(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',bankKey,enc.encode(h))))};
@@ -6083,6 +6094,8 @@ async function answer(path,q,opt){
     case '/actus': return j(await actus(JSON.parse(q.get('q')||'[]')));
     case '/alertes/cle': return j(await relay(path));
     case '/alertes': case '/alertes/essai': { const o=JSON.parse(opt.body); if(o.cours) o.cours=o.cours.map(c=>({...c,s:ysym(c.s)})); return j(await relay(path,{},JSON.stringify(o))); }
+    case '/alertes/banque': { const o=JSON.parse(opt.body); if(o.fin) return j(await relay(path,{},opt.body)); if(!await bankOpen()) return j({erreur:'Aucune banque reliée.'},400);
+      return j(await relay(path,{},JSON.stringify({app:bank.app_id,cle:u64(bankDer()),cacher:o.cacher,loyers:o.loyers,comptes:bank.sessions.filter(alive).flatMap(s=>s.comptes.filter(a=>o.cles.includes(a.cle)).map(a=>({uid:a.uid,fin:s.valide_jusqu_a||''})))}))); }
     case '/rappels-proteges': return j({ok:true});
     default: return j({erreur:'Disponible sur le PC.'},404);
   }
