@@ -509,7 +509,7 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 .prop button:hover{background:var(--soft)}.prop button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.prop .mid{flex:1;min-width:0}.prop b{display:block;overflow-wrap:anywhere}.prop small{display:block;font-size:13px;color:var(--muted)}.prop .num{text-align:right;white-space:nowrap}
 .card.hero .hero-strip.only{margin:0;border:0}
 .flow{display:flex;gap:4px;height:42px;margin:2px 0 14px}.flow i{min-width:4px;border-radius:9px}.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fx small{display:block;font-size:12.5px;color:var(--muted)}.fx b{font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fx .sq{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
-.kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
+.kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.real table{width:100%;border-collapse:collapse}.real td,.real th{padding:8px 0 8px 10px;font-variant-numeric:tabular-nums}.real td:first-child{padding-left:0}.real td.r{white-space:nowrap}.real .tot td{font-weight:650}.real .pill{margin-top:12px}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
 .pill{display:inline-block;padding:2px 10px;font-size:12.5px;font-weight:600;color:var(--pos);background:color-mix(in srgb,currentColor 15%,transparent);border-radius:99px}.pill.w{color:var(--warn)}.pill.n{color:var(--neg)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div{min-width:0;padding:15px 18px;background:var(--soft);border:1px solid transparent;border-radius:14px}.cmp>.best{border-color:var(--pos)}.cmp b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmp .nm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.cmp small{color:var(--muted);font-size:12.5px}
 .fold>summary{font-size:15px;font-weight:650;cursor:pointer}.fold[open]>summary{margin-bottom:14px}.fold>.card{margin:0;padding:0;background:none;border:0;box-shadow:none}.fold>.card>h2:first-child{display:none}
@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.09', VERSION_DATE='2026-12-23';
+const VERSION='2.10', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1169,12 +1169,40 @@ function viewPlan(){
 /* Immobilier : une fiche par bien */
 let immoSel='', immoTab='resume', immoEdit='', loanOpen=false;
 const propFlow=i=>{ const mine=loansOf(i), rent=num(i.rent), ch=chargesMonth(i), pay=mine.reduce((t,l)=>t+loanMonthly(l),0); return {mine:mine,rent:rent,ch:ch,pay:pay,flow:rent-ch-pay}; };
+/* ce qui a vraiment été reçu et payé sur les 12 derniers mois (mois en cours compris dès que son loyer est reçu), en moyenne par mois */
+function propReal(i){
+  const today=todayStr(), cur=today.slice(0,7), paid=+today.slice(8)>=25||rentalYear(i,cur.slice(0,4)).rents.some(r=>r.date.slice(0,7)===cur), now=paid?cur:addMonths(cur+'-01',-1).slice(0,7);
+  const from=addMonths(now+'-01',-11).slice(0,7), inW=d=>{ const m=String(d).slice(0,7); return m>=from&&m<=now&&String(d)<=today; };
+  const ys=[...new Set([from.slice(0,4),now.slice(0,4)])].map(y=>rentalYear(i,y)), all=k=>ys.flatMap(y=>y[k]);
+  const rents=all('rents').filter(r=>inW(r.date)), costs=all('costs').filter(c=>inW(c.d)), rows=all('rows').filter(r=>inW(r[0]));
+  if(!rents.length||!costs.length) return null; /* rien d'enregistré : pas de comparaison */
+  const first=[...rents.map(r=>r.date),...costs.map(c=>c.d),...rows.map(r=>r[0])].sort()[0].slice(0,7), n=monthsBetween(first,now);
+  const sum=(l,f)=>l.reduce((t,x)=>t+f(x),0), by={};
+  costs.forEach(c=>{ const k=costInvest(c)?'Meubles et travaux':costCat(c); by[k]=(by[k]||0)+num(c.amount); });
+  const rent=sum(rents,r=>num(r.amount)), pay=sum(rows,r=>r[1]+r[2]+r[3]), cap=sum(rows,r=>r[1]), cash=rent-pay-sum(costs,c=>num(c.amount));
+  const ten=tenantsOf(i).filter(t=>t.start), empty=ten.length?Array.from({length:n},(_,k)=>addMonths(first+'-01',k).slice(0,7)).filter(m=>m>=ten[0].start.slice(0,7)&&!ten.some(t=>t.start.slice(0,7)<=m&&(!t.end||t.end.slice(0,7)>=m))):[];
+  return {n:n,rent:rent,by:by,pay:pay,cap:cap,cash:cash,flow:cash/n,empty:empty};
+}
+function realCard(i,f,cap){
+  const x=propReal(i); if(!x) return '';
+  const plan={}; (i.charges||[]).forEach(c=>{ const k=costCat(c); plan[k]=(plan[k]||0)+perMonth(c); });
+  const keys=['Copropriété','Taxe foncière','Assurance propriétaire','Autres charges','Meubles et travaux'].filter(k=>plan[k]||x.by[k]);
+  const out=v=>Math.abs(v)<.5?'—':(v>0?'− ':'+ ')+eur(Math.abs(v)), row=(l,a,b,t,c)=>'<tr'+(c?' class="tot"':'')+'><td>'+l+'</td><td class="r amt muted">'+a+'</td><td class="r amt">'+b+'</td><td class="r amt">'+t+'</td></tr>';
+  const sg=(v,b)=>'<span class="'+cls(v)+'">'+sgn(v)+'</span>';
+  return '<div class="card real"><h2>Prévu et réel <small>par mois</small></h2><table><thead><tr><th></th><th class="r">Prévu</th><th class="r">Réel</th><th class="r">Sur '+x.n+' mois</th></tr></thead><tbody>'
+    +row('Loyers',eur(f.rent),eur(x.rent/x.n),eur(x.rent))
+    +keys.map(k=>row(k,out(plan[k]||0),out((x.by[k]||0)/x.n),out(x.by[k]||0))).join('')
+    +(f.pay||x.pay?row('Prêt',out(f.pay),out(x.pay/x.n),out(x.pay)):'')
+    +row('Il reste',sgn(f.flow),sg(x.flow),sg(x.cash),1)
+    +(x.cap>0?row('Avec le prêt remboursé',sgn(f.flow+cap),sg(x.flow+x.cap/x.n),sg(x.cash+x.cap)):'')+'</tbody></table>'
+    +(x.empty.length?'<span class="pill w">Sans locataire : '+x.empty.map(m=>monthName(m).toLowerCase()).join(', ')+'</span>':'')+'</div>';
+}
 function viewImmo(t){
   const props=state.items.filter(i=>i.cat==='immo'), pv=t.byCat.immo, ld=t.byCat.loan, i=props.find(x=>x.id===immoSel)||props[0]||null;
   let h='<div class="card hero"><div class="hero-strip only"><div><span>Valeur des biens</span><b class="amt">'+eur(pv)+'</b></div><div><span>Reste à rembourser</span><b class="amt">'+eur(ld)+'</b></div><div><span>Valeur nette</span><b class="amt '+cls(pv-ld)+'">'+eur(pv-ld)+'</b></div><div><span>Endettement</span><b>'+(pv>0?(ld/pv*100).toFixed(0)+' %':'—')+'</b></div></div></div>';
   if(!i) return h+'<div class="card"><h2>Biens immobiliers</h2><p class="muted">Aucun bien.</p><div class="row">'+addBtn('immo','Ajouter un bien')+'</div></div>'+loansSection(null);
-  h+='<div class="prop">'+props.map(x=>{ const f=propFlow(x); return '<button data-act="immo-sel" data-id="'+x.id+'" aria-pressed="'+(x===i)+'"><span class="pico" style="--c:var(--c-immo)">'+(isPark(x)?'P':icon('building'))+'</span><span class="mid"><b>'+(esc(String(x.name||'').trim())||'Sans nom')+'</b><small><span class="amt">'+eur(num(x.value))+'</span>'+(f.rent>0?' · loyer <span class="amt">'+eur(f.rent)+'</span>':'')+'</small></span>'
-    +(f.rent>0||f.ch>0||f.pay>0?'<span class="num"><b class="amt '+cls(f.flow)+'">'+sgn(f.flow)+'</b><small>par mois</small></span>':'')+'</button>'; }).join('')+'</div>';
+  h+='<div class="prop">'+props.map(x=>{ const f=propFlow(x), real=propReal(x); return '<button data-act="immo-sel" data-id="'+x.id+'" aria-pressed="'+(x===i)+'"><span class="pico" style="--c:var(--c-immo)">'+(isPark(x)?'P':icon('building'))+'</span><span class="mid"><b>'+(esc(String(x.name||'').trim())||'Sans nom')+'</b><small><span class="amt">'+eur(num(x.value))+'</span>'+(f.rent>0?' · loyer <span class="amt">'+eur(f.rent)+'</span>':'')+'</small></span>'
+    +(f.rent>0||f.ch>0||f.pay>0?'<span class="num"><b class="amt '+cls(f.flow)+'">'+sgn(f.flow)+'</b><small>'+(real?'réel <span class="amt '+cls(real.flow)+'">'+sgn(real.flow)+'</span>':'par mois')+'</small></span>':'')+'</button>'; }).join('')+'</div>';
   const tabs=[['resume','Résumé'],['loyers','Loyers'],['bilan','Bilan']].concat(num(i.rent)>0?[['impots','Impôts']]:[],[['pret','Prêt']]), cur=tabs.some(x=>x[0]===immoTab)?immoTab:'resume';
   h+=pageTabs('immo-tab',tabs,cur);
   if(cur==='loyers') return h+rentalCard(i);
@@ -1195,12 +1223,12 @@ function propSummary(i){
   }
   if(f.rent>0||f.ch>0||f.pay>0){
     const c=(l,x,col,cl)=>'<div><small>'+(col?'<i class="sq" style="background:'+col+'"></i>':'')+l+'</small><b class="amt '+(cl||'')+'">'+x+'</b></div>';
-    h+='<div class="card"><h2>Chaque mois</h2><div class="flow" aria-hidden="true">'+[[f.ch,'var(--c-or)'],[f.pay,'var(--c-immo)'],[Math.max(0,f.flow),'var(--pos)']].map(x=>x[0]>0?'<i style="flex:'+x[0]+';background:'+x[1]+'"></i>':'').join('')+'</div><div class="fx">'
-      +c('Loyer',eur(f.rent,2))+c('Charges',f.ch>0?'− '+eur(f.ch,2):'aucune','var(--c-or)')+c(f.mine.length>1?'Prêts':'Prêt',f.pay>0?'− '+eur(f.pay,2):'aucun','var(--c-immo)')+c(f.flow<0?'À ajouter':'Il reste',sgn(f.flow),f.flow<0?'':'var(--pos)',cls(f.flow))+'</div></div>';
+    h+='<div class="card"><h2>Chaque mois <small>prévu</small></h2><div class="flow" aria-hidden="true">'+[[f.ch,'var(--c-or)'],[f.pay,'var(--c-immo)'],[Math.max(0,f.flow),'var(--pos)']].map(x=>x[0]>0?'<i style="flex:'+x[0]+';background:'+x[1]+'"></i>':'').join('')+'</div><div class="fx">'
+      +c('Loyer',eur(f.rent,2))+c('Charges',f.ch>0?'− '+eur(f.ch,2):'aucune','var(--c-or)')+c(f.mine.length>1?'Prêts':'Prêt',f.pay>0?'− '+eur(f.pay,2):'aucun','var(--c-immo)')+c(f.flow<0?'À ajouter':'Il reste',sgn(f.flow),f.flow<0?'':'var(--pos)',cls(f.flow))+'</div></div>'+realCard(i,f,cap);
   }
   const ad=isHome(i)||isPark(i)?dvfAddr(i):null, st=APP&&ad&&dvfData[ad.key]?dvfStats(i):null, gap=st&&st.est&&v?v-st.est:0;
   h+='<div class="grid g2" style="margin-bottom:16px">';
-  if(f.rent>0||f.pay>0) h+='<div class="card"><h2>Patrimoine gagné</h2>'+kvl('Reste chaque mois',sgn(f.flow),cls(f.flow))+kvl('Capital remboursé par mois',cap>0?sgn(cap):'—')+kvl('Gagné par mois',sgn(f.flow+cap),cls(f.flow+cap),1)+kvl('Gagné par an',sgn((f.flow+cap)*12),cls(f.flow+cap))+'<div class="tag">Sans compter la hausse ou la baisse du prix du bien'+(capY>0?' · <span class="amt">'+eur(capY)+'</span> de dette en moins sur '+y:'')+'</div></div>';
+  if(f.rent>0||f.pay>0) h+='<div class="card"><h2>Patrimoine gagné <small>prévu</small></h2>'+kvl('Reste chaque mois',sgn(f.flow),cls(f.flow))+kvl('Capital remboursé par mois',cap>0?sgn(cap):'—')+kvl('Gagné par mois',sgn(f.flow+cap),cls(f.flow+cap),1)+kvl('Gagné par an',sgn((f.flow+cap)*12),cls(f.flow+cap))+'<div class="tag">Sans compter la hausse ou la baisse du prix du bien'+(capY>0?' · <span class="amt">'+eur(capY)+'</span> de dette en moins sur '+y:'')+'</div></div>';
   h+='<div class="card"><h2>Valeur du bien'+(immoEdit===i.id?'':'<button class="link" data-act="immo-edit" data-id="'+i.id+'">Modifier</button>')+'</h2>'+kvl('Dans l’app',v>0?eur(v):'—')+(buy>0?kvl('Prix d’achat'+(w>0?', travaux compris':''),eur(buy))+kvl('Plus-value',sgn(v-buy),cls(v-buy)):'')
     +(st&&st.est?kvl('Prix du marché estimé',eur(st.est))+(Math.abs(gap)>=v*.05?'<span class="pill w">'+(gap>0?'Au-dessus':'En dessous')+' du marché de <span class="amt">'+eur(Math.abs(gap))+'</span></span>':''):'')+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></div>';
   if(f.rent>0) h+='<div class="card"><h2>Rendement</h2><div class="fx"><div><small>Brut</small><b>'+yt(f.rent)+'</b></div><div><small>Net de charges</small><b>'+yt(f.rent-f.ch)+'</b></div><div><small>Location</small><b>'+(leaseOf(i)==='meuble'?'Meublée':'Nue')+'</b></div></div></div>';
