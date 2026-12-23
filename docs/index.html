@@ -391,7 +391,7 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 .sim-key{display:inline-block;width:14px;height:3px;margin-right:7px;vertical-align:middle;border-radius:2px}
 .sim-plot{position:relative;height:240px;margin-top:8px}
 .sim-plot svg{display:block;width:100%;height:240px;touch-action:pan-y}
-.sim-plot.inc,.sim-plot.inc svg{height:210px}
+.sim-plot.inc,.sim-plot.inc svg{height:210px}.sim-plot.tall,.sim-plot.tall svg{height:300px}
 .sim-plot svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sim-grid{stroke:var(--border);stroke-width:1}
 .sim-ax{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
@@ -544,6 +544,7 @@ button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left
 .tag{overflow-wrap:anywhere}.dbtn{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 @container (max-width:560px){.lr.doc{flex-wrap:wrap}.lr.doc .mid{flex:1 1 60%}.lr.doc .dbtn{flex:1 1 100%;justify-content:flex-start;padding-left:46px}}
 .op-dot{stroke:var(--surface);stroke-width:1.5;fill:#ffb020}.op-dot.sell{fill:var(--neg)}
+.op-pill rect{fill:#ffb020;stroke:var(--surface);stroke-width:1.5}.op-pill text{fill:#1c1300;font-size:11.5px;font-weight:700}.op-pill.sell rect{fill:var(--neg)}.op-pill line{stroke:#ffb020;stroke-width:1;opacity:.7}.op-pill.sell line{stroke:var(--neg)}.op-pill{pointer-events:none}
 .dot-key{display:inline-block;width:13px;height:13px;border-radius:50%;background:#ffb020;margin:0 7px 0 0;vertical-align:-1.5px}.dot-key.sell{background:var(--neg)}
 .inv>summary{cursor:pointer;list-style:none}.inv>summary::-webkit-details-marker{display:none}.inv>summary .mid>b::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 3px 9px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.inv[open]>summary .mid>b::after{transform:rotate(-135deg);margin-bottom:-1px}
 .inv>button.lr{width:calc(100% - 16px);margin-left:16px;font:inherit;color:inherit;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer}
@@ -622,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.03', VERSION_DATE='2026-12-23';
+const VERSION='2.04', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1006,7 +1007,8 @@ function budgetTable(type){
 /* ---------- graphique à courbes (repères, survol et clavier) ---------- */
 function plotLines(box,o){
   const x=o.x; if(!box||x.length<2) return;
-  const W=Math.max(240,box.clientWidth), H=240, L=o.free?72:62, R=12, T=18, B=26, x0=x[0], x1=x[x.length-1];
+  box.classList.toggle('tall',!!(o.marks&&o.marks.length));
+  const W=Math.max(240,box.clientWidth), H=o.marks&&o.marks.length?300:240, L=o.free?72:62, R=12, T=o.marks&&o.marks.length?70:18, B=26, x0=x[0], x1=x[x.length-1];
   const all=o.series.flatMap(s=>s.values.filter(v=>v!=null));
   let lo=0, hi=Math.max(1,...all);
   if(o.free){ /* l'axe suit les valeurs, sans forcer le zéro */
@@ -1032,9 +1034,29 @@ function plotLines(box,o){
     s+='<path class="plot-line" style="stroke:'+c.color+'" d="'+path(c.values)+'"/>';
     const last=d[d.length-1]; s+=dot(c.color,n(X(x[last])),n(Y(c.values[last])));
   });
-  /* pastilles : grandes, réduites quand elles sont serrées pour laisser voir la courbe */
-  const mx=(o.marks||[]).map(m=>X(x[m.i])).sort((a,b)=>a-b), gap=mx.length>1?(mx[mx.length-1]-mx[0])/(mx.length-1):99, mr=Math.max(W<480?4:5,Math.min(W<480?7:8,gap*.6)).toFixed(1);
+  /* un point par achat, et une pastille avec son montant ; serrées, elles s'étagent ; s'il n'y a plus de place, les plus proches s'additionnent */
+  const mr=W<480?3.5:4.5;
+  const cw=W<480?6:6.6, ph=W<480?18:20, line=x.map((v,q)=>[X(v),o.series[0].values[q]]).filter(z=>z[1]!=null).map(z=>[z[0],Y(z[1])]);
+  const fit=p=>{ p.t=eur(p.sum); p.w=p.t.length*cw+12; p.c=Math.min(W-2-p.w/2,Math.max(L+p.w/2,(p.a+p.b)/2)); return p; };
+  let pills=(o.marks||[]).filter(m=>m.sum>0).sort((a,b)=>a.i-b.i).map(m=>{ const px_=X(x[m.i]); return fit({a:px_,b:px_,sum:m.sum,sell:m.sell,at:[[px_,Y(o.series[0].values[m.i])]]}); });
+  for(;;){
+    let bad=null; const put=[];
+    for(const p of pills){ /* au-dessus de la courbe pour un achat, en dessous pour une vente */
+      const ys=line.filter(z=>z[0]>=p.c-p.w/2-2&&z[0]<=p.c+p.w/2+2).concat(p.at).map(z=>z[1]), up=p.sell?1:-1; p.y=p.sell?Math.max(...ys)+ph:Math.min(...ys)-ph;
+      const hit=()=>put.some(q=>Math.abs(q.c-p.c)<(q.w+p.w)/2+2&&Math.abs(q.y-p.y)<ph+2);
+      const y0=p.y; while(hit()) p.y+=up*2;
+      if(p.y<ph/2+1||p.y>H-B-ph/2||Math.abs(p.y-y0)>(W<480?3:4)*(ph+3)){ bad=p; break; }
+      put.push(p);
+    }
+    if(!bad) break;
+    let k=-1, best=1e9; for(let q=1;q<pills.length;q++) if(pills[q].sell===bad.sell&&pills[q-1].sell===bad.sell){ const d=pills[q].a-pills[q-1].b+(pills[q].b-pills[q-1].a)*.5+Math.abs(pills[q].c-bad.c)*.3; if(d<best){ best=d; k=q; } }
+    if(k<0){ pills=pills.filter(p=>p!==bad); continue; }
+    const u=pills[k-1], v=pills[k]; pills.splice(k-1,2,fit({a:u.a,b:v.b,sum:u.sum+v.sum,sell:u.sell,at:u.at.concat(v.at)}));
+  }
+  const cl=p=>'<g class="op-pill'+(p.sell?' sell':'')+'">';
+  s+=pills.map(p=>cl(p)+p.at.map(d=>'<line x1="'+n(p.c)+'" y1="'+n(p.y)+'" x2="'+n(d[0])+'" y2="'+n(d[1])+'"/>').join('')+'</g>').join('');
   (o.marks||[]).forEach(m=>{ s+='<circle class="op-dot'+(m.sell?' sell':'')+'" r="'+mr+'" cx="'+n(X(x[m.i]))+'" cy="'+n(Y(o.series[0].values[m.i]))+'"/>'; });
+  s+=pills.map(p=>cl(p)+'<rect x="'+n(p.c-p.w/2)+'" y="'+n(p.y-ph/2)+'" width="'+n(p.w)+'" height="'+ph+'" rx="'+ph/2+'"/><text class="amt" x="'+n(p.c)+'" y="'+n(p.y+4)+'" text-anchor="middle"'+(W<480?' style="font-size:10.5px"':'')+'>'+p.t+'</text></g>').join('');
   s+='<g class="sim-hover" style="display:none"><line class="sim-cross" y1="'+T+'" y2="'+(H-B)+'"/>'+o.series.map(c=>dot(c.color,0,0)).join('')+'</g></svg><div class="sim-tip" hidden></div>';
   box.innerHTML=s;
   const svg=box.querySelector('svg'), hover=svg.querySelector('.sim-hover'), tip=box.querySelector('.sim-tip');
@@ -2783,7 +2805,7 @@ function chartOps(m){
     if(i>0&&day(pts[i])>o.date&&Date.parse(o.date)-Date.parse(day(pts[i-1]))<Date.parse(day(pts[i]))-Date.parse(o.date)) i--;
     const sell=o.type==='sell', k=i+(sell?'v':'a'); (at[k]=at[k]||{i:i,sell:sell,ops:[]}).ops.push(o);
   });
-  return Object.values(at);
+  return Object.values(at).map(k=>Object.assign(k,{sum:k.ops.reduce((t,o)=>t+opTotal(o),0)}));
 }
 function priceCard(){
   const m=chartModel(); if(!m) return '';
