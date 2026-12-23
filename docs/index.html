@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivi de patrimoine</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bea'/%3E%3Crect x='14' y='34' width='9' height='16' rx='2' fill='white'/%3E%3Crect x='28' y='24' width='9' height='26' rx='2' fill='white'/%3E%3Crect x='42' y='13' width='9' height='37' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6b4f'/%3E%3Cpath d='M20.5 49V18H33a10.5 10.5 0 0 1 0 21H30.5' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='43.5' cy='48.5' r='5' fill='%23f4c95d'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f5f6f9; --surface:#ffffff; --soft:#f3f5f9; --hover:#ebeef5; --raised:#ffffff; --text:#151b27; --muted:#626c82; --border:#e5e8ef;
@@ -553,7 +553,7 @@ button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1116"><meta name="robots" content="noindex">
 </head>
 <body class="web gate">
-<div id="gate"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><rect x="14" y="34" width="9" height="16" rx="2.5" fill="#fff"/><rect x="28" y="24" width="9" height="26" rx="2.5" fill="#fff"/><rect x="42" y="13" width="9" height="37" rx="2.5" fill="#fff"/></svg><h1>Patrimoine</h1><div id="gateBox"></div></div>
+<div id="gate"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><path d="M20.5 49V18H33a10.5 10.5 0 0 1 0 21H30.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="48.5" r="5" fill="#f4c95d"/></svg><h1>Patrimoine</h1><div id="gateBox"></div></div>
 <script>
 window.cloudPaint=function(){
   var i=window.cloudInfo, b=document.getElementById('gateBox'); if(!b) return;
@@ -574,7 +574,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:') navigator.service
 
 <div class="app">
 <aside class="side">
-  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><rect x="14" y="34" width="9" height="16" rx="2.5" fill="#fff"/><rect x="28" y="24" width="9" height="26" rx="2.5" fill="#fff"/><rect x="42" y="13" width="9" height="37" rx="2.5" fill="#fff"/></svg><span>Patrimoine</span></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><path d="M20.5 49V18H33a10.5 10.5 0 0 1 0 21H30.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="48.5" r="5" fill="#f4c95d"/></svg><span>Patrimoine</span></div>
   <nav id="nav" aria-label="Sections"></nav>
   <div class="side-foot">
     <button class="side-btn" data-act="lock" id="lockBtn" hidden></button>
@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.07', VERSION_DATE='2026-12-23';
+const VERSION='2.08', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -4448,7 +4448,7 @@ function pdfCard(){
 let lockMsg='', lockBusy=false, pwMsg='', pwErr=false, pwBusy=false;
 let backups=null, backupsBusy=false, backupsAll=false, dataMsg='', dataErr=false, pendingFile=null; /* fichier protégé en attente de son mot de passe */
 const statusLine=(msg,err)=>msg?'<p class="note" role="status"><strong class="'+(err?'neg':'pos')+'">'+esc(msg)+'</strong></p>':'';
-const LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><rect x="14" y="34" width="9" height="16" rx="2.5" fill="#fff"/><rect x="28" y="24" width="9" height="26" rx="2.5" fill="#fff"/><rect x="42" y="13" width="9" height="37" rx="2.5" fill="#fff"/></svg>';
+const LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" style="fill:var(--hero)"/><path d="M20.5 49V18H33a10.5 10.5 0 0 1 0 21H30.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="48.5" r="5" fill="#f4c95d"/></svg>';
 function lockScreen(){
   return '<div class="card lock">'+LOGO+'<h2>Patrimoine</h2><label class="field">Mot de passe<input type="password" id="lockPw" autocomplete="current-password"></label>'
     +'<button class="btn primary" data-act="unlock"'+(lockBusy?' disabled':'')+'>'+(lockBusy?'Ouverture…':'Déverrouiller')+'</button>'+statusLine(lockMsg,true)+'</div>';
