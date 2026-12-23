@@ -1,6 +1,6 @@
 {
-  "version": "2.13",
-  "sha256": "443203958c93eb0bb3e6c3b5065b8cd904c7fae1f096e040c89dff59dac3e9b7",
-  "signature": "nZmumM6FXUPRjASVXdN+MEa/HPle6zyEuUGtzOVZzT07KKdCj+MUn8zArq9nuFlo0bHpk/1KTQPFNDiA1pfrSrh9xjl0I1dBp+nf8FZoVzwh23b1PPrksXtSDwrenW4ZJWs26/MTPOWF0cfcLKUjlEjNCq0G9XZfxgRpasoXnYbI0RdITFlYIl8IIMZLaMuA9bHfXC62Gyo3P9LM/zGQcNAloKZg2CfB0LG52pIdZvtImw2+eRYqMkFV3hrmj0GzQ4rv52dqjDETWz6fl8YdFAWSo9TwhlkzFoE1hPjh/BUWy2xM4ONrHNBnPNyz5y/RcGumU0Vsdh6P5tClD09a0lYoXLJ33rXMilDbN9GpUBqLEIoVBcB16TU4rZbzH1VslKSFTFDaQ/TMnpmXfYpyD7teOdaiDz5R0xb01VnAj6HgIdrmuJwb8k5vClM/jbw9QaDTY7jtSq4m8kobloe9c4MZWiJjOyUaLtoWdlVy6o+nl+sQBhQNeY7nLJTebVbO",
-  "notes": "Alertes sur téléphone : loyer en retard, prélèvement en hausse, solde bas et résumé du dimanche."
+  "version": "2.14",
+  "sha256": "6e41ba75efa10ef257b86b7169abdfcfe527710e083b86ec984264fc8fddc463",
+  "signature": "F92GmMC3DMQc/L2vFzzKcdn7vynDyAc/oAAXyjoJl8MB+1L+unTNBAqaXErEyuHYSyv/Q8vxyUcola+y7zvRoXg6Gx3m7OR2IbVOSLBEqVeKSvncqOBBJfX7p39q00Gt1h7+L3haWqkC9l9QBrRql7ORu9+ZhiLuLQQuKBlTUxq/3/m810Cw/G40vU+Q0PlSjMDpG2d2j0+cujjQzgE+Ey1Y1EaEulIHRl+xd2fccsekOgDB+48YixN+F7ECJ2XzztZqUaNnjAPzowoDOUGOWefggpJbhJTjmpWGLTfOLnbo7PydgY2a0TTN0FshIwlO4+W/xeBifNe9QCuc2kkfWXZHf05D2ymkS46pGrvUecx+lZLxNOx/ZRuaHhl6M1qCkz2HS17AU0fegaDuarOCaDNT3ch66BTfz2iY13cZ8ybuzp/O6xTrvWRKQmQIH4VSMGdLCFlThaLoyRMyTTCIiYkGbYGFw/7qt9HBv4HQ2vrzy0olBBEzUnKBDMoLackY",
+  "notes": "Solde prévu à la fin du mois par compte, simulateur d'achat d'un bien, alertes de prix sur téléphone."
 }
