@@ -1,6 +1,6 @@
 {
-  "version": "2.05",
-  "sha256": "2648844800c091f58c0f5f52bd2672c36e0c93b24bcb49ee64ea5e261f501751",
-  "signature": "j/7zy5hD5Zk2EMubu8n9prgbiLSxqcq1Rp7951ZlzymUT5wX9nNxnUEpJpPQOgHcU8pqtLfwnUEHrRg1ylIRPZ0vgF82NnFoAkpI9cLpIsQ1QFjivnQyMHw+8NppxG2VOjz0JwobEQJBOXpcQzGZIFgpFyNKcOV+sFwbusT4UHJwp/4LeVVbICxmeuUVdBW+ElVzaPU2IqDnJfvbAnmqCc3zpQaWUtIRcBouLTP00uk7QEaZdYDeX2pTwWRcbOT0vhqJu0ncEIX+2xjRzlrK+587yoEFz4e38HAQNVyDEOHZ7gPp4dxzqmcY37WzoWJY0QdcpiM5SaonEKEsQGlmLQMYN4xr5OgLJ01QBzF4W2+bTOsF9MdXWjL0RVQnmJqvxFnE6bohGBT7EBBm85dfpJ+uQ1AsEwaMuVfrOkQ0Ug4dm3LHEtlHxcvhLCRg3DRezxpQpu4IpMbVCe3d5eBtQc/FFa0PbYGKxUdCk6OMdXxKdqfEO4ZI76pMQgUTkMGG",
-  "notes": "Recherche par type de placement dans l'historique"
+  "version": "2.06",
+  "sha256": "3548428d2405aab32bc483762b260cff59c0e0421d2b30d6dd5ca00f5f4dc61d",
+  "signature": "mdHDBN4Mvx74vmIDMfBctIxUvARmoz1QNo5Ub+v2b1pCU2cdZDCUtoYqLNvfx7rdzHbUEZ+a7PsAljrlXd7GITwo8IGYg2+zlZvt6LXlwwrvRG52AtrdCQakfJZO3VEQTeNiBbAmJI60GEXSaCH7ICLEw5A7gkiMSFlyCKGZ+6B7ThJPa2OYuozH1QeE8QVnTjrUkYXBhnuO4mY8Ov2ScsYtnvRnxlyA7WvihNf6Zky+rshooovF4qNXLcGRV/AaSUEiuE8G5mguw6ebIqZP1xgXG/tBvEYowunDy++lOggILX6qcND3lH8bq/iqAR08Adi7LUcFiUPp5SYscVc1cZ3GYHx6D4c/B4JoTo0mSNysVFjyrHeMeOXtGoKUoAvnkmMSSakqa2PS3g2xDreX0Pa3V/J4LNTpZOm70Ad9DVFw4ozj+D7XPiaGR9OAaeCZSysYuzzohNs1SEp1d7oMHEmY/dCnV5DAXLswv8fvpOeR9scujE67vcIoBlqdo9U3",
+  "notes": "Les justificatifs ajoutés vont dans le même dossier que les précédents"
 }
