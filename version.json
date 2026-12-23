@@ -1,6 +1,6 @@
 {
-  "version": "1.99",
-  "sha256": "d5d213d31f1b15882f48e91b944325f3e1d64d72c32d3e1a7046e0487f9bc123",
-  "signature": "NrBjyq+0xAw9mZLBPkOic99XQlYDKcTC3xcXH4SoHojmcXW1M3Tm5dWSH2Xj9IIE1nn0uXdODTocMkNuha4CToYM+4OsuwjZJ783DkGmoFnYTb0fo9WqfvTsadyWgwNCgOueZ3sCR+eRKTdZraNm2+OSB724TLbxawCHXcuFK/U0QtyiFqOjSSP5qifqFvo8MlUaHyVbMUSylODN0+Qj2+mpCy1K8v1yiKeeMmE6wUbkxJYLukEl79jJ184lRzRzSXiO3yFhG9Ehl5+1yiTKzhjmYsxN3fEOFKlu9Sy6lctpbYvHaJhmgPz2AkLfcYeVLBXMHquPXLrY7qVcZGhXppBZgLyuzYlt4FFZ/nqokw3epm+WuqLfJYPG+2D8laf8kskps0c+P8uzwotXdfcpoe2fOo8lISAQmKBraI1MrBgHgZIVPqAyvvPywlFqvD1cNg1fAB1Bi1VFpZruIzKuB27JJ/gJKQF7HLDUUAIK3C1nVta9PJvOfMNj/3f1IUjz",
-  "notes": "Immobilier : nouvel onglet Bilan avec le résultat de l'année, les PDF à télécharger et les dépenses ; quittances dans Loyers"
+  "version": "2.00",
+  "sha256": "fc01bcbe78c80aa5f4d4f872ee20c511509f1bab8446d8122f9a9955ee200787",
+  "signature": "egVw+27PsuJ/ePRWq/MCfuqSlAaXF+QyR5lsgqZel8lepBXKcUWtce07t3BfOFIsgdiLJLerYhr3kzE31rIzy4DSsRGI+TTg/yP0/Qv74j7AuwqTwii1d1j7zL2m44gZosLRX2VuB7Mdh/BC2FCQVyR8R/3mCmbGBy/Q7l92I98iCpAQCyiCpZqCekrzSMXQxBtLCta8q4S7KMuJE1fipFj5oaaw0BH58uVBLXSjwQa3SjngPB0qpXhZqvqSKrgLcmOLzXBy3rp45U55N7sczl36J62W7xgoh+ENxOJvmkig5EDx0cuWTmK3isNSFXabwTGFmMb9+Zxlhe8DYPnUeRa3NoaPHOrqdJOeFXRnzzYTazkYQmHXoyFpBS+1hYMhHfCi4FaLmUDymL3e1Yrf1kz4uyLEiEbEubifujFvlgy+sowTtcAX5trESFPc1BlhSYSjWUDDTyIrtJDGbim+WKVT2J46OljsyByUxSMKkj8IBKdbOT9QVInDcfbGsw+9",
+  "notes": "Un point sur les graphiques pour chaque achat et vente, historique plus court"
 }
