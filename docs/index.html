@@ -509,7 +509,7 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 .prop button:hover{background:var(--soft)}.prop button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.prop .mid{flex:1;min-width:0}.prop b{display:block;overflow-wrap:anywhere}.prop small{display:block;font-size:13px;color:var(--muted)}.prop .num{text-align:right;white-space:nowrap}
 .card.hero .hero-strip.only{margin:0;border:0}
 .flow{display:flex;gap:4px;height:42px;margin:2px 0 14px}.flow i{min-width:4px;border-radius:9px}.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fx small{display:block;font-size:12.5px;color:var(--muted)}.fx b{font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fx .sq{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
-.kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.real table{width:100%;border-collapse:collapse}.real td,.real th{padding:8px 0 8px 10px;font-variant-numeric:tabular-nums}.real td:first-child{padding-left:0}.real td.r{white-space:nowrap}.real .tot td{font-weight:650}.real .pill{margin-top:12px}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
+.kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.real table{width:100%;border-collapse:collapse}.real td,.real th{padding:8px 0 8px 10px;font-variant-numeric:tabular-nums}.real td:first-child{padding-left:0}.real td.r{white-space:nowrap}.real .tot td{font-weight:650}.real .pill{margin-top:12px}.lr.news{align-items:flex-start}.lr.news .mid b{display:block;white-space:normal;overflow:visible;font-weight:550;line-height:1.4}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
 .pill{display:inline-block;padding:2px 10px;font-size:12.5px;font-weight:600;color:var(--pos);background:color-mix(in srgb,currentColor 15%,transparent);border-radius:99px}.pill.w{color:var(--warn)}.pill.n{color:var(--neg)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div{min-width:0;padding:15px 18px;background:var(--soft);border:1px solid transparent;border-radius:14px}.cmp>.best{border-color:var(--pos)}.cmp b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmp .nm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.cmp small{color:var(--muted);font-size:12.5px}
 .fold>summary{font-size:15px;font-weight:650;cursor:pointer}.fold[open]>summary{margin-bottom:14px}.fold>.card{margin:0;padding:0;background:none;border:0;box-shadow:none}.fold>.card>h2:first-child{display:none}
@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.10', VERSION_DATE='2026-12-23';
+const VERSION='2.11', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1831,13 +1831,123 @@ function posAddPanel(cat){
   if(cat==='crypto') return cryptoPicker()+'<div class="row">'+addBtn('crypto','Autre crypto (saisir le symbole)')+'</div>';
   return goldBar()+'<div class="row">'+addBtn('or','Ajouter une pièce')+'</div>';
 }
+/* ---------- actualités des placements : titres lus par le PC (Google Actualités, canal public de Watcher Guru), gardés pour le téléphone ---------- */
+let newsSel='', newsAll=false, newsBusy=false, newsMsg='';
+const WG='Watcher Guru';
+const NEWS_INDEX=[[/nasdaq/i,'Nasdaq','Nasdaq',['nasdaq']],[/stoxx/i,'Euro Stoxx','"Euro Stoxx 50" OR "Bourses européennes"',['stoxx','bourses europeennes']],[/s ?& ?p ?500/i,'S&P 500','"S&P 500" OR "Wall Street"',['s&p 500','wall street']],[/msci world/i,'MSCI World','"MSCI World"',['msci world']]];
+function newsTopics(){
+  const out=[], add=(n,q,m)=>{ if(!out.some(x=>x.n===n)) out.push({n:n,q:q,m:m}); };
+  state.items.filter(i=>i.cat==='bourse').forEach(i=>{
+    const name=String(i.name||'').trim(), idx=NEWS_INDEX.find(x=>x[0].test(name));
+    if(idx) add(idx[1],idx[2],idx[3]);
+    else if(name.length>=3&&!/\b(ETF|UCITS|fonds?|fund|PEA|PER|compte|titres?|sicav|fcp|tracker)\b/i.test(name)){ const n=niceName(name.replace(/["()]/g,' ').replace(/\s+(S\.?A\.?|SE|N\.?V\.?|PLC|INC\.?|CORP\.?)$/i,'').trim()).replace(/^Totalenergies$/,'TotalEnergies'); add(n,'"'+n+'"',[n]); }
+  });
+  state.items.filter(i=>i.cat==='crypto').forEach(i=>{ const n=String(i.name||'').replace(/["()]/g,' ').trim(); if(n.length>=3) add(n,'"'+n+'"',[n]); });
+  if(state.items.some(i=>i.cat==='or')) add('Or','or once métal jaune',["l'or","once d'or","metaux precieux"]);
+  return out.slice(0,12);
+}
+/* brèves en anglais : traduites une seule fois (MyMemory), l’original reste gardé pour ne pas recommencer */
+async function translateNews(list,old){
+  const known=new Map(old.filter(x=>x.o).map(x=>[x.o,x.t]));
+  await Promise.all(list.filter(x=>x.k===WG).map(async x=>{
+    if(known.has(x.t)){ x.o=x.t; x.t=known.get(x.t); return; }
+    try{
+      const j=await (await fetch('https://api.mymemory.translated.net/get?langpair=en%7Cfr&q='+encodeURIComponent(x.t.slice(0,450)),{signal:AbortSignal.timeout(12000)})).json(), t=+j.responseStatus===200&&j.responseData&&String(j.responseData.translatedText||'').trim();
+      if(t){ x.o=x.t; x.t=new DOMParser().parseFromString(t.replace(/</g,'&lt;'),'text/html').body.textContent; }
+    }catch(e){ /* reste en anglais, nouvel essai à la prochaine lecture */ }
+  }));
+}
+/* ---------- notifications ---------- */
+const nOn=k=>state.prefs[k]===true, NOTIFS=[['nOps','Nouvelles opérations bancaires'],['nVar','Forte variation d’un cours'],['nNews','Articles sur mes placements'],['nWg','Brèves de Watcher Guru']];
+const toast=(t,l)=>apiPost('/notifier',JSON.stringify({titre:t,lignes:l})).catch(()=>null);
+async function notifyNews(fresh){
+  const l=fresh.filter(x=>nOn(x.k===WG?'nWg':'nNews')&&Date.now()-x.d<24*3600e3).sort((a,b)=>b.d-a.d); if(WEB||!l.length) return;
+  await toast(l.length===1?l[0].k:l.length+' nouveaux articles',l.slice(0,3).map(x=>x.t));
+}
+/* opérations lues pour la première fois ; une opération confirmée par la banque sous un autre libellé n’est pas nouvelle */
+async function notifyOps(before,synced){
+  if(WEB||!nOn('nOps')) return;
+  const ids=new Set(before.map(x=>x.i)), now=new Set(state.tx.map(x=>x.i)), gone=before.filter(x=>!now.has(x.i)), min=addDays(todayStr(),-7);
+  const cat=new Map(categorized().map(x=>[x.i,x.cat])), fresh=state.tx.filter(x=>!ids.has(x.i)&&synced[x.a]&&x.d>=min&&cat.get(x.i)!=='transfer'&&!gone.some(g=>g.a===x.a&&g.m===x.m&&Math.abs(Date.parse(g.d)-Date.parse(x.d))<6*864e5)).sort((a,b)=>b.m-a.m);
+  if(!fresh.length) return;
+  const line=x=>(cat.get(x.i)==='rent'&&txHomeOf(x)?txHomeOf(x).name.trim():txName(x))+(state.prefs.hide?'':' '+(x.m>0?'+':'−')+eur(Math.abs(x.m),2)), rent=fresh.some(x=>cat.get(x.i)==='rent');
+  const t=rent?'Loyer reçu':fresh.length===1?(fresh[0].m>0?'Argent reçu':'Nouvelle dépense'):fresh.length+' nouvelles opérations', l=(rent?fresh.slice().sort((a,b)=>(cat.get(b.i)==='rent')-(cat.get(a.i)==='rent')):fresh).slice(0,4).map(line); if(fresh.length>4) l[3]='et '+(fresh.length-3)+' autres';
+  await Promise.allSettled([toast(t,l),window.cloudNotify?window.cloudNotify(t,l.join('\n')):null]);
+}
+let pushSub=null, pushBusy=false, pushMsg='', pushSent='';
+const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const lineName=n=>{ const x=NEWS_INDEX.find(i=>i[0].test(n)); return x?x[1]+' (ETF)':niceName(n).replace(/^Totalenergies$/,'TotalEnergies'); };
+function pushBody(){
+  const seen=new Set(), cours=!nOn('nVar')?[]:state.items.filter(i=>i.symbol&&(i.cat==='crypto'||(i.cat==='bourse'&&quotedLine(i)))).map(i=>({s:i.symbol.trim().toUpperCase()+(i.cat==='crypto'?'-EUR':''),n:lineName(i.name)})).filter(c=>!seen.has(c.n)&&seen.add(c.n));
+  return JSON.stringify({abo:pushSub.toJSON(),seuil:num(state.prefs.nSeuil)||3,wg:nOn('nWg'),ops:nOn('nOps'),cours:cours,sujets:nOn('nNews')?newsTopics():[]});
+}
+async function pushPost(path,body){ const x=await apiPost(path,body), j=await x.json().catch(()=>({})); if(!x.ok||j.erreur) throw new Error(j.erreur||'relais injoignable'); return j; }
+async function pushSync(){
+  if(!WEB||!pushCan()) return;
+  try{ const reg=await navigator.serviceWorker.ready; pushSub=Notification.permission==='granted'?await reg.pushManager.getSubscription():null; if(pushSub){ const b=pushBody(); if(b!==pushSent){ await pushPost('/alertes',b); pushSent=b; } } }catch(e){ pushMsg=e.message; }
+  if(view==='data') render();
+}
+async function pushSet(on){
+  if(pushBusy) return; pushBusy=true; pushMsg='';
+  try{
+    if(on){
+      if(await Notification.requestPermission()!=='granted') throw new Error('Notifications refusées : autorisez-les dans les réglages du téléphone.');
+      const j=await appGet('/alertes/cle'), k=Uint8Array.from(atob(j.cle.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)), reg=await navigator.serviceWorker.ready;
+      pushSub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+      NOTIFS.forEach(([p])=>{ if(state.prefs[p]===undefined) state.prefs[p]=true; }); state.edited=true; save();
+      const b=pushBody(); await pushPost('/alertes',b); pushSent=b;
+    }else if(pushSub){ await pushPost('/alertes',JSON.stringify({fin:pushSub.endpoint})); await pushSub.unsubscribe(); pushSub=null; pushSent=''; }
+  }catch(e){ pushMsg=e.message; if(on&&pushSub&&!pushSent){ pushSub.unsubscribe().catch(()=>{}); pushSub=null; } }
+  pushBusy=false; render();
+}
+function notifCard(){
+  if(!APP) return '';
+  let h='<div class="card"><h2>Notifications'+(WEB?pushSub?' <span class="badge ok">activées</span>':'':' <small>PC et téléphone</small>')+'</h2>';
+  if(WEB&&!pushCan()) return h+'<p class="muted">Ce navigateur ne permet pas les notifications.</p></div>';
+  if(!WEB||pushSub) h+=NOTIFS.map(([k,l])=>'<label class="check"><input type="checkbox" data-pref="'+k+'"'+(nOn(k)?' checked':'')+'> '+l+(k==='nVar'?' <select class="btn small" data-nseuil aria-label="Variation sur la journée">'+[2,3,5,10].map(v=>'<option value="'+v+'"'+((num(state.prefs.nSeuil)||3)===v?' selected':'')+'>'+v+' %</option>').join('')+'</select>'+(WEB?'':' <span class="tag">téléphone seulement</span>'):'')+'</label>').join('');
+  if(WEB) h+='<div class="row"><button class="btn'+(pushSub?'':' primary')+'" data-act="push" data-v="'+(pushSub?0:1)+'"'+(pushBusy?' disabled':'')+'>'+(pushSub?'Désactiver sur ce téléphone':'Activer sur ce téléphone')+'</button>'+(pushSub?'<button class="btn" data-act="push-test">Envoyer un essai</button>':'')+'</div>'+(pushSub?'':'<p class="tag" style="margin:10px 0 0">Le relais garde le nom de vos placements, sans aucun montant.</p>');
+  return h+(pushMsg?'<p class="note" role="status">'+esc(pushMsg)+'</p>':'')+'</div>';
+}
+/* ouverture depuis une notification */
+function openFromPush(o){ if(o==='news'){ posTab='news'; go('bourse'); posTab='news'; render(); } else if(o==='lignes'){ posTab='lignes'; go('bourse'); } else if(o==='ops') go('budget'); }
+if(WEB&&'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.ouvre) openFromPush(e.data.ouvre); });
+async function loadNews(force){
+  if(!APP||newsBusy||!state.prefs.news) return;
+  const topics=newsTopics(), old=state.news||{}; if(!force&&old.at&&Date.now()-old.at<(!WEB&&(nOn('nNews')||nOn('nWg'))?14:60)*60e3&&old.k===topics.map(t=>t.n).join('|')) return;
+  newsBusy=true; newsMsg=''; if(view==='bourse'&&posTab==='news') render();
+  try{
+    const j=await appGet('/actus?q='+encodeURIComponent(JSON.stringify(topics))), done=new Set(j.lus||[]);
+    await translateNews(j.titres||[],old.l||[]);
+    const had=new Set((old.l||[]).map(x=>x.k)), urls=new Set((old.l||[]).map(x=>x.u)), fresh=(j.titres||[]).filter(x=>had.has(x.k)&&!urls.has(x.u)&&x.d>num(old.at)-6*3600e3);
+    /* un sujet non lu cette fois garde ses titres précédents */
+    const keep=(old.l||[]).filter(x=>!done.has(x.k)&&(x.k===WG||topics.some(t=>t.n===x.k)));
+    if(done.size){ state.news={at:Date.now(),k:topics.map(t=>t.n).join('|'),l:(j.titres||[]).concat(keep)}; save(); notifyNews(fresh); }
+    if(!done.size) newsMsg='Actualités indisponibles pour le moment.';
+  }catch(e){ newsMsg='Actualités indisponibles : '+e.message; }
+  newsBusy=false; if(view==='bourse'&&posTab==='news') render();
+}
+const newsAgo=t=>{ const m=Math.max(0,Math.round((Date.now()-t)/6e4)), d=new Date(t), p=pad2(d.getHours())+' h '+pad2(d.getMinutes()), day=x=>new Date(x).toDateString(); return m<60?'il y a '+Math.max(1,m)+' min':day(t)===day(Date.now())?p:day(t)===day(Date.now()-864e5)?'hier, '+p:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); };
+function newsCard(){
+  if(!state.prefs.news) return '<div class="card"><h2>Actualités</h2><p class="tag" style="margin:0 0 12px">Recherchées sur Google avec le nom de vos placements, sans aucun montant.</p><button class="btn primary" data-act="news-on">Afficher les actualités</button></div>';
+  const all=((state.news||{}).l||[]).slice().sort((a,b)=>b.d-a.d), names=newsTopics().map(t=>t.n).concat(WG).filter(n=>all.some(x=>x.k===n)), sel=names.includes(newsSel)?newsSel:'', seen={};
+  const list=sel?all.filter(x=>x.k===sel):all.filter(x=>names.includes(x.k)&&(seen[x.k]=(seen[x.k]||0)+1)<=(x.k===WG?3:4)), max=newsAll?99:12;
+  let h=(names.length>1?'<div class="pfil">'+[''].concat(names).map(n=>'<button class="chip" data-act="news-sel" data-v="'+esc(n)+'" aria-pressed="'+(sel===n)+'">'+(esc(n)||'Tout')+'</button>').join('')+'</div>':'')+'<div class="card">';
+  h+='<div class="row" style="margin:0 0 8px">'+(APP?'<button class="btn small" data-act="news-load"'+(newsBusy?' disabled':'')+'>'+(newsBusy?'Lecture…':'Actualiser')+'</button>':'')+((state.news||{}).at?'<span class="tag" style="margin:0">Lu '+newsAgo(state.news.at)+'</span>':'')+'</div>'+(newsMsg?'<p class="note neg">'+esc(newsMsg)+'</p>':'');
+  h+=list.slice(0,max).map(x=>'<button class="lr news" data-act="news-open" data-u="'+esc(x.u)+'">'+(x.k==='Or'?'<span class="pico" aria-hidden="true" style="--c:var(--c-or)">Or</span>':brandTile(x.k,'var(--c-bourse)'))+'<span class="mid"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+' · '+newsAgo(x.d)+'</small></span></button>').join('')||'<p class="muted">'+(newsBusy?'Lecture des actualités…':'Aucune actualité pour le moment.')+'</p>';
+  return h+(list.length>12?'<div class="row"><button class="btn small" data-act="news-all">'+(newsAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>':'')+'</div>';
+}
+function openNews(u){
+  if(!/^https:\/\/(news\.google\.com|t\.me)\//.test(u)) return;
+  const here=()=>window.open(u,'_blank','noopener'); if(!APP||WEB) here(); else appGet('/actus/ouvrir?u='+encodeURIComponent(u)).catch(here);
+}
 function viewBourse(t){
   const by=c=>state.items.filter(i=>i.cat===c), all=POS_CATS.map(c=>[c,by(c[0])]), tot=posGain(all.flatMap(x=>x[1])), dy=divYear();
   let h='<div class="card hero flat"><div class="muted">Total des placements</div><div class="hero-val amt">'+eur(tot.v)+'</div>'
     +(tot.i>0?'<span class="hero-var '+cls(tot.g)+'"><span class="amt">'+sgn(tot.g)+'</span> · '+pct(tot.g/tot.i)+'</span><span class="tag">depuis l’achat'+(dy>0?' · ≈ <span class="amt">'+eur(dy)+'</span> de dividendes par an':'')+'</span>':'')
     +(tot.v>0?'<div class="pbar" aria-hidden="true">'+all.map(([c])=>t.byCat[c[0]]>0?'<i style="flex:'+t.byCat[c[0]]+';background:'+c[2]+'"></i>':'').join('')+'</div>':'')+'</div>';
   if(opOpen||opMsg) h+=opCard();
-  h+=pageTabs('pos-tab',[['lignes','Mes lignes'],['graph','Graphique'],['simu','Simuler'],['hist','Historique']],posTab);
+  h+=pageTabs('pos-tab',[['lignes','Lignes'],['graph','Graphique'],['simu','Simuler'],['hist','Historique'],['news','Actualités']],posTab);
+  if(posTab==='news') return h+newsCard();
   if(posTab==='graph') return h+(priceCard()||'<div class="card"><p class="muted">Aucun placement avec un cours suivi.</p></div>');
   if(posTab==='simu') return h+(saleCard()||'<div class="card"><p class="muted">Aucune ligne à vendre.</p></div>');
   if(posTab==='hist') return h+investCard()+(opHistory()||'<div class="card"><p class="muted">Aucun achat ni vente enregistré.</p></div>');
@@ -1972,6 +2082,8 @@ const BRANDS=[['apple','#8e8e93','apple.com'],
   ['bitcoin','#f7931a','bitcoin.org'],
   ['ethereum','#8a92b2','ethereum.org'],
   ['solana','#9945ff','solana.com'],
+  ['watcher guru','#8b95a5','watcherguru.com'],
+  ['^nasdaq$','#0092bc','nasdaq.com'],
   ['cr[ée]dit agricole|pr[ée]dissime','#00a88f','credit-agricole.fr'],
   ['bours(o|orama)','#e5007d','boursobank.com'],
   ['revolut','#5b7cff','revolut.com'],
@@ -2838,7 +2950,7 @@ function themeCard(){
   let h='<div class="card"><h2>Apparence</h2><div class="swatches">'+LOOKS.map(([v,l,bg,c])=>'<button class="swatch" data-act="theme-look" data-v="'+v+'" aria-pressed="'+(k===v)+'"><i style="border:1px solid var(--border);background:linear-gradient(135deg,'+(v?bg:m==='light'?'#f5f6f9':'#161b23')+' 50%,'+(v?c:cl[2])+' 50%)"></i>'+l+'</button>').join('')+'</div>';
   if(!k) h+='<div class="sub-panel"><div class="swatches">'+ACCENTS.map(([v,l,c])=>'<button class="swatch" data-act="theme-accent" data-v="'+v+'" aria-pressed="'+(a===v)+'"><i style="background:'+c+'"></i>'+l+'</button>').join('')+'</div>'
     +'<div class="row" style="margin:12px 0 0"><span class="seg" style="margin-left:0">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([v,l])=>'<button class="btn small'+(m===v?' primary':' ghost')+'" data-act="theme-mode" data-v="'+v+'">'+l+'</button>').join(' ')+'</span></div></div>';
-  return h+'<label class="check" style="margin-top:14px"><input type="checkbox" data-pref="logos"'+(state.prefs.logos?' checked':'')+'> Vrais logos des entreprises, commerces et banques <span class="tag">chargés depuis Google</span></label></div>';
+  return h+'<label class="check" style="margin-top:14px"><input type="checkbox" data-pref="logos"'+(state.prefs.logos?' checked':'')+'> Vrais logos des entreprises, commerces et banques <span class="tag">chargés depuis Google</span></label><label class="check" style="margin-top:14px"><input type="checkbox" data-pref="news"'+(state.prefs.news?' checked':'')+'> Actualités de mes placements <span class="tag">recherchées sur Google avec leur nom</span></label></div>';
 }
 
 /* ---------- comparaison avec les Français (Insee Focus n° 371, début 2024, ménages) ---------- */
@@ -3520,7 +3632,8 @@ async function loadOperations(force){
     const oldest=addDays(todayStr(),-90), from=keys.map(k=>state.txSync[k]?addDays(state.txSync[k],-15):oldest).sort()[0], since=from<oldest?oldest:from;
     const j=await appGet('/operations?comptes='+encodeURIComponent(JSON.stringify(keys))+'&depuis='+since);
     if(j.configure!==false){
-      mergeOperations(j,j.depuis||since);
+      const before=state.tx.slice(), synced={...state.txSync};
+      mergeOperations(j,j.depuis||since); notifyOps(before,synced);
       if((j.comptes||[]).length) state.txAt=new Date().toISOString();
       txMsg=(j.erreurs||[]).join(' ');
       state.edited=true; save();
@@ -4582,6 +4695,7 @@ function viewData(){
   const L=[], add=(k,title,st,html)=>{ if(html) L.push([k,title,st,html]); };
   const end='<p class="version">Patrimoine · version '+VERSION+' du '+dateFr(VERSION_DATE)+'</p>';
   add('r-tel',WEB?'Compte':'Compte et téléphone','<span id="phoneSt" class="st" style="display:contents">'+phoneState()+'</span>',phoneCard());
+  add('r-notif','Notifications',setState(WEB?pushSub?'Activées':'':NOTIFS.some(([k])=>nOn(k))?'Activées':'','m'),notifCard());
   if(WEB) add('r-maj','Mises à jour',webUpd.v?setState('Version '+esc(webUpd.v)+' disponible','w'):setState('Version '+VERSION,'m'),webUpdCard());
   else add('r-maj','Mises à jour',updNewer()?setState('Version '+esc(updState.version)+' disponible','w'):setState('Version '+VERSION,'m'),updCard());
   add('r-app','Apparence',setState(lookOf()[1],'m'),themeCard());
@@ -4794,7 +4908,7 @@ async function autoUpdate(){
     else{
       applyBankFile(); applyPriceFile();
       await Promise.allSettled([liveQuotes(true),refreshCrypto(true),refreshGold(),loadBanksLive(false)]);
-      await Promise.allSettled([loadOperations(false),loadConnections(),loadPerf()]);
+      await Promise.allSettled([loadOperations(false),loadConnections(),loadPerf(),loadNews(false)]);
       const now=new Date(); state.lastAuto=todayStr()+' '+pad2(now.getHours())+':'+pad2(now.getMinutes());
       save(); if(await fillGaps()) save();
       await sendAlerts();
@@ -4812,7 +4926,7 @@ async function autoUpdate(){
 /* au démarrage (ou après déverrouillage) : historique du jour, puis cours, soldes et rappels */
 function startTasks(){
   applyBankFile(); applyPriceFile(); save(); render();
-  if(APP){ loadConnections(); setTimeout(()=>loadUpd(false),4000);
+  if(APP){ loadConnections(); setTimeout(()=>loadUpd(false),4000); setTimeout(()=>loadNews(false),9000); pushSync(); const from=location.hash.slice(1); if(WEB&&['news','lignes','ops'].includes(from)){ history.replaceState(null,'',location.pathname); openFromPush(from); }
     /* nouvelle version publiée pendant que l'app est ouverte : vérifiée toutes les 15 minutes et au retour sur la fenêtre */
     setInterval(()=>loadUpd(false),15*60e3); let lastFocusCheck=Date.now(); window.addEventListener('focus',()=>{ if(Date.now()-lastFocusCheck>10*60e3){ lastFocusCheck=Date.now(); loadUpd(false); } }); }
   (async()=>{
@@ -5382,7 +5496,14 @@ document.addEventListener('click',e=>{
   else if(a==='op-close-card'){ opOpen=false; opMsg=''; clearFields(['opAsset','opQty','opPrice','opTotal','opFees']); render(); }
   else if(a==='op-for') opFor(b.dataset.id,b.dataset.t);
   else if(a==='op-month'){ opQuery=b.dataset.v; clearFields(['opSearch']); render(); const e=$('#opHistory'); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }
-  else if(a==='pos-tab'){ posTab=b.dataset.v; render(); }
+  else if(a==='pos-tab'){ posTab=b.dataset.v; render(); if(posTab==='news') loadNews(false); }
+  else if(a==='push') pushSet(b.dataset.v==='1');
+  else if(a==='push-test') pushPost('/alertes/essai',JSON.stringify({abo:pushSub.toJSON()})).then(()=>{ pushMsg='Essai envoyé.'; render(); },e=>{ pushMsg=e.message; render(); });
+  else if(a==='news-on'){ state.prefs.news=true; state.edited=true; save(); render(); loadNews(true); }
+  else if(a==='news-load') loadNews(true);
+  else if(a==='news-sel'){ newsSel=b.dataset.v; newsAll=false; render(); }
+  else if(a==='news-all'){ newsAll=!newsAll; render(); }
+  else if(a==='news-open') openNews(b.dataset.u||'');
   else if(a==='pos-cat'){ posCat=b.dataset.v; render(); }
   else if(a==='pos-add'){ posAdd=posAdd===b.dataset.v?'':b.dataset.v; render(); }
   else if(a==='pos-open'){ const id=b.dataset.id, it=state.items.find(i=>i.id===id); posOpen=posOpen===id?'':id; posEdit=posOpen&&it&&!(itemValue(it)>0)?id:''; render(); const e=document.querySelector('.pln-b[data-id="'+id+'"]'); if(e) e.focus({preventScroll:true}); }
@@ -5409,7 +5530,7 @@ document.addEventListener('click',e=>{
   else if(a==='bud-prop'){ budProp=true; budMsg=''; render(); }
   else if(a==='bud-cancel'){ budProp=false; render(); }
   else if(a==='bud-apply') applyBudgetFromTx();
-  else if(a==='cloud'){ const v=b.dataset.v; if((v==='wipe'&&!confirm('Effacer la copie en ligne ? Les données de ce '+(WEB?'compte ne seront plus visibles sur le téléphone. Celles du PC restent':'PC restent')+'.'))||(v==='logout'&&!WEB&&!confirm('Arrêter la synchronisation sur ce PC ?'))) return; if(window.cloudAct){ if(v==='mail') window.cloudAct(v,field('cloud0'),field('cloud1'),undefined,field('cloud2')); else window.cloudAct(v,field('cloud1'),field('cloud2'),undefined,undefined,($('#cloud3')||{}).checked); } }
+  else if(a==='cloud'){ const v=b.dataset.v; if((v==='wipe'&&!confirm('Effacer la copie en ligne ? Les données de ce '+(WEB?'compte ne seront plus visibles sur le téléphone. Celles du PC restent':'PC restent')+'.'))||(v==='logout'&&!WEB&&!confirm('Arrêter la synchronisation sur ce PC ?'))) return; if(WEB&&pushSub&&(v==='logout'||v==='wipe')){ pushSet(false).finally(()=>window.cloudAct(v)); return; } if(window.cloudAct){ if(v==='mail') window.cloudAct(v,field('cloud0'),field('cloud1'),undefined,field('cloud2')); else window.cloudAct(v,field('cloud1'),field('cloud2'),undefined,undefined,($('#cloud3')||{}).checked); } }
   else if(a==='theme-look'){ state.prefs.look=b.dataset.v; save(); render(); }
   else if(a==='net-per'){ state.prefs.netPer=b.dataset.p; save(); render(); }
   else if(a==='perf-all'){ perfAll=!perfAll; perfEnv=''; render(); if(!perfAll){ const e=$('#perfCard'); if(e&&e.getBoundingClientRect().top<0) e.scrollIntoView({block:'start'}); } }
@@ -5497,7 +5618,8 @@ document.addEventListener('change',e=>{
   if(el.dataset.report){ reportMonth=el.value; render(); return; }
   if(el.dataset.pdfPart){ const o=state.prefs.pdf=Object.assign({},state.prefs.pdf); o.parts=Object.assign(pdfParts(),{[el.dataset.pdfPart]:el.checked}); pdfMsg=''; save(); render(); return; }
   if(el.dataset.sort){ state.prefs[el.dataset.sort]=el.value; incAll=false; state.edited=true; save(); render(); return; }
-  if(el.dataset.pref){ state.prefs[el.dataset.pref]=el.checked; state.edited=true; save(); render(); return; }
+  if(el.dataset.pref){ state.prefs[el.dataset.pref]=el.checked; state.edited=true; save(); render(); pushSync(); return; }
+  if(el.dataset.nseuil!==undefined){ state.prefs.nSeuil=num(el.value); state.edited=true; save(); render(); pushSync(); return; }
   if(el.dataset.bud){ const l=(state.budget||[]).find(x=>x.id===el.dataset.bud); if(!l) return; const f=el.dataset.f; l[f]=f==='amount'?(el.value.trim()===''?undefined:num(el.value)):el.value; state.edited=true; save(); render(); return; }
   if(el.dataset.env){ const it=state.items.find(x=>x.id===el.dataset.env); if(it){ it.env=el.value; state.edited=true; save(); render(); } return; }
   if(el.dataset.lease){ const it=state.items.find(x=>x.id===el.dataset.lease); if(it){ it.lease=el.value; state.edited=true; save(); render(); } return; }
@@ -5558,6 +5680,7 @@ if(MAJ) autoUpdate();
 else if(!sealed) startTasks();
 /* application laissée ouverte : au changement de jour, tout est relu */
 let runDay=todayStr();
+if(APP&&!MAJ&&!WEB) setInterval(()=>{ if(!sealed){ loadNews(false); if(nOn('nOps')) loadOperations(false); } },5*60e3);
 if(APP&&!MAJ) setInterval(()=>{ if(!sealed&&todayStr()!==runDay){ runDay=todayStr(); startTasks(); } },600000);
 /* Signe de vie : le programme reste ouvert tant qu’une fenêtre l’est ; la fermeture est signalée. */
 const WIN_ID = Math.random().toString(36).slice(2,10);
@@ -5870,7 +5993,7 @@ const day=s=>new Date(s*1000).toISOString().slice(0,10), r4=(v,n)=>Math.round(v*
 const SUF={'.PAR':'.PA','.AMS':'.AS','.DEX':'.DE','.FRK':'.F','.BRU':'.BR','.MIL':'.MI','.MAD':'.MC','.LON':'.L'};
 const ysym=s=>{ s=s.trim().toUpperCase(); for(const k in SUF) if(s.endsWith(k)) return s.slice(0,-k.length)+SUF[k]; return s; };
 const net=window.fetch.bind(window), cache=new Map();
-async function relay(path,extra){ const r=await net(RELAIS+path,{headers:{'X-Utilisateur':await B.token(),...extra}}); const o=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(o.erreur||('réponse '+r.status)),{code:r.status}); return o; }
+async function relay(path,extra,body){ const r=await net(RELAIS+path,{headers:{'X-Utilisateur':await B.token(),...extra},...(body?{method:'POST',body}:{})}); const o=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(o.erreur||('réponse '+r.status)),{code:r.status}); return o; }
 async function yahoo(sym,pas,duree,keep){
   const id=sym+pas+duree, c=cache.get(id); if(c&&Date.now()-c.t<(keep||60e3)) return c.v;
   const o=await relay('/bourse?symbole='+encodeURIComponent(sym)+'&pas='+pas+'&duree='+duree), v=o.chart&&o.chart.result&&o.chart.result[0]; if(!v) throw new Error('symbole inconnu');
@@ -5940,6 +6063,13 @@ async function operations(keys,since){
   return out;
 }
 const RG={'1d':['5m','1d'],'5d':['30m','5d'],'1mo':['1d','1mo'],'6mo':['1d','6mo'],'1y':['1d','1y'],'5y':['1wk','5y'],max:['1mo','max']};
+/* nouvelle opération vue par le PC : prévient le téléphone (le relais n'enregistre pas le message) */
+window.cloudNotify=async(t,l)=>{ for(let n=0;n<40&&!user;n++) await new Promise(r=>setTimeout(r,500)); if(user) await relay('/alertes/message',{},JSON.stringify({t,l})); };
+/* actualités lues par le relais, sans le PC */
+async function actus(list){
+  const jobs=[['Watcher Guru','/actus'],...list.slice(0,12).map(t=>[t.n,'/actus?'+new URLSearchParams([['n',t.n],['q',t.q],...t.m.map(m=>['m',m])])])], res=await Promise.allSettled(jobs.map(x=>relay(x[1]))), out={titres:[],lus:[]};
+  res.forEach((r,i)=>{ if(r.status==='fulfilled'){ out.lus.push(jobs[i][0]); out.titres.push(...(r.value.titres||[])); } }); return out;
+}
 async function answer(path,q,opt){
   const list=()=>(q.get('symbols')||'').split(',').filter(Boolean);
   switch(path){
@@ -5950,6 +6080,9 @@ async function answer(path,q,opt){
     case '/quotes': return j(await each(list(),'cours',quote)); case '/history': return j(await each(list(),'series',perfs)); case '/dividends': return j(await each(list(),'series',divs));
     case '/series': return j(await each(list(),'series',async s=>({symbole:s.trim().toUpperCase(),points:await points(s,'1d','1y',3600e3)})));
     case '/graphique': { const s=q.get('symbol')||'', r=RG[q.get('range')]; if(!r||s.startsWith('cg:')) return j({erreur:'Disponible sur le PC.'},400); return j({symbole:s,periode:q.get('range'),points:await points(s,r[0],r[1],300e3)}); }
+    case '/actus': return j(await actus(JSON.parse(q.get('q')||'[]')));
+    case '/alertes/cle': return j(await relay(path));
+    case '/alertes': case '/alertes/essai': { const o=JSON.parse(opt.body); if(o.cours) o.cours=o.cours.map(c=>({...c,s:ysym(c.s)})); return j(await relay(path,{},JSON.stringify(o))); }
     case '/rappels-proteges': return j({ok:true});
     default: return j({erreur:'Disponible sur le PC.'},404);
   }
