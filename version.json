@@ -1,6 +1,6 @@
 {
-  "version": "2.00",
-  "sha256": "fc01bcbe78c80aa5f4d4f872ee20c511509f1bab8446d8122f9a9955ee200787",
-  "signature": "egVw+27PsuJ/ePRWq/MCfuqSlAaXF+QyR5lsgqZel8lepBXKcUWtce07t3BfOFIsgdiLJLerYhr3kzE31rIzy4DSsRGI+TTg/yP0/Qv74j7AuwqTwii1d1j7zL2m44gZosLRX2VuB7Mdh/BC2FCQVyR8R/3mCmbGBy/Q7l92I98iCpAQCyiCpZqCekrzSMXQxBtLCta8q4S7KMuJE1fipFj5oaaw0BH58uVBLXSjwQa3SjngPB0qpXhZqvqSKrgLcmOLzXBy3rp45U55N7sczl36J62W7xgoh+ENxOJvmkig5EDx0cuWTmK3isNSFXabwTGFmMb9+Zxlhe8DYPnUeRa3NoaPHOrqdJOeFXRnzzYTazkYQmHXoyFpBS+1hYMhHfCi4FaLmUDymL3e1Yrf1kz4uyLEiEbEubifujFvlgy+sowTtcAX5trESFPc1BlhSYSjWUDDTyIrtJDGbim+WKVT2J46OljsyByUxSMKkj8IBKdbOT9QVInDcfbGsw+9",
-  "notes": "Un point sur les graphiques pour chaque achat et vente, historique plus court"
+  "version": "2.01",
+  "sha256": "917469e2f49720459356881e861c66d135dbf72f292e54e9857fbbcb70bd896d",
+  "signature": "Tnsz59QcylBb8ylsiMtKUUlsGNoDbVQl1qR6oTuQ7UKNVGwglzMIHjKdqBE5fUvMJN82/cDsjPwYV5HDBtkTUF5HODG/i2cYdus/ym0LMMryv8EvLW+VnI0YsUstS4RQsmSQqdrPdsdbLqNa0TaYmHeWhX2xPk5wyP5TOHoX2Si8s+R7Ea/RS1yDSlbtwnOd+pwNIuU4Zx1uabV7TxWhpFKT28Zjca1hnzOjTcYY0ahZc1VFQlgMKzSa+OSF0Y1SY+5ySgiFL5z0sY7OAZKkw1l1hZy8/G9hJLq1TAs51U1uHWxoFXTtyYUg8cU0SxIMpX6lGzdtuKanYjKbdw0S/wFfxxwcqn3/8zjUS7hLzWk/6fg9cVnEPwTtotD2XSRdfGptd1de6Vk7qJqSUWSLR6TC8SiwcVSjcPtOTQ3hF6shJS1b0HKzWxWUoL/w4BKl+vfW3BhbRkgd9WtsKXvjiMs9RUhkNkPGlfUVwXAKgbuGBxOLjHYcqLax8S9FzO8k",
+  "notes": "Recherche dans les achats et ventes, argent investi par année et par mois"
 }
