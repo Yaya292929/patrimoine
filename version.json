@@ -1,6 +1,6 @@
 {
-  "version": "2.12",
-  "sha256": "fd69a8313ca5b72e914746425d5afc0094887bf1470b2013ea2bfdf93307da05",
-  "signature": "XOSlMENvwpJfLt+WP9YPJo66RJx+aYyYiSyXAgMBqf+mXDAQcpOwCZhKpj/uYTRQlZkx6px8X0fkZf8bBsm/c9iv2+nscvuj82yny14aE3XYymevhgXV0tCIHEo9WuW5eJtxuNEqgwiv0xHOXSvbXuNSKD1CgV8qS5Uq1g6IGAqscTID9fpcjVMl+GNHZsPKWj/sdFQKxcrH2LUq602GqlfRZMpy6kMroXAEu+6LW005AID6n3mq4p8D5rbyIwPRQJo7+Y0tde6gDAzJSZBHkrqFdzj3STrflc5QjYdF7e6B4RxTwHrR9SomhpOY1KcK09IL3GGb3vV9fh2A7lzlVtYhdQ6joQ4gSVnQsA+KGdcREhAOan0YSW5Q2ZJwqLvTFzcPUcIHTUc2LDbxflLVpNHWMvgVz+EH5Kd1AOkCV3XDc/3833jEWD2+bLfqCReBUaQdnSOR/ElRObBKS2Lvg+6Xkr9Zhr2ZFldFMZ3wPeNCysM9rhy/VNfwbpRvDHGq",
-  "notes": "Notifications des nouvelles opérations bancaires sur téléphone, même PC éteint."
+  "version": "2.13",
+  "sha256": "443203958c93eb0bb3e6c3b5065b8cd904c7fae1f096e040c89dff59dac3e9b7",
+  "signature": "nZmumM6FXUPRjASVXdN+MEa/HPle6zyEuUGtzOVZzT07KKdCj+MUn8zArq9nuFlo0bHpk/1KTQPFNDiA1pfrSrh9xjl0I1dBp+nf8FZoVzwh23b1PPrksXtSDwrenW4ZJWs26/MTPOWF0cfcLKUjlEjNCq0G9XZfxgRpasoXnYbI0RdITFlYIl8IIMZLaMuA9bHfXC62Gyo3P9LM/zGQcNAloKZg2CfB0LG52pIdZvtImw2+eRYqMkFV3hrmj0GzQ4rv52dqjDETWz6fl8YdFAWSo9TwhlkzFoE1hPjh/BUWy2xM4ONrHNBnPNyz5y/RcGumU0Vsdh6P5tClD09a0lYoXLJ33rXMilDbN9GpUBqLEIoVBcB16TU4rZbzH1VslKSFTFDaQ/TMnpmXfYpyD7teOdaiDz5R0xb01VnAj6HgIdrmuJwb8k5vClM/jbw9QaDTY7jtSq4m8kobloe9c4MZWiJjOyUaLtoWdlVy6o+nl+sQBhQNeY7nLJTebVbO",
+  "notes": "Alertes sur téléphone : loyer en retard, prélèvement en hausse, solde bas et résumé du dimanche."
 }
