@@ -1,4 +1,4 @@
-const C='patrimoine-v25', F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const C='patrimoine-v26', F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('patrimoine-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* seulement les fichiers de l'app et le module Firebase : jamais les réponses des banques ni de la bourse */

@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.08', VERSION_DATE='2026-12-23';
+const VERSION='2.09', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -2492,7 +2492,7 @@ const SHOPS=[
   [/AUCHAN/,'auchan.fr'],
   [/MONOPRIX/,'monoprix.fr'],
   [/\bPICARD\b/,'picard.fr'],
-  [/VINTED/,'vinted.fr'],
+  [/VINTED|MANGOPAY/,'vinted.fr'],
   [/\bFNAC\b/,'fnac.com'],
   [/DARTY/,'darty.com'],
   [/^BOULANGER( COM)?\b(?! [A-Z])/,'boulanger.com'],
@@ -3350,13 +3350,15 @@ function txKey(t){
   const f=w.slice(i).filter(x=>!/^\d{5,}$/.test(x)).slice(0,4).join(' ');
   return /[A-Z]/.test(f)||/\d/.test(f)?'#'+f:'';
 }
+/* Mangopay verse l’argent des ventes Vinted */
+const isVintedPay=t=>t.m>0&&/\bMANGOPAY\b/.test(plain(t.l));
 const isMoving=t=>t.t==='TRANSFER'||t.t==='TOPUP'||/^(VIR\b|VIREMENT|TO |PAYMENT FROM)/.test(plain(t.l));
 /* même montant qui sort d’un compte et arrive sur un autre en trois jours : virement entre ses comptes */
 /* un paiement par carte chez un commerçant n’est jamais un virement entre ses comptes */
 const isCardPay=t=>(t.t||'')==='CARD_PAYMENT'||/^(PAIEMENT PAR CARTE|CARTE\s+\d{2}\/\d{2})/i.test(String(t.l||''));
 function txPairs(list){
   const used=new Set(), credits={};
-  list.forEach(t=>{ if(t.m>0) (credits[t.m.toFixed(2)]=credits[t.m.toFixed(2)]||[]).push(t); });
+  list.forEach(t=>{ if(t.m>0&&!isVintedPay(t)) (credits[t.m.toFixed(2)]=credits[t.m.toFixed(2)]||[]).push(t); });
   list.filter(t=>t.m<0).sort((a,b)=>a.d.localeCompare(b.d)).forEach(t=>{
     const c=(credits[(-t.m).toFixed(2)]||[]).find(x=>!used.has(x.i)&&x.a!==t.a&&Math.abs(Date.parse(x.d)-Date.parse(t.d))<=3*864e5&&!isCardPay(t)&&(isMoving(t)||isMoving(x)));
     if(c){ used.add(t.i); used.add(c.i); }
@@ -3369,6 +3371,7 @@ function txContext(){
 }
 function autoCat(t,ctx){
   const text=plain(t.l+' '+(t.n||'')), code=t.t||'', out=t.m<0, near=(list,tol)=>list.some(a=>Math.abs(t.m-a)<=tol(a));
+  if(isVintedPay(t)) return 'resale';
   if(/REMBOURSEMENT DE PRET|ECHEANCE (DE )?PRET|PRET IMMO/.test(text)) return out?'loan':'otherIn';
   /* prélèvement global d’une carte dont le détail est déjà lu : à ne pas compter deux fois */
   if(ctx.cards&&t.y!=='CARD'&&(/CARTE\s*\d{4}\*{4,}\d{2,4}/.test(text)||/DEBIT DIFFERE|RELEVE DIFFERE/.test(text))) return 'transfer';
@@ -3499,10 +3502,10 @@ async function loadOperations(force){
 }
 let budgetTab='', opsKind='', dueOpen='', budOpen='', budAdd='', realSel='', realCat='', opsAll=false, txQuery='', opsMonthList=[];
 /* recherche dans toutes les opérations : chaque mot doit se retrouver (libellé, compte, catégorie) ; un nombre cherche le montant */
-const txText=x=>' '+plain(x.l+' '+txName(x)+' '+accountName(x.a)+' '+(TXCATS[x.cat]?TXCATS[x.cat][0]:'')).replace(/[^A-Z0-9,.]+/g,' ')+' ';
+const txText=x=>' '+plain(x.l+(isVintedPay(x)?' Vente Vinted ':' ')+txName(x)+' '+accountName(x.a)+' '+(TXCATS[x.cat]?TXCATS[x.cat][0]:'')).replace(/[^A-Z0-9,.]+/g,' ')+' ';
 const txPhrase=(x,q)=>{ const Q=plain(q).replace(/[^A-Z0-9,.]+/g,' ').trim(); return !!Q&&txText(x).indexOf(' '+Q+' ')>=0; };
 function txMatch(x,q){
-  const text=' '+plain(x.l+' '+txName(x)+' '+accountName(x.a)+' '+(TXCATS[x.cat]?TXCATS[x.cat][0]:'')).replace(/[^A-Z0-9,.]+/g,' ')+' ', Q=plain(q).replace(/[^A-Z0-9,.+-]+/g,' ').trim();
+  const text=' '+plain(x.l+(isVintedPay(x)?' Vente Vinted ':' ')+txName(x)+' '+accountName(x.a)+' '+(TXCATS[x.cat]?TXCATS[x.cat][0]:'')).replace(/[^A-Z0-9,.]+/g,' ')+' ', Q=plain(q).replace(/[^A-Z0-9,.+-]+/g,' ').trim();
   if(!Q) return true;
   if(text.indexOf(' '+Q.replace(/[+-]/g,'')+' ')>=0) return true; /* expression exacte, ex. « LE 3 » */
   return Q.split(' ').every(w=>{
@@ -3527,7 +3530,7 @@ function opsBody(){
   if(!list.length) return h+'<p class="muted">Aucune opération.</p>';
   (opsAll?list:list.slice(0,30)).forEach(x=>{
     if(x.d!==day){ day=x.d; const t=new Date(x.d+'T12:00').toLocaleDateString('fr-FR',Object.assign({weekday:'long',day:'numeric',month:'long'},x.d.slice(0,4)===todayStr().slice(0,4)?{}:{year:'numeric'})); h+='<div class="dayh">'+(x.d===todayStr()?'Aujourd’hui':t.charAt(0).toUpperCase()+t.slice(1))+'</div>'; }
-    const n=niceName(txName(x)), out=x.m<0&&TXCATS[x.cat]&&TXCATS[x.cat][1]==='out';
+    const n=isVintedPay(x)?'Vente Vinted':niceName(txName(x)), out=x.m<0&&TXCATS[x.cat]&&TXCATS[x.cat][1]==='out';
     h+='<div class="lr op"><span class="pico" aria-hidden="true" style="--c:'+txColor(x.cat)+'">'+esc((n.replace(/^(Virement|Remboursement)\s+(de |vers )?(M |Mme )?/i,'').match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase())+siteLogo(txSite(x),'blogo')+'</span><span class="mid" title="'+esc(x.l)+'"><b>'+esc(n)+'</b><small>'+siteLogo(bankSite(x.a),'alogo')+esc(accountName(x.a))+'</small>'+homePick(x)+'</span><span class="v'+(x.m>0?' pos':'')+'"><b class="amt">'+(x.m>0?'+':'−')+eur(Math.abs(x.m),2)+'</b></span>'
       +'<select class="btn small cat" data-tx="'+x.i+'" aria-label="Catégorie">'+Object.keys(TXCATS).map(c=>'<option value="'+c+'"'+(x.cat===c?' selected':'')+'>'+TXCATS[c][0]+'</option>').join('')+'</select>'
       +(out?'<button class="btn small '+(x.x?'primary':'ghost')+' exc" data-act="tx-exc" data-id="'+x.i+'" aria-pressed="'+!!x.x+'" title="'+(x.x?'Dépense exceptionnelle (cliquer pour annuler)':'Marquer comme dépense exceptionnelle')+'" aria-label="Dépense exceptionnelle">⚑</button>':'<span class="exc" style="width:30px"></span>')+'</div>'; });
