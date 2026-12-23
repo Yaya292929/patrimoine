@@ -534,7 +534,7 @@ button.lr{width:100%;font:inherit;color:inherit;text-align:left;background:none;
 @container (max-width:700px){.hero.flat .hero-strip{margin:16px -16px -18px}.mbar,.mlab{gap:3px}.mlab{font-size:10.5px}.lr.op{flex-wrap:wrap;gap:6px 11px}.lr.op .mid{flex:1 1 55%}.lr.op select.cat{margin-left:47px}.mnav{margin-left:0}.setl{padding:2px 14px}}
 .setl>details>summary>span:first-child{flex:1}
 button.perf{width:100%;font:inherit;font-size:14px;color:inherit;text-align:left;background:none;border-width:0 0 1px;cursor:pointer}button.perf:hover .n{color:var(--accent)}
-.flag{flex:none;width:30px;height:20px;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent)}.perf .flag{width:21px;height:14px;margin-right:9px;border-radius:3px;vertical-align:-2px}.perf .pico{display:inline-grid;width:26px;height:26px;margin-right:9px;font-size:9.5px;border-radius:8px;vertical-align:middle}.lr>.flag{width:36px;height:24px}.pico{position:relative}.blogo{position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;background:#fff;border-radius:inherit}.perf .blogo{padding:3px}
+.flag{flex:none;width:30px;height:20px;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent)}.perf .flag{width:21px;height:14px;margin-right:9px;border-radius:3px;vertical-align:-2px}.perf .pico{display:inline-grid;width:26px;height:26px;margin-right:9px;font-size:9.5px;border-radius:8px;vertical-align:middle}.lr>.flag{width:36px;height:24px}.pico{position:relative}.blogo{position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;background:#fff;border-radius:inherit}.perf .blogo{padding:3px}.alogo{width:15px;height:15px;margin-right:5px;padding:1px;object-fit:contain;background:#fff;border-radius:4px;vertical-align:-3px}
 .ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:0 0 12px}.ptile{min-width:0;padding:11px 14px;font:inherit;color:inherit;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:13px;cursor:pointer}.ptile:hover{background:var(--hover)}.ptile[aria-pressed="true"]{border-color:var(--accent)}.ptile span{display:block;font-size:12.5px;color:var(--muted)}.ptile i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px}.ptile b{display:block;font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.ptile small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 @container (max-width:480px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptile{padding:10px 11px}}
 .lim{flex:none;display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px}.lim input[type=text]{width:96px;min-width:0;height:34px;border-color:var(--border);border-radius:9px;color:var(--text);background:var(--surface)}.lim.pc input[type=text]{width:72px}.bw>div>.lr:first-child{border-top-color:transparent!important}.tdoc input[type=date]{flex:0 0 160px;width:160px;border-color:var(--border)}.tdoc{width:100%;margin-top:8px}.tdoc td{border:0;padding:4px 0}.lr>select.btn{flex:none}
@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.06', VERSION_DATE='2026-12-23';
+const VERSION='2.07', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -2481,12 +2481,139 @@ function subsList(list,withLoans){
   return out.sort((a,b)=>b.year-a.year);
 }
 const FREQ_TXT={monthly:'Chaque mois',quarterly:'Chaque trimestre',yearly:'Chaque année'};
+/* commerces reconnus dans les opérations bancaires : texte de la banque, site du logo */
+const SHOPS=[
+  [/\bSUPER ?U\b|HYPER ?U\b|\bU EXPRESS\b|BELLADIS/,'magasins-u.com'],
+  [/LECLERC/,'e.leclerc'],
+  [/CARREFOUR/,'carrefour.fr'],
+  [/INTERMARCHE/,'intermarche.com'],
+  [/\bLIDL\b/,'lidl.fr'],
+  [/\bALDI\b/,'aldi.fr'],
+  [/AUCHAN/,'auchan.fr'],
+  [/MONOPRIX/,'monoprix.fr'],
+  [/\bPICARD\b/,'picard.fr'],
+  [/VINTED/,'vinted.fr'],
+  [/\bFNAC\b/,'fnac.com'],
+  [/DARTY/,'darty.com'],
+  [/^BOULANGER( COM)?\b(?! [A-Z])/,'boulanger.com'],
+  [/AMAZON|\bAMZN\b/,'amazon.fr'],
+  [/CDISCOUNT/,'cdiscount.com'],
+  [/ALIEXPRESS/,'aliexpress.com'],
+  [/\bSHEIN\b/,'shein.com'],
+  [/\bTEMU\b/,'temu.com'],
+  [/ZALANDO/,'zalando.fr'],
+  [/SARENZA/,'sarenza.com'],
+  [/\bEBAY\b/,'ebay.fr'],
+  [/LEBONCOIN|LE BON COIN/,'leboncoin.fr'],
+  [/RUE DU COMMERCE/,'rueducommerce.fr'],
+  [/PCCOMPONENTES/,'pccomponentes.fr'],
+  [/\bJOOM\b/,'joom.com'],
+  [/WORDANS/,'wordans.fr'],
+  [/GYMSHARK/,'gymshark.com'],
+  [/\bTEVEO\b/,'teveo.com'],
+  [/\bAYBL\b/,'aybl.com'],
+  [/\bADANOLA\b/,'adanola.com'],
+  [/\bONER\b/,'oneractive.com'],
+  [/\bON SPORTSWEAR\b/,'on.com'],
+  [/(GLOBAL E|GLOBALE|GLBE) ALO\b|ALO ?YOGA/,'aloyoga.com'],
+  [/VICTORIA ?S SECRET/,'victoriassecret.com'],
+  [/\bADIDAS\b/,'adidas.fr'],
+  [/\bNIKE\b/,'nike.com'],
+  [/DECATHLON/,'decathlon.fr'],
+  [/\bCELIO\b/,'celio.com'],
+  [/BIZZBEE/,'bizzbee.com'],
+  [/\bDEVRED\b/,'devred.com'],
+  [/\bZARA\b/,'zara.com'],
+  [/\bH ?M\b(?= |$)/,'hm.com'],
+  [/\bKIABI\b/,'kiabi.com'],
+  [/SEPHORA/,'sephora.fr'],
+  [/\bIKEA\b/,'ikea.com'],
+  [/CONFORAMA/,'conforama.fr'],
+  [/^BUT\b/,'but.fr'],
+  [/MAISONS DU MONDE/,'maisonsdumonde.com'],
+  [/CASTORAMA/,'castorama.fr'],
+  [/LEROY ?MERLIN/,'leroymerlin.fr'],
+  [/BRICO ?DEPOT/,'bricodepot.fr'],
+  [/MR BRICOLAGE/,'mr-bricolage.fr'],
+  [/WELDOM/,'weldom.fr'],
+  [/^ACTION\b/,'action.com'],
+  [/SAMSUNG/,'samsung.com'],
+  [/PACIFIC PECHE/,'pacificpeche.com'],
+  [/UBER EATS/,'ubereats.com'],
+  [/\bUBER\b/,'uber.com'],
+  [/DELIVEROO/,'deliveroo.fr'],
+  [/MC ?DONALD/,'mcdonalds.fr'],
+  [/BURGER ?KING/,'burgerking.fr'],
+  [/\bKFC\b/,'kfc.fr'],
+  [/STARBUCKS/,'starbucks.fr'],
+  [/EXPEDIA/,'expedia.fr'],
+  [/GETYOURGUIDE/,'getyourguide.fr'],
+  [/\bVIATOR\b/,'viator.com'],
+  [/\bKIWI COM\b/,'kiwi.com'],
+  [/VOLOTEA/,'volotea.com'],
+  [/AIR FRANCE/,'airfrance.fr'],
+  [/EASYJET/,'easyjet.com'],
+  [/RYANAIR/,'ryanair.com'],
+  [/TRANSAVIA/,'transavia.com'],
+  [/AIRBNB/,'airbnb.fr'],
+  [/\bBOOKING\b/,'booking.com'],
+  [/\bSNCF\b/,'sncf-connect.com'],
+  [/\bRATP\b/,'ratp.fr'],
+  [/BLABLACAR/,'blablacar.fr'],
+  [/NORAUTO/,'norauto.fr'],
+  [/DEKRA/,'dekra-norisko.fr'],
+  [/\bTOTAL\b|TOTAL ?ENERGIES|TOTAL ?ACCESS/,'totalenergies.fr'],
+  [/\bSHELL\b/,'shell.fr'],
+  [/\bESSO\b/,'esso.fr'],
+  [/\bSFR\b/,'sfr.fr'],
+  [/LEBARA/,'lebara.fr'],
+  [/^ORANGE\b/,'orange.fr'],
+  [/\bSOSH\b/,'sosh.fr'],
+  [/^FREE\b|FREE (MOBILE|TELECOM)/,'free.fr'],
+  [/BOUYGUES TEL/,'bouyguestelecom.fr'],
+  [/\bENGIE\b/,'engie.fr'],
+  [/NETFLIX/,'netflix.com'],
+  [/SPOTIFY/,'spotify.com'],
+  [/DEEZER/,'deezer.com'],
+  [/DISNEY ?PLUS|DISNEY/,'disneyplus.com'],
+  [/ANTHROPIC|CLAUDE (SUB|AI)/,'claude.ai'],
+  [/GOOGLE/,'google.com'],
+  [/\bAPPLE\b/,'apple.com'],
+  [/MICROSOFT/,'microsoft.com'],
+  [/PLAYSTATION/,'playstation.com'],
+  [/STEAM ?(GAMES|POWERED|PURCHASE)/,'steampowered.com'],
+  [/\bTEBEX\b/,'tebex.io'],
+  [/PATHE\b/,'pathe.fr'],
+  [/LA POSTE\b/,'laposte.fr'],
+  [/^UPS\b/,'ups.com'],
+  [/\bAXA\b/,'axa.fr'],
+  [/\bGMF\b/,'gmf.fr'],
+  [/\bMAIF\b/,'maif.fr'],
+  [/\bMACIF\b/,'macif.fr'],
+  [/\bMATMUT\b/,'matmut.fr'],
+  [/\bMAAF\b/,'maaf.fr'],
+  [/DIRECTION GENERALE DES|\bDGFIP\b|\bDRFIP\b|^TRES\b/,'impots.gouv.fr'],
+  [/URSSAF/,'urssaf.fr'],
+  [/^CAF\b|\bCAF D(U|E)\b/,'caf.fr'],
+  [/\bCPAM\b/,'ameli.fr'],
+  [/FRANCE TRAVAIL/,'francetravail.fr'],
+  [/PAYPAL/,'paypal.com'],
+  [/CREDIT AGRICOLE|\b(CRCAM|CAAE)\b/,'credit-agricole.fr']];
+const siteLogo=(d,cl)=>d&&state.prefs.logos?'<img class="'+cl+'" src="https://www.google.com/s2/favicons?domain='+d+'&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" style="opacity:0" onload="this.style.opacity=1" onerror="this.remove()">':'';
+const shopSite=name=>{ const s=plain(name).replace(/[^A-Z0-9]+/g,' ').trim(), m=SHOPS.find(x=>x[0].test(s)); return m?m[1]:''; };
+const bankSite=key=>{ const it=state.items.find(i=>i.id===(state.bankLinks||{})[key]), b=it&&brandOf(bankOf(it)||it.name); return b?b[2]:''; };
+/* virement entre personnes : seuls les organismes ont un logo ; frais, prêts et relevés de carte : la banque du compte */
+function txSite(x){
+  const d=shopSite(txName(x)), moving=/^(VIR\b|VIREMENT|TO |PAYMENT FROM)/.test(plain(x.l));
+  if(d&&(!moving||/^(caf|ameli|urssaf|francetravail|impots|paypal|vinted)\b/.test(d))) return d;
+  return !moving&&(x.cat==='fees'||x.cat==='loan'||/^(RELEVE DIFFERE|COTISATION|FRAIS)/.test(plain(x.l)))?bankSite(x.a):'';
+}
 function subsCard(list){
   const subs=subsList(list); if(!subs.length) return '';
   const year=subs.reduce((t,x)=>t+x.year,0);
   return '<div class="card"><h2>Abonnements</h2><div class="big3 amt">'+eur(year/12)+'</div><p class="tag" style="margin:0 0 6px">par mois · <span class="amt">'+eur(year)+'</span> par an</p>'
     +subs.map(x=>{ const up=x.amount>x.first*1.03&&x.amount-x.first>=.5;
-      return '<div class="lr"><span class="mid" title="'+esc(x.name+' · '+accountName(x.a))+'"><b>'+esc(niceName(x.name))+'</b><small>'+(/mois$/.test(FREQ_TXT[x.freq])?'le '+(+x.date.slice(8))+' du mois':FREQ_TXT[x.freq]+' · dernier le '+dateFr(x.date))+(up?' · <span class="neg">+'+Math.round((x.amount/x.first-1)*100)+' %</span>':'')+(x.extra>0?' · + <span class="amt">'+eur(x.extra,2)+'</span> ponctuel':'')+'</small></span><span class="v"><b class="amt">'+eur(x.amount,2)+'</b></span></div>'; }).join('')+'</div>';
+      return '<div class="lr"><span class="pico" aria-hidden="true" style="--c:'+txColor('subs')+'">'+initialsOf(niceName(x.name))+siteLogo(shopSite(x.name)||bankSite(x.a),'blogo')+'</span><span class="mid" title="'+esc(x.name+' · '+accountName(x.a))+'"><b>'+esc(niceName(x.name))+'</b><small>'+(/mois$/.test(FREQ_TXT[x.freq])?'le '+(+x.date.slice(8))+' du mois':FREQ_TXT[x.freq]+' · dernier le '+dateFr(x.date))+(up?' · <span class="neg">+'+Math.round((x.amount/x.first-1)*100)+' %</span>':'')+(x.extra>0?' · + <span class="amt">'+eur(x.extra,2)+'</span> ponctuel':'')+'</small></span><span class="v"><b class="amt">'+eur(x.amount,2)+'</b></span></div>'; }).join('')+'</div>';
 }
 
 /* ---------- dépenses sur l’année ---------- */
@@ -2683,7 +2810,7 @@ function themeCard(){
   let h='<div class="card"><h2>Apparence</h2><div class="swatches">'+LOOKS.map(([v,l,bg,c])=>'<button class="swatch" data-act="theme-look" data-v="'+v+'" aria-pressed="'+(k===v)+'"><i style="border:1px solid var(--border);background:linear-gradient(135deg,'+(v?bg:m==='light'?'#f5f6f9':'#161b23')+' 50%,'+(v?c:cl[2])+' 50%)"></i>'+l+'</button>').join('')+'</div>';
   if(!k) h+='<div class="sub-panel"><div class="swatches">'+ACCENTS.map(([v,l,c])=>'<button class="swatch" data-act="theme-accent" data-v="'+v+'" aria-pressed="'+(a===v)+'"><i style="background:'+c+'"></i>'+l+'</button>').join('')+'</div>'
     +'<div class="row" style="margin:12px 0 0"><span class="seg" style="margin-left:0">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([v,l])=>'<button class="btn small'+(m===v?' primary':' ghost')+'" data-act="theme-mode" data-v="'+v+'">'+l+'</button>').join(' ')+'</span></div></div>';
-  return h+'<label class="check" style="margin-top:14px"><input type="checkbox" data-pref="logos"'+(state.prefs.logos?' checked':'')+'> Vrais logos des entreprises et des banques <span class="tag">chargés depuis Google</span></label></div>';
+  return h+'<label class="check" style="margin-top:14px"><input type="checkbox" data-pref="logos"'+(state.prefs.logos?' checked':'')+'> Vrais logos des entreprises, commerces et banques <span class="tag">chargés depuis Google</span></label></div>';
 }
 
 /* ---------- comparaison avec les Français (Insee Focus n° 371, début 2024, ménages) ---------- */
@@ -3401,7 +3528,7 @@ function opsBody(){
   (opsAll?list:list.slice(0,30)).forEach(x=>{
     if(x.d!==day){ day=x.d; const t=new Date(x.d+'T12:00').toLocaleDateString('fr-FR',Object.assign({weekday:'long',day:'numeric',month:'long'},x.d.slice(0,4)===todayStr().slice(0,4)?{}:{year:'numeric'})); h+='<div class="dayh">'+(x.d===todayStr()?'Aujourd’hui':t.charAt(0).toUpperCase()+t.slice(1))+'</div>'; }
     const n=niceName(txName(x)), out=x.m<0&&TXCATS[x.cat]&&TXCATS[x.cat][1]==='out';
-    h+='<div class="lr op"><span class="pico" aria-hidden="true" style="--c:'+txColor(x.cat)+'">'+esc((n.replace(/^(Virement|Remboursement)\s+(de |vers )?(M |Mme )?/i,'').match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase())+'</span><span class="mid" title="'+esc(x.l)+'"><b>'+esc(n)+'</b><small>'+esc(accountName(x.a))+'</small>'+homePick(x)+'</span><span class="v'+(x.m>0?' pos':'')+'"><b class="amt">'+(x.m>0?'+':'−')+eur(Math.abs(x.m),2)+'</b></span>'
+    h+='<div class="lr op"><span class="pico" aria-hidden="true" style="--c:'+txColor(x.cat)+'">'+esc((n.replace(/^(Virement|Remboursement)\s+(de |vers )?(M |Mme )?/i,'').match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase())+siteLogo(txSite(x),'blogo')+'</span><span class="mid" title="'+esc(x.l)+'"><b>'+esc(n)+'</b><small>'+siteLogo(bankSite(x.a),'alogo')+esc(accountName(x.a))+'</small>'+homePick(x)+'</span><span class="v'+(x.m>0?' pos':'')+'"><b class="amt">'+(x.m>0?'+':'−')+eur(Math.abs(x.m),2)+'</b></span>'
       +'<select class="btn small cat" data-tx="'+x.i+'" aria-label="Catégorie">'+Object.keys(TXCATS).map(c=>'<option value="'+c+'"'+(x.cat===c?' selected':'')+'>'+TXCATS[c][0]+'</option>').join('')+'</select>'
       +(out?'<button class="btn small '+(x.x?'primary':'ghost')+' exc" data-act="tx-exc" data-id="'+x.i+'" aria-pressed="'+!!x.x+'" title="'+(x.x?'Dépense exceptionnelle (cliquer pour annuler)':'Marquer comme dépense exceptionnelle')+'" aria-label="Dépense exceptionnelle">⚑</button>':'<span class="exc" style="width:30px"></span>')+'</div>'; });
   return h+(list.length>30?'<div class="row"><button class="btn small" data-act="tx-all">'+(opsAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>':'');
