@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.04', VERSION_DATE='2026-12-23';
+const VERSION='2.05', VERSION_DATE='2026-12-23';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1712,16 +1712,17 @@ function opLatent(o){
 }
 /* recherche dans l'historique : chaque mot doit être le début d'un mot du nom, du code, de la date ou d'un montant */
 let opQuery='';
+const OP_KINDS={or:'or pièce pièces métaux',crypto:'crypto cryptos',bourse:'bourse actions etf',retraite:'retraite'};
 const opWords=t=>plain(t).replace(/€/g,'').replace(/(\d)\.(\d)/g,'$1,$2').split(/[\s\u00a0\u202f·×()\-]+/).filter(Boolean);
 function opText(o){
   const it=state.items.find(i=>i.id===o.itemId)||{}, d=o.date.split('-'), n=v=>v.toFixed(2)+' '+fmtIn(v,8), total=o.qty*o.price+(o.type==='buy'?1:-1)*(o.fees||0);
-  return ' '+opWords([o.name,it.name,it.isin,it.symbol,o.type==='buy'?'achat':'vente',d[2]+'/'+d[1]+'/'+d[0],d[1]+'/'+d[0],monthName(d[0]+'-'+d[1]),n(o.qty),n(o.price),n(total),eur(total,2),o.fees?'frais '+n(o.fees):''].join(' ')).join(' ');
+  return ' '+opWords([o.name,it.name,OP_KINDS[it.cat]||'',it.cat==='bourse'||it.cat==='retraite'?envLabel(it):'',it.isin,it.symbol,o.type==='buy'?'achat':'vente',d[2]+'/'+d[1]+'/'+d[0],d[1]+'/'+d[0],monthName(d[0]+'-'+d[1]),n(o.qty),n(o.price),n(total),eur(total,2),o.fees?'frais '+n(o.fees):''].join(' ')).join(' ');
 }
 document.addEventListener('input',e=>{ if(e.target.id!=='opSearch') return; opQuery=e.target.value; const b=$('#opBody'); if(b) b.innerHTML=opList(); });
 function opHistory(){
   if(!(state.ops||[]).length&&!histMsg) return '';
   return '<div class="card" id="opHistory"><h2>Achats et ventes</h2>'+(histMsg?'<p class="note" role="status" style="margin:0 0 8px"><strong class="pos">'+esc(histMsg)+'</strong></p>':'')
-    +((state.ops||[]).length?'<input type="search" id="opSearch" value="'+esc(opQuery)+'" placeholder="Chercher un nom, une date ou un montant" aria-label="Chercher dans les achats et ventes" autocomplete="off" style="width:100%;margin:0 0 14px;border-color:var(--border)">':'')+'<div id="opBody">'+opList()+'</div></div>';
+    +((state.ops||[]).length?'<input type="search" id="opSearch" value="'+esc(opQuery)+'" placeholder="Nom, type (or, PEA…), date ou montant" aria-label="Chercher dans les achats et ventes" autocomplete="off" style="width:100%;margin:0 0 14px;border-color:var(--border)">':'')+'<div id="opBody">'+opList()+'</div></div>';
 }
 /* argent investi par année et par mois, frais compris ; un mois ouvre ses opérations dans la liste */
 function investCard(){
