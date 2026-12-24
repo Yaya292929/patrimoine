@@ -1,6 +1,6 @@
 {
-  "version": "2.17",
-  "sha256": "05e6797814761e0178c5d1a54de5ccd00e3810490627b96e59f0921f7d0784d8",
-  "signature": "IPQBIjp4Z6dzeDMSNN/MZ3HC3GoBRIv+GxsnpR/g1Pmr+hRde/eFhEj1EKXt6sX+y85TR8WqlME5pJ1jZdJy/NxNnBcgfplA43QIa9x+fGU2mUNCr2IiITvNY8/sg0U5Z0lpwe+1KixRGIT3e7cs9ZrUqO39RmlYSn9sZn7ewKar38teHLWPaZANcjg5MEnnXG+dTXUNCHd+fPKDGbP3eP1LcdeXrHOoXl6tZxdIGqBYXZoray48A2f9vIU+84EpdULrv6hjJeshqJwsjQj7hw4EqxM2Axj8FQPf56pT4MUd7gywo6DDMeHgkUz3f7QyODW7sviVxajQaumLC1Xgy8rwhc7I5hbdC6DhuupJZI6CZUt11oxxJwMMRUOspXIoXwm1pyS/UmRvh3xScOFgFZpx7pEZ7/49xIcPu/rO/SFRweej3pqyBhFgdiT8aDnhv4xXyCAq2GM9aIrmZSacMbyzKTXIpA1L1wG7ikGDRBdbkdNJoBKlhlT3qBt3u9Fp",
-  "notes": "Détail des intérêts à venir par livret"
+  "version": "2.18",
+  "sha256": "58b055ac7476b29e7970ea6d8202314290d1e7bf0ea5b042ba210db12fbfee2b",
+  "signature": "n5BBNPy+GxOLphTanfd14sWQChHCk/FwyY47k8WYriXgHS8r41c1TyWj/R8AY/u3nkjvr0v/lCaUAbCEPGs2KpU77i5z5tisPas1QwJzjxKzI3SdPUsI5XqbmKKW/dOP2bl7UuwIUpyl9CEWQ5xjHMhfD0TOLypYUp9/DgBxPxpig1gAmX01bK0q4GAAI4kcrkCcdcJX4B4X7l7M70TQZXVmRmvkYescJxAIit8M5hamxXdcDNrubMSFyTHqnMkLeuD6dTJ+BEZzE6KLzKy37mBrZLikHVWiW8U8+Sh9fZ128p/VhspDzG5oZQ96H6Z3aisj16ypR9lVEvHAi0PAAAm5NgifH9DXDYmIFDCVtyWgQNiNOby9ltLLHftcq/QRoNLHzkcoNG8vG/AI+HQbzOGrWOQgf/xtoykzrJ/lG0rF7W0ytFrkKRpRzkkGzn35HykC5oB8blFYu1vVL8wqp0XMA/GwgDu63SGWeTMsA8Vqx98hc3qxUlMeuQaJ0n9l",
+  "notes": "Comparateur d'ETF : prix d'une part en euros et tri par prix"
 }
