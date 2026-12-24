@@ -1,6 +1,6 @@
 {
-  "version": "2.14",
-  "sha256": "6e41ba75efa10ef257b86b7169abdfcfe527710e083b86ec984264fc8fddc463",
-  "signature": "F92GmMC3DMQc/L2vFzzKcdn7vynDyAc/oAAXyjoJl8MB+1L+unTNBAqaXErEyuHYSyv/Q8vxyUcola+y7zvRoXg6Gx3m7OR2IbVOSLBEqVeKSvncqOBBJfX7p39q00Gt1h7+L3haWqkC9l9QBrRql7ORu9+ZhiLuLQQuKBlTUxq/3/m810Cw/G40vU+Q0PlSjMDpG2d2j0+cujjQzgE+Ey1Y1EaEulIHRl+xd2fccsekOgDB+48YixN+F7ECJ2XzztZqUaNnjAPzowoDOUGOWefggpJbhJTjmpWGLTfOLnbo7PydgY2a0TTN0FshIwlO4+W/xeBifNe9QCuc2kkfWXZHf05D2ymkS46pGrvUecx+lZLxNOx/ZRuaHhl6M1qCkz2HS17AU0fegaDuarOCaDNT3ch66BTfz2iY13cZ8ybuzp/O6xTrvWRKQmQIH4VSMGdLCFlThaLoyRMyTTCIiYkGbYGFw/7qt9HBv4HQ2vrzy0olBBEzUnKBDMoLackY",
-  "notes": "Solde prévu à la fin du mois par compte, simulateur d'achat d'un bien, alertes de prix sur téléphone."
+  "version": "2.15",
+  "sha256": "c01be78983e6bdd1c3d7c158f6751fbc0007755ad0ad51558c2398baf1612cf8",
+  "signature": "HLro7up7uAg/MYiZucp3R9KPQZd0rsuOQZPECydEf4uRQfw+GxFuCg0B/p13EihjCXMTSR2Rd1oL0ftKigRT1lIMtdDQL/gZy2DsPKSU+ec7ZLCoQ94iUSY3ByD63l4lhjU/RpBgnumJbvMVbjiTmQO0lCHz5et8D7MecCkvczmuVfUlPtwTFMQO/ZMOfbTWhs+7dgKvFHHCrftPKa+C/TINLIckr9k2GFYWtKc74MgBG0Sd6ztYcuph0CxglONbF86BxyQTUVFvgkLb2+nx9z4igAGn5gs7NIfGehq24JgEKs3nb55XpDdlNmEjtEbXwZE6tJp79xdydsWbmXg0xHn/Rzhkfu7aQyYpvefU2RJ7hO7Y0rroIJ4t+NTVqdrAJOS3gD0DsUT+bQzZTfXcPkfuTWNAo+hhecpPsv7kuN4aDDp/M0Twg+3QoD6ptZopfqZCYHBS+3mQ4jMten1Y+GKYdtCRLiK1iHMULvIT7gX+vGoLpz52C26oAyEiG7li",
+  "notes": "Notifications du téléphone : inscription renouvelée automatiquement"
 }
