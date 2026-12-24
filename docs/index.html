@@ -509,6 +509,7 @@ button.ac-tag{font:inherit;font-size:12px;cursor:pointer}
 .prop button:hover{background:var(--soft)}.prop button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.prop .mid{flex:1;min-width:0}.prop b{display:block;overflow-wrap:anywhere}.prop small{display:block;font-size:13px;color:var(--muted)}.prop .num{text-align:right;white-space:nowrap}
 .card.hero .hero-strip.only{margin:0;border:0}
 .flow{display:flex;gap:4px;height:42px;margin:2px 0 14px}.flow i{min-width:4px;border-radius:9px}.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fx small{display:block;font-size:12.5px;color:var(--muted)}.fx b{font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fx .sq{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+.lr.news .mid{display:flow-root}.npic{float:right;margin:2px 0 6px 12px;width:92px;height:62px;object-fit:cover;border-radius:10px;background:var(--border)}@media(max-width:560px){.npic{width:76px;height:58px}}
 .kvl{display:flex;align-items:baseline;gap:12px;padding:8px 0}.kvl span:first-child{flex:1;min-width:0}.kvl b{font-variant-numeric:tabular-nums}.real table{width:100%;border-collapse:collapse}.real td,.real th{padding:8px 0 8px 10px;font-variant-numeric:tabular-nums}.real td:first-child{padding-left:0}.real td.r{white-space:nowrap}.real .tot td{font-weight:650}.real .pill{margin-top:12px}.lr.news{align-items:flex-start}.lr.news .mid b{display:block;white-space:normal;overflow:visible;font-weight:550;line-height:1.4}.kvl.tot{font-weight:650;border-top:1px solid var(--border)}
 .pill{display:inline-block;padding:2px 10px;font-size:12.5px;font-weight:600;color:var(--pos);background:color-mix(in srgb,currentColor 15%,transparent);border-radius:99px}.pill.w{color:var(--warn)}.pill.n{color:var(--neg)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div{min-width:0;padding:15px 18px;background:var(--soft);border:1px solid transparent;border-radius:14px}.cmp>.best{border-color:var(--pos)}.cmp b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmp .nm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}.cmp small{color:var(--muted);font-size:12.5px}
@@ -623,7 +624,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.20', VERSION_DATE='2026-12-24';
+const VERSION='2.21', VERSION_DATE='2026-12-24';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -2002,7 +2003,7 @@ async function loadNews(force){
   newsBusy=true; newsMsg=''; if(view==='bourse'&&posTab==='news') render();
   try{
     const j=await appGet('/actus?q='+encodeURIComponent(JSON.stringify(topics))), done=new Set(j.lus||[]);
-    await translateNews(j.titres||[],old.l||[]);
+    await translateNews(j.titres||[],old.l||[]); const pics=new Map((old.l||[]).filter(x=>x.i).map(x=>[x.u,x.i])); (j.titres||[]).forEach(x=>{ if(!x.i&&pics.has(x.u)) x.i=pics.get(x.u); });
     const had=new Set((old.l||[]).map(x=>x.k)), urls=new Set((old.l||[]).flatMap(x=>[x.u,plain(x.t)])), fresh=(j.titres||[]).filter(x=>had.has(x.k)&&!urls.has(x.u)&&!urls.has(plain(x.t))&&x.d>num(old.at)-6*3600e3);
     /* un sujet non lu cette fois garde ses titres précédents */
     const keep=(old.l||[]).filter(x=>!done.has(x.k)&&(x.k===WG||topics.some(t=>t.n===x.k)));
@@ -2012,13 +2013,22 @@ async function loadNews(force){
   newsBusy=false; if(view==='bourse'&&posTab==='news') render();
 }
 const newsAgo=t=>{ const m=Math.max(0,Math.round((Date.now()-t)/6e4)), d=new Date(t), p=pad2(d.getHours())+' h '+pad2(d.getMinutes()), day=x=>new Date(x).toDateString(); return m<60?'il y a '+Math.max(1,m)+' min':day(t)===day(Date.now())?p:day(t)===day(Date.now()-864e5)?'hier, '+p:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); };
+/* vignettes : cherchées par titre, seulement pour les articles affichés, une fois par session si rien n'est trouvé */
+const newsPic=u=>/^https:\/\/(www\.bing\.com\/th\?id=|cdn\d*\.(telesco\.pe|telegram-cdn\.org|cdn-telegram\.org)\/file\/)/.test(u||'')?u:'', newsTried=new Set(); let newsPicBusy=false;
+async function loadNewsPics(list){
+  const l=list.filter(x=>x.k!==WG&&!x.i&&!newsTried.has(x.u)); if(!APP||newsPicBusy||!l.length) return;
+  newsPicBusy=true; let n=0; const q=l.slice();
+  await Promise.all([0,1,2,3].map(async()=>{ for(let x;x=q.shift();){ newsTried.add(x.u); try{ const j=await appGet('/actus/image?t='+encodeURIComponent(x.t)), i=newsPic(j.i); if(i){ ((state.news||{}).l||[]).filter(y=>y.u===x.u).forEach(y=>{ y.i=i; }); n++; } }catch(e){} } }));
+  newsPicBusy=false; if(n) save(); if(view==='bourse'&&posTab==='news') render();
+}
 function newsCard(){
   if(!state.prefs.news) return '<div class="card"><h2>Actualités</h2><p class="tag" style="margin:0 0 12px">Recherchées sur Google avec le nom de vos placements, sans aucun montant.</p><button class="btn primary" data-act="news-on">Afficher les actualités</button></div>';
   const all=((state.news||{}).l||[]).slice().sort((a,b)=>b.d-a.d), names=newsTopics().map(t=>t.n).concat(WG).filter(n=>all.some(x=>x.k===n)), sel=names.includes(newsSel)?newsSel:'', seen={};
   const list=sel?all.filter(x=>x.k===sel):all.filter(x=>names.includes(x.k)&&(seen[x.k]=(seen[x.k]||0)+1)<=(x.k===WG?3:4)), max=newsAll?99:12;
   let h=(names.length>1?'<div class="pfil">'+[''].concat(names).map(n=>'<button class="chip" data-act="news-sel" data-v="'+esc(n)+'" aria-pressed="'+(sel===n)+'">'+(esc(n)||'Tout')+'</button>').join('')+'</div>':'')+'<div class="card">';
   h+='<div class="row" style="margin:0 0 8px">'+(APP?'<button class="btn small" data-act="news-load"'+(newsBusy?' disabled':'')+'>'+(newsBusy?'Lecture…':'Actualiser')+'</button>':'')+((state.news||{}).at?'<span class="tag" style="margin:0">Lu '+newsAgo(state.news.at)+'</span>':'')+'</div>'+(newsMsg?'<p class="note neg">'+esc(newsMsg)+'</p>':'');
-  h+=list.slice(0,max).map(x=>'<button class="lr news" data-act="news-open" data-u="'+esc(x.u)+'">'+(x.k==='Or'?'<span class="pico" aria-hidden="true" style="--c:var(--c-or)">Or</span>':brandTile(x.k,'var(--c-bourse)'))+'<span class="mid"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+' · '+newsAgo(x.d)+'</small></span></button>').join('')||'<p class="muted">'+(newsBusy?'Lecture des actualités…':'Aucune actualité pour le moment.')+'</p>';
+  setTimeout(()=>loadNewsPics(list.slice(0,max)),0);
+  h+=list.slice(0,max).map(x=>'<button class="lr news" data-act="news-open" data-u="'+esc(x.u)+'">'+(x.k==='Or'?'<span class="pico" aria-hidden="true" style="--c:var(--c-or)">Or</span>':brandTile(x.k,'var(--c-bourse)'))+'<span class="mid">'+(newsPic(x.i)?'<img class="npic" src="'+esc(x.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<b>'+esc(x.t)+'</b><small>'+esc(x.s)+' · '+newsAgo(x.d)+'</small></span></button>').join('')||'<p class="muted">'+(newsBusy?'Lecture des actualités…':'Aucune actualité pour le moment.')+'</p>';
   return h+(list.length>12?'<div class="row"><button class="btn small" data-act="news-all">'+(newsAll?'Réduire':'Tout voir ('+list.length+')')+'</button></div>':'')+'</div>';
 }
 function openNews(u){
@@ -6297,6 +6307,7 @@ async function answer(path,q,opt){
     case '/quotes': return j(await each(list(),'cours',quote)); case '/history': return j(await each(list(),'series',perfs)); case '/dividends': return j(await each(list(),'series',divs));
     case '/series': return j(await each(list(),'series',async s=>({symbole:s.trim().toUpperCase(),points:await points(s,'1d','1y',3600e3)})));
     case '/graphique': { const s=q.get('symbol')||'', r=RG[q.get('range')]; if(!r||s.startsWith('cg:')) return j({erreur:'Disponible sur le PC.'},400); return j({symbole:s,periode:q.get('range'),points:await points(s,r[0],r[1],300e3)}); }
+    case '/actus/image': return j(await relay('/actus/image?t='+encodeURIComponent(q.get('t')||'')));
     case '/actus': return j(await actus(JSON.parse(q.get('q')||'[]')));
     case '/alertes/cle': return j(await relay(path));
     case '/alertes': case '/alertes/essai': { const o=JSON.parse(opt.body); for(const k of ['cours','prix']) if(o[k]) o[k]=o[k].map(c=>({...c,s:ysym(c.s)})); return j(await relay(path,{},JSON.stringify(o))); }
