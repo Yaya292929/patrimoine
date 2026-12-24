@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.14', VERSION_DATE='2026-12-23';
+const VERSION='2.15', VERSION_DATE='2026-12-24';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1895,9 +1895,13 @@ function pushBody(){
   return JSON.stringify({abo:pushSub.toJSON(),seuil:num(state.prefs.nSeuil)||3,wg:nOn('nWg'),ops:nOn('nOps'),cours:cours,prix:state.items.filter(i=>quotedLine(i)&&(num(i.alH)>0||num(i.alB)>0)).slice(0,15).map(i=>({s:i.symbol.trim().toUpperCase()+(i.cat==='crypto'?'-EUR':''),n:lineName(i.name),h:num(i.alH)||0,b:num(i.alB)||0})),sujets:nOn('nNews')?newsTopics():[]});
 }
 async function pushPost(path,body){ const x=await apiPost(path,body), j=await x.json().catch(()=>({})); if(!x.ok||j.erreur) throw new Error(j.erreur||'relais injoignable'); return j; }
+/* l’inscription d’un téléphone peut être annulée par Android ou Chrome sans prévenir : refaite à l’ouverture, sauf si l’utilisateur l’a coupée */
+let pushSeen=0;
+const pushWant=v=>{ try{ if(v===undefined) return localStorage.getItem('patrimoine-push')==='1'; if(v) localStorage.setItem('patrimoine-push','1'); else localStorage.removeItem('patrimoine-push'); }catch(e){} return false; };
+async function pushNew(reg){ const j=await appGet('/alertes/cle'); return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(j.cle.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}); }
 async function pushSync(){
-  if(!WEB||!pushCan()) return;
-  try{ const reg=await navigator.serviceWorker.ready; pushSub=Notification.permission==='granted'?await reg.pushManager.getSubscription():null; if(pushSub){ const b=pushBody(); if(b!==pushSent){ await pushPost('/alertes',b); pushSent=b; } if(nOn('nBank')){ const k=bankBody(); if(k!==bankSent){ await pushPost('/alertes/banque',k); bankSent=k; } } } }catch(e){ pushMsg=e.message; }
+  if(!WEB||!pushCan()||pushBusy) return; pushSeen=Date.now();
+  try{ const reg=await navigator.serviceWorker.ready, ok=Notification.permission==='granted'; pushSub=ok?await reg.pushManager.getSubscription():null; if(ok&&!pushSub&&pushWant()){ pushSent=''; pushSub=await pushNew(reg); } if(pushSub){ pushWant(true); const b=pushBody(); if(b!==pushSent){ await pushPost('/alertes',b); pushSent=b; } if(nOn('nBank')){ const k=bankBody(); if(k!==bankSent){ await pushPost('/alertes/banque',k); bankSent=k; } } } }catch(e){ pushMsg=e.message; }
   if(view==='data') render();
 }
 let bankSent='';
@@ -1939,16 +1943,16 @@ async function bankAway(on){
   try{ const b=on?bankBody():JSON.stringify({fin:true}); await pushPost('/alertes/banque',b); bankSent=on?b:''; state.prefs.nBank=on; if(on) state.prefs.nOps=true; state.edited=true; save(); }catch(e){ pushMsg=e.message; }
   pushBusy=false; render(); pushSync();
 }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&pushSeen&&Date.now()-pushSeen>6e4) pushSync(); });
 async function pushSet(on){
   if(pushBusy) return; pushBusy=true; pushMsg='';
   try{
     if(on){
       if(await Notification.requestPermission()!=='granted') throw new Error('Notifications refusées : autorisez-les dans les réglages du téléphone.');
-      const j=await appGet('/alertes/cle'), k=Uint8Array.from(atob(j.cle.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)), reg=await navigator.serviceWorker.ready;
-      pushSub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+      pushSub=await pushNew(await navigator.serviceWorker.ready);
       NOTIFS.forEach(([p])=>{ if(state.prefs[p]===undefined) state.prefs[p]=true; }); state.edited=true; save();
-      const b=pushBody(); await pushPost('/alertes',b); pushSent=b;
-    }else if(pushSub){ if(nOn('nBank')){ await pushPost('/alertes/banque',JSON.stringify({fin:true})); bankSent=''; state.prefs.nBank=false; state.edited=true; save(); } await pushPost('/alertes',JSON.stringify({fin:pushSub.endpoint})); await pushSub.unsubscribe(); pushSub=null; pushSent=''; }
+      const b=pushBody(); await pushPost('/alertes',b); pushSent=b; pushWant(true);
+    }else if(pushSub){ pushWant(false); if(nOn('nBank')){ await pushPost('/alertes/banque',JSON.stringify({fin:true})); bankSent=''; state.prefs.nBank=false; state.edited=true; save(); } await pushPost('/alertes',JSON.stringify({fin:pushSub.endpoint})); await pushSub.unsubscribe(); pushSub=null; pushSent=''; }
   }catch(e){ pushMsg=e.message; if(on&&pushSub&&!pushSent){ pushSub.unsubscribe().catch(()=>{}); pushSub=null; } }
   pushBusy=false; render();
 }
