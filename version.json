@@ -1,6 +1,6 @@
 {
-  "version": "2.18",
-  "sha256": "58b055ac7476b29e7970ea6d8202314290d1e7bf0ea5b042ba210db12fbfee2b",
-  "signature": "n5BBNPy+GxOLphTanfd14sWQChHCk/FwyY47k8WYriXgHS8r41c1TyWj/R8AY/u3nkjvr0v/lCaUAbCEPGs2KpU77i5z5tisPas1QwJzjxKzI3SdPUsI5XqbmKKW/dOP2bl7UuwIUpyl9CEWQ5xjHMhfD0TOLypYUp9/DgBxPxpig1gAmX01bK0q4GAAI4kcrkCcdcJX4B4X7l7M70TQZXVmRmvkYescJxAIit8M5hamxXdcDNrubMSFyTHqnMkLeuD6dTJ+BEZzE6KLzKy37mBrZLikHVWiW8U8+Sh9fZ128p/VhspDzG5oZQ96H6Z3aisj16ypR9lVEvHAi0PAAAm5NgifH9DXDYmIFDCVtyWgQNiNOby9ltLLHftcq/QRoNLHzkcoNG8vG/AI+HQbzOGrWOQgf/xtoykzrJ/lG0rF7W0ytFrkKRpRzkkGzn35HykC5oB8blFYu1vVL8wqp0XMA/GwgDu63SGWeTMsA8Vqx98hc3qxUlMeuQaJ0n9l",
-  "notes": "Comparateur d'ETF : prix d'une part en euros et tri par prix"
+  "version": "2.19",
+  "sha256": "dbd4334b425422eda2423f96347190788c154fed60b3d5923920af8792117f30",
+  "signature": "Haagrzc6A4IyxkHUDDPIwjMubd+WsA/Sfcz2HL6cNxCoPm9So2C33gXoYzlN2q92Wv/EKdmv5D81rUrb1MewEPxVyCouj+mpyT4TP3RKEBI6h+5RNsmkOjo6wzRtci45TM14EiQSjOtSZLPYvpwB2rWWgoRhEtG8BuL2ecDhdTJ5mwpKz1A+3ayk/0jLEZFNDkInnPhxbS3mEMcPlylKi3HqPxVak06ixEfFzey+M3e6uD24SFw5x8Tg4UxUO4q75nRgatXwUcPpbWosPTCCDJYcilIVKZ6Kjh12Rj7C4+XP2fvIuG9hFPTKFOHlJLdXGXYnHBMBMae2Oyg8luRetmh3aYkg+EMCK9qyHzsskmg/9JyIcYpOF1vQghBZRF3Ic/ewYt2C33IVgZ1Rzhi6pfD4E8Mgp7FxeSZ7TTcfYVz/J3xY54AHEIJxHXVL6m5Qm4zkAlyqCde8D/uaf4/evX7rm3fh/s0mxEfzMft4IQRpnsvIMmp/Rs76MVkDo5XW",
+  "notes": "Essai de notification suivi jusqu'à l'affichage sur le téléphone"
 }
