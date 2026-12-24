@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.16', VERSION_DATE='2026-12-24';
+const VERSION='2.17', VERSION_DATE='2026-12-24';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1515,11 +1515,18 @@ function capsView(){
       return '<div class="lr"><span class="mid"><b>'+esc(r.name)+'</b><div class="trk big"><i style="width:'+(sh*100).toFixed(1)+'%;background:'+(full?'var(--muted)':'var(--pos)')+'"></i></div><small style="margin-top:4px"><span class="amt">'+eur(r.used)+'</span> sur <span class="amt">'+eur(r.cap)+'</span>'+(r.kind==='Versements'||/^Versements/.test(r.kind)?' · '+r.kind.toLowerCase():'')+'</small></span><span class="v">'+(full?'<b class="muted">plein</b>':'<b class="pos amt">'+eur(left(r))+'</b><small>possibles</small>')+'</span></div>'; }).join('')+'</div>'
     +fold('caps','Corriger les versements PEA et PER',capsCard());
 }
+/* intérêts attendus par livret, au solde et au taux actuels ; versés au 31 décembre */
+let intOpen=false;
+function interestRows(){
+  return state.items.filter(i=>i.cat==='cash'&&interestOf(i)>0.005).sort((a,b)=>interestOf(b)-interestOf(a)).map(i=>lrow('',esc(String(i.name||'').trim()||'Sans nom'),esc(bankOf(i)||'')+(bankOf(i)?' · ':'')+rateTxt(rateOf(i))+((KINDS[kindOf(i)]||{}).exempt?'':' brut')+' · solde '+am(itemValue(i)),am(interestOf(i),2),'par an')).join('');
+}
+const interestCard=()=>'<div class="card" id="intCard"><h2>Intérêts à venir</h2>'+interestRows()+'<p class="tag" style="margin:12px 0 0">Estimés au solde et au taux actuels · versés au 31 décembre</p></div>';
 function viewEpargne(t){
   const cash=state.items.filter(i=>i.cat==='cash'), ctr=state.items.filter(i=>i.cat==='retraite'), oth=state.items.filter(i=>i.cat==='autres'), y=cash.reduce((s,i)=>s+interestOf(i),0), card=cash.filter(i=>kindOf(i)==='carte').reduce((s,i)=>s+Math.min(0,itemValue(i)),0), all=t.byCat.cash+t.byCat.retraite+t.byCat.autres, cell=(l,v,c)=>'<div><span>'+l+'</span><b class="amt '+(c||'')+'">'+v+'</b></div>';
-  let h='<div class="card hero flat"><div class="muted">Comptes et épargne</div><div class="hero-val amt">'+eur(all)+'</div>'+(y>0?'<span class="tag" style="margin:0">≈ <span class="amt">'+eur(y)+'</span> d’intérêts par an</span>':'')
+  let h='<div class="card hero flat"><div class="muted">Comptes et épargne</div><div class="hero-val amt">'+eur(all)+'</div>'+(y>0?'<button class="chip" data-act="int-open" aria-expanded="'+intOpen+'">≈ <span class="amt">'+eur(y)+'</span> d’intérêts par an '+(intOpen?'▴':'▾')+'</button>':'')
     +(all>0?'<div class="pbar" aria-hidden="true">'+[['cash','--c-cash'],['retraite','--c-retraite'],['autres','--c-autres']].map(k=>t.byCat[k[0]]>0?'<i style="flex:'+t.byCat[k[0]]+';background:var('+k[1]+')"></i>':'').join('')+'</div>':'')
     +'<div class="hero-strip">'+cell('Comptes et livrets',eur(t.byCat.cash))+cell('PER et assurance-vie',eur(t.byCat.retraite))+cell('Cartes à débiter',eur(card),card<0?'neg':'')+cell('Créances',eur(t.byCat.autres))+'</div></div>';
+  if(intOpen&&y>0) h+=interestCard();
   h+=pageTabs('ep-tab',[['comptes','Comptes'],['contrats','PER et AV'],['plafonds','Plafonds']],epTab);
   if(epTab==='plafonds') return h+capsView();
   if(epTab==='contrats'){
@@ -3486,7 +3493,7 @@ function viewRevenus(){
       +(divStatus?'<p class="note">'+esc(divStatus)+'</p>':'')+'</div>';
     const p=passiveCard(), dv=upcomingDividends();
     if(dv.length) h+='<div class="card"><h2>Dividendes à venir <small>estimés d’après l’an dernier</small></h2>'+dv.map(d=>'<div class="lr">'+dayTile(d.date)+'<span class="mid"><b>'+esc(d.name)+'</b><small>'+dateFr(d.date)+'</small></span><span class="v"><b class="amt">'+eur(d.amount,2)+'</b></span></div>').join('')+'</div>';
-    return h+(p?fold('passif','Loyers, dividendes et intérêts sur 12 mois',p):'');
+    const ir=interestRows(); return h+(ir?interestCard():'')+(p?fold('passif','Loyers, dividendes et intérêts sur 12 mois',p):'');
   }
   const due=pendingPay(), months=incomeMonths(list), shown=Object.keys(INCOME).filter(k=>months.some(m=>m.v[k]>0)), years=incomeYears(list), used=Object.keys(INCOME).filter(k=>years.some(y=>y.v[k]>0));
   if(due.length) h+='<div class="card"><h2>Reçu ce mois-ci ?</h2><div class="chips" style="margin:0">'+due.map(x=>'<button class="chip" data-act="inc-quick" data-id="'+x.id+'">+ '+(x.type==='rent'?'Loyer '+ofMonth(month)+' : '+esc(x.name):esc(x.name)+' '+ofMonth(month))+' (<span class="amt">'+eur(x.amount)+'</span>)</button>').join('')+'</div></div>';
@@ -5591,6 +5598,7 @@ document.addEventListener('click',e=>{
   else if(a==='loan-go'){ const p=state.items.find(i=>i.cat==='immo'&&loansOf(i).some(l=>l.id===b.dataset.id)); if(p) immoSel=p.id; immoTab='pret'; go('immo'); window.scrollTo(0,0); }
   else if(a==='rev-tab'){ revTab=b.dataset.v; render(); }
   else if(a==='inc-form'){ incOpen=!incOpen; incMsg=''; render(); const e=$('#incType'); if(incOpen&&e){ e.scrollIntoView({block:'center'}); e.focus({preventScroll:true}); } }
+  else if(a==='int-open'){ intOpen=!intOpen; render(); }
   else if(a==='ep-tab'){ epTab=b.dataset.v; render(); }
   else if(a==='ctr-open'){ ctrOpen=ctrOpen===b.dataset.id?'':b.dataset.id; render(); }
   else if(a==='evo-tab'){ evoTab=b.dataset.v; render(); }
