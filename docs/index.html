@@ -623,7 +623,7 @@ const CATS = {
 const CRYPTOS = [["BTC","Bitcoin","bitcoin","BTC-EUR",1],["ETH","Ethereum","ethereum","ETH-EUR",1],["SOL","Solana","solana","SOL-EUR",1],["JUP","Jupiter","jupiter-exchange-solana","",0],["XRP","XRP","ripple","XRP-EUR",1],["BNB","BNB","binancecoin","BNB-EUR",1],["ADA","Cardano","cardano","ADA-EUR",1],["DOGE","Dogecoin","dogecoin","DOGE-EUR",1],["AVAX","Avalanche","avalanche-2","AVAX-EUR",1],["LINK","Chainlink","chainlink","LINK-EUR",1],["DOT","Polkadot","polkadot","DOT-EUR",1],["TRX","TRON","tron","TRX-EUR",1],["TON","Toncoin","the-open-network","",1],["SUI","Sui","sui","",1],["LTC","Litecoin","litecoin","LTC-EUR",1],["BCH","Bitcoin Cash","bitcoin-cash","BCH-EUR",1],["XLM","Stellar","stellar","XLM-EUR",1],["HBAR","Hedera","hedera-hashgraph","HBAR-EUR",1],["UNI","Uniswap","uniswap","UNI7083-EUR",1],["AAVE","Aave","aave","AAVE-EUR",1],["ATOM","Cosmos","cosmos","ATOM-EUR",1],["NEAR","NEAR Protocol","near","",1],["APT","Aptos","aptos","",1],["ARB","Arbitrum","arbitrum","",1],["OP","Optimism","optimism","",1],["POL","Polygon (POL)","polygon-ecosystem-token","",1],["ICP","Internet Computer","internet-computer","ICP-EUR",1],["FIL","Filecoin","filecoin","FIL-EUR",1],["ALGO","Algorand","algorand","ALGO-EUR",1],["RENDER","Render","render-token","",1],["INJ","Injective","injective-protocol","",1],["SEI","Sei","sei-network","",1],["TIA","Celestia","celestia","",1],["ONDO","Ondo","ondo-finance","",1],["PEPE","Pepe","pepe","",1],["SHIB","Shiba Inu","shiba-inu","SHIB-EUR",1],["BONK","Bonk","bonk","",1],["WIF","dogwifhat","dogwifcoin","",1],["PYTH","Pyth Network","pyth-network","",1],["JTO","Jito","jito-governance-token","",1],["RAY","Raydium","raydium","RAY-EUR",1],["TAO","Bittensor","bittensor","",1],["HYPE","Hyperliquid","hyperliquid","",1],["USDC","USD Coin","usd-coin","USDC-EUR",1],["USDT","Tether","tether","USDT-EUR",1]];
 const ASSET_KEYS = Object.keys(CATS).filter(k=>CATS[k].asset);
 const DEBT_KEYS = Object.keys(CATS).filter(k=>!CATS[k].asset&&!CATS[k].planned); /* les dépenses prévues ne sont pas encore dues : non déduites */
-const VERSION='2.18', VERSION_DATE='2026-12-24';
+const VERSION='2.19', VERSION_DATE='2026-12-24';
 /* [clé, libellé du menu, titre de la page, icône] */
 const VIEWS = [['overview','Accueil','Vue d’ensemble','home'],['budget','Budget','Budget','budget'],['revenus','Revenus','Revenus','income'],['immo','Immobilier','Immobilier','building'],['epargne','Comptes','Comptes','bank'],['bourse','Placements','Placements','chart'],['divers','Diversification','Diversification','pie'],['evolution','Évolution','Évolution','trend'],['data','Réglages','Réglages','settings']];
 const ICONS={pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',home:'<path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -1912,6 +1912,22 @@ async function pushReg(reg,path){
   try{ await go(); }catch(e){ if(!e.mort) throw e; const vieux=pushSub.endpoint; await pushSub.unsubscribe(); pushSent=''; pushSub=await pushNew(reg); if(pushSub.endpoint===vieux) throw e; await pushReg0(); if(path) await go(); }
 }
 const pushReg0=async()=>{ const b=pushBody(); await pushPost('/alertes',b); pushSent=b; };
+/* essai suivi jusqu'au bout : le service worker confirme la réception et l'affichage ; rien reçu : inscription neuve, puis un second essai */
+let pushEcho=null, pushDelai=12000;
+const pushWait=()=>new Promise(ok=>{ const t=setTimeout(()=>{ pushEcho=null; ok(null); },pushDelai); pushEcho=m=>{ clearTimeout(t); pushEcho=null; ok(m); }; });
+const pushSay=m=>m.erreur?'Reçu par le téléphone, mais affichage refusé : '+m.erreur:m.vues>0?'Reçu et affiché par le téléphone.':'Reçu par le téléphone, mais Android ne l’a pas affiché.';
+async function pushTest(){
+  if(pushBusy) return; pushBusy=true; const dit=t=>{ pushMsg=t; render(); };
+  try{
+    const reg=await navigator.serviceWorker.ready; dit('Essai en cours…');
+    let w=pushWait(); await pushReg(reg,'/alertes/essai'); let m=await w;
+    if(!m){ dit('Rien reçu : nouvelle inscription du téléphone…'); const old=pushSub.endpoint; await pushSub.unsubscribe(); pushSent=''; pushSub=await pushNew(reg); if(pushSub.endpoint!==old) await pushPost('/alertes',JSON.stringify({fin:old})).catch(()=>{});
+      await pushReg(reg); pushWant(true); w=pushWait(); await pushReg(reg,'/alertes/essai'); m=await w; }
+    if(m) pushMsg=pushSay(m);
+    else{ let e=''; try{ await reg.showNotification('Patrimoine',{body:'Test affiché par le téléphone lui-même.',icon:'icon-192.png',tag:'local'}); }catch(x){ e=x.message; } pushMsg='Envoyé, mais jamais arrivé au téléphone.'+(e?' Affichage refusé : '+e:' Une notification de test vient d’être affichée sans passer par internet.'); }
+  }catch(e){ pushMsg=e.message; }
+  pushBusy=false; render();
+}
 async function pushSync(){
   if(!WEB||!pushCan()||pushBusy) return; pushSeen=Date.now();
   try{ const reg=await navigator.serviceWorker.ready, ok=Notification.permission==='granted'; pushSub=ok?await reg.pushManager.getSubscription():null; if(ok&&!pushSub&&pushWant()){ pushSent=''; pushSub=await pushNew(reg); } if(pushSub){ pushWant(true); if(pushBody()!==pushSent) await pushReg(reg); if(nOn('nBank')){ const k=bankBody(); if(k!==bankSent){ await pushPost('/alertes/banque',k); bankSent=k; } } } }catch(e){ pushMsg=e.message; }
@@ -1974,12 +1990,12 @@ function notifCard(){
   let h='<div class="card"><h2>Notifications'+(WEB?pushSub?' <span class="badge ok">activées</span>':'':' <small>PC et téléphone</small>')+'</h2>';
   if(WEB&&!pushCan()) return h+'<p class="muted">Ce navigateur ne permet pas les notifications.</p></div>';
   if(!WEB||pushSub) h+=NOTIFS.map(([k,l])=>'<label class="check"><input type="checkbox" data-pref="'+k+'"'+(nOn(k)?' checked':'')+'> '+l+(k==='nVar'?' <select class="btn small" data-nseuil aria-label="Variation sur la journée">'+[2,3,5,10].map(v=>'<option value="'+v+'"'+((num(state.prefs.nSeuil)||3)===v?' selected':'')+'>'+v+' %</option>').join('')+'</select>'+(WEB?'':' <span class="tag">téléphone seulement</span>'):'')+'</label>'+(k==='nOps'&&WEB&&linkedKeys().length?'<label class="check" style="margin-left:26px"><input type="checkbox" data-nbank'+(nOn('nBank')?' checked':'')+(pushBusy?' disabled':'')+'> Même PC éteint <span class="tag">8 h, 12 h, 16 h et 20 h</span></label>'+(nOn('nBank')?NBANK.map(([p,t])=>'<label class="check" style="margin-left:52px"><input type="checkbox" data-pref="'+p+'"'+(nOn(p)?' checked':'')+'> '+t+(p==='nLow'?' <input type="text" inputmode="decimal" class="n" style="width:76px" data-nlow aria-label="Montant en euros" value="'+esc(fmtIn(nLowAmt()))+'"> €':'')+'</label>').join(''):''):'')).join('');
-  if(WEB) h+='<div class="row"><button class="btn'+(pushSub?'':' primary')+'" data-act="push" data-v="'+(pushSub?0:1)+'"'+(pushBusy?' disabled':'')+'>'+(pushSub?'Désactiver sur ce téléphone':'Activer sur ce téléphone')+'</button>'+(pushSub?'<button class="btn" data-act="push-test">Envoyer un essai</button>':'')+'</div>'+(pushSub?'':'<p class="tag" style="margin:10px 0 0">Le relais garde le nom de vos placements et vos alertes de prix, sans aucun montant.</p>');
+  if(WEB) h+='<div class="row"><button class="btn'+(pushSub?'':' primary')+'" data-act="push" data-v="'+(pushSub?0:1)+'"'+(pushBusy?' disabled':'')+'>'+(pushSub?'Désactiver sur ce téléphone':'Activer sur ce téléphone')+'</button>'+(pushSub?'<button class="btn" data-act="push-test"'+(pushBusy?' disabled':'')+'>Envoyer un essai</button>':'')+'</div>'+(pushSub?'':'<p class="tag" style="margin:10px 0 0">Le relais garde le nom de vos placements et vos alertes de prix, sans aucun montant.</p>');
   return h+(pushMsg?'<p class="note" role="status">'+esc(pushMsg)+'</p>':'')+'</div>';
 }
 /* ouverture depuis une notification */
 function openFromPush(o){ if(o==='news'){ posTab='news'; go('bourse'); posTab='news'; render(); } else if(o==='lignes'){ posTab='lignes'; go('bourse'); } else if(o==='ops') go('budget'); }
-if(WEB&&'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.ouvre) openFromPush(e.data.ouvre); });
+if(WEB&&'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.ouvre) openFromPush(e.data.ouvre); if(e.data&&e.data.recu==='essai'){ if(pushEcho) pushEcho(e.data); else{ pushMsg=pushSay(e.data); render(); } } });
 async function loadNews(force){
   if(!APP||newsBusy||!state.prefs.news) return;
   const topics=newsTopics(), old=state.news||{}; if(!force&&old.at&&Date.now()-old.at<(!WEB&&(nOn('nNews')||nOn('nWg'))?14:60)*60e3&&old.k===topics.map(t=>t.n).join('|')) return;
@@ -5689,7 +5705,7 @@ document.addEventListener('click',e=>{
   else if(a==='op-month'){ opQuery=b.dataset.v; clearFields(['opSearch']); render(); const e=$('#opHistory'); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }
   else if(a==='pos-tab'){ posTab=b.dataset.v; render(); if(posTab==='news') loadNews(false); }
   else if(a==='push') pushSet(b.dataset.v==='1');
-  else if(a==='push-test') navigator.serviceWorker.ready.then(reg=>pushReg(reg,'/alertes/essai')).then(()=>{ pushMsg='Essai envoyé.'; render(); },e=>{ pushMsg=e.message; render(); });
+  else if(a==='push-test') pushTest();
   else if(a==='news-on'){ state.prefs.news=true; state.edited=true; save(); render(); loadNews(true); }
   else if(a==='news-load') loadNews(true);
   else if(a==='news-sel'){ newsSel=b.dataset.v; newsAll=false; render(); }
